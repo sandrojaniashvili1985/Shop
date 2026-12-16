@@ -108,3 +108,4 @@ docs/API.md           REST API reference
 ```
 
 See [docs/API.md](docs/API.md) for the full endpoint reference.
+# Shop
