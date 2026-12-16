@@ -1,0 +1,237 @@
+[
+  {
+    "name": "Novatech",
+    "slug": "novatech",
+    "code": "NVT",
+    "logo": "/images/brands/novatech.svg",
+    "categories": [
+      "smartphones",
+      "laptops",
+      "tablets",
+      "wearables"
+    ]
+  },
+  {
+    "name": "Kairo",
+    "slug": "kairo",
+    "code": "KAI",
+    "logo": "/images/brands/kairo.svg",
+    "categories": [
+      "smartphones",
+      "laptops",
+      "tablets",
+      "audio",
+      "wearables"
+    ]
+  },
+  {
+    "name": "Voltix",
+    "slug": "voltix",
+    "code": "VTX",
+    "logo": "/images/brands/voltix.svg",
+    "categories": [
+      "smartphones",
+      "laptops",
+      "tablets",
+      "electronics-accessories"
+    ]
+  },
+  {
+    "name": "Sonique",
+    "slug": "sonique",
+    "code": "SNQ",
+    "logo": "/images/brands/sonique.svg",
+    "categories": [
+      "audio"
+    ]
+  },
+  {
+    "name": "Pulsefit",
+    "slug": "pulsefit",
+    "code": "PLS",
+    "logo": "/images/brands/pulsefit.svg",
+    "categories": [
+      "wearables",
+      "fitness"
+    ]
+  },
+  {
+    "name": "Quillo",
+    "slug": "quillo",
+    "code": "QLO",
+    "logo": "/images/brands/quillo.svg",
+    "categories": [
+      "electronics-accessories"
+    ]
+  },
+  {
+    "name": "Urbanthread",
+    "slug": "urbanthread",
+    "code": "UTH",
+    "logo": "/images/brands/urbanthread.svg",
+    "categories": [
+      "men",
+      "women",
+      "fashion-accessories"
+    ]
+  },
+  {
+    "name": "Halden & Co",
+    "slug": "halden-co",
+    "code": "HLD",
+    "logo": "/images/brands/halden-co.svg",
+    "categories": [
+      "men",
+      "shoes",
+      "fashion-accessories"
+    ]
+  },
+  {
+    "name": "Northpeak",
+    "slug": "northpeak",
+    "code": "NPK",
+    "logo": "/images/brands/northpeak.svg",
+    "categories": [
+      "men",
+      "shoes",
+      "outdoor"
+    ]
+  },
+  {
+    "name": "Atelier Maren",
+    "slug": "atelier-maren",
+    "code": "ATM",
+    "logo": "/images/brands/atelier-maren.svg",
+    "categories": [
+      "women",
+      "shoes",
+      "fashion-accessories"
+    ]
+  },
+  {
+    "name": "Strada",
+    "slug": "strada",
+    "code": "STR",
+    "logo": "/images/brands/strada.svg",
+    "categories": [
+      "shoes"
+    ]
+  },
+  {
+    "name": "Oakhaven",
+    "slug": "oakhaven",
+    "code": "OAK",
+    "logo": "/images/brands/oakhaven.svg",
+    "categories": [
+      "furniture",
+      "decoration"
+    ]
+  },
+  {
+    "name": "Nordvik",
+    "slug": "nordvik",
+    "code": "NRV",
+    "logo": "/images/brands/nordvik.svg",
+    "categories": [
+      "furniture",
+      "kitchen",
+      "lighting"
+    ]
+  },
+  {
+    "name": "Copperleaf",
+    "slug": "copperleaf",
+    "code": "CPL",
+    "logo": "/images/brands/copperleaf.svg",
+    "categories": [
+      "kitchen"
+    ]
+  },
+  {
+    "name": "Lumora",
+    "slug": "lumora",
+    "code": "LUM",
+    "logo": "/images/brands/lumora.svg",
+    "categories": [
+      "decoration",
+      "lighting"
+    ]
+  },
+  {
+    "name": "Ironclad",
+    "slug": "ironclad",
+    "code": "IRC",
+    "logo": "/images/brands/ironclad.svg",
+    "categories": [
+      "fitness"
+    ]
+  },
+  {
+    "name": "Trailborne",
+    "slug": "trailborne",
+    "code": "TRB",
+    "logo": "/images/brands/trailborne.svg",
+    "categories": [
+      "outdoor",
+      "cycling"
+    ]
+  },
+  {
+    "name": "Veloce",
+    "slug": "veloce",
+    "code": "VLC",
+    "logo": "/images/brands/veloce.svg",
+    "categories": [
+      "cycling"
+    ]
+  },
+  {
+    "name": "Solenne",
+    "slug": "solenne",
+    "code": "SOL",
+    "logo": "/images/brands/solenne.svg",
+    "categories": [
+      "skincare",
+      "haircare"
+    ]
+  },
+  {
+    "name": "Verdelle",
+    "slug": "verdelle",
+    "code": "VRD",
+    "logo": "/images/brands/verdelle.svg",
+    "categories": [
+      "skincare",
+      "haircare"
+    ]
+  },
+  {
+    "name": "Aurelle",
+    "slug": "aurelle",
+    "code": "AUR",
+    "logo": "/images/brands/aurelle.svg",
+    "categories": [
+      "skincare",
+      "fragrance",
+      "makeup"
+    ]
+  },
+  {
+    "name": "Maison Rivière",
+    "slug": "maison-riviere",
+    "code": "MRV",
+    "logo": "/images/brands/maison-riviere.svg",
+    "categories": [
+      "fragrance"
+    ]
+  },
+  {
+    "name": "Elara",
+    "slug": "elara",
+    "code": "ELA",
+    "logo": "/images/brands/elara.svg",
+    "categories": [
+      "makeup"
+    ]
+  }
+]

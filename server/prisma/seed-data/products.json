@@ -1,0 +1,5758 @@
+[
+  {
+    "name": "Nova X Pro",
+    "slug": "nova-x-pro",
+    "brand": "novatech",
+    "category": "smartphones",
+    "shortDescription": "A 6.7-inch flagship with a triple 50 MP camera system and two-day battery life.",
+    "description": "The Nova X Pro is Novatech's most ambitious phone yet. Its 6.7-inch LTPO OLED display adapts from 1 to 120 Hz, staying silky smooth when you scroll and sipping power when you read.\n\nA triple camera system led by a 50 MP one-inch-type sensor captures detailed, natural photos even at night, while the 5× periscope telephoto brings distant subjects close without losing clarity. Titanium rails and Gorilla-class glass keep it light yet tough.\n\nNovatech phones come unlocked and work with all major carriers. Every order includes a USB-C cable, a 2-year limited warranty and free returns within 30 days.",
+    "price": 999.99,
+    "compareAtPrice": 1661.99,
+    "stock": 40,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "6.7\" LTPO OLED, 120 Hz"
+      },
+      {
+        "key": "Processor",
+        "value": "Nova N3 octa-core"
+      },
+      {
+        "key": "Storage",
+        "value": "256 GB"
+      },
+      {
+        "key": "RAM",
+        "value": "12 GB"
+      },
+      {
+        "key": "Camera",
+        "value": "50 MP main + 48 MP ultra-wide + 12 MP 5× telephoto"
+      },
+      {
+        "key": "Battery",
+        "value": "5,000 mAh, 65 W wired"
+      },
+      {
+        "key": "OS",
+        "value": "Android 15"
+      },
+      {
+        "key": "Weight",
+        "value": "214 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 61,
+    "soldCount": 29,
+    "viewCount": 602,
+    "visual": "smartphone",
+    "palette": [
+      "#2b2f36",
+      "#818cf8",
+      "#c7d2fe"
+    ],
+    "variants": [
+      {
+        "color": "Graphite",
+        "colorHex": "#2b2f36",
+        "size": null,
+        "stock": 9
+      },
+      {
+        "color": "Glacier Blue",
+        "colorHex": "#9cc3e6",
+        "size": null,
+        "stock": 13
+      },
+      {
+        "color": "Sand",
+        "colorHex": "#d8c7a8",
+        "size": null,
+        "stock": 18
+      }
+    ]
+  },
+  {
+    "name": "Kairo K12",
+    "slug": "kairo-k12",
+    "brand": "kairo",
+    "category": "smartphones",
+    "shortDescription": "A balanced mid-flagship with a bright 120 Hz screen and clean, ad-free software.",
+    "description": "The Kairo K12 nails the essentials: a 6.4-inch AMOLED display that hits 1,800 nits outdoors, a fast chip that never stutters and software with no bloat or ads.\n\nIts 50 MP main camera uses sensor-shift stabilisation for sharp handheld shots, and the 4,700 mAh battery comfortably lasts a full day of heavy use. Three years of OS upgrades keep it feeling fresh.\n\nKairo phones come unlocked and work with all major carriers. Every order includes a USB-C cable, a 2-year limited warranty and free returns within 30 days.",
+    "price": 649.99,
+    "compareAtPrice": null,
+    "stock": 37,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "6.4\" AMOLED, 120 Hz"
+      },
+      {
+        "key": "Processor",
+        "value": "Kairo Volt 8 Gen 2"
+      },
+      {
+        "key": "Storage",
+        "value": "128 GB"
+      },
+      {
+        "key": "RAM",
+        "value": "8 GB"
+      },
+      {
+        "key": "Camera",
+        "value": "50 MP main + 12 MP ultra-wide"
+      },
+      {
+        "key": "Battery",
+        "value": "4,700 mAh, 45 W wired"
+      },
+      {
+        "key": "Weight",
+        "value": "182 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 84,
+    "soldCount": 1827,
+    "viewCount": 9195,
+    "visual": "smartphone",
+    "palette": [
+      "#1b1f2a",
+      "#34d399",
+      "#a7f3d0"
+    ],
+    "variants": [
+      {
+        "color": "Obsidian",
+        "colorHex": "#1b1f2a",
+        "size": null,
+        "stock": 13
+      },
+      {
+        "color": "Mint",
+        "colorHex": "#a7e3c9",
+        "size": null,
+        "stock": 8
+      },
+      {
+        "color": "Coral",
+        "colorHex": "#f59e8b",
+        "size": null,
+        "stock": 16
+      }
+    ]
+  },
+  {
+    "name": "Nova Lite 5G",
+    "slug": "nova-lite-5g",
+    "brand": "novatech",
+    "category": "smartphones",
+    "shortDescription": "Everyday 5G performance, a big 6.5-inch display and a battery that goes two days.",
+    "description": "Nova Lite 5G brings the features people actually use to a friendlier price. The 6.5-inch 90 Hz display is great for video, and stereo speakers make it a capable pocket cinema.\n\nA 5,000 mAh cell easily stretches into a second day, and 25 W fast charging tops it back up over breakfast. Expandable storage means you never have to delete photos to make room.\n\nNovatech phones come unlocked and work with all major carriers. Every order includes a USB-C cable, a 2-year limited warranty and free returns within 30 days.",
+    "price": 349.99,
+    "compareAtPrice": null,
+    "stock": 93,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "6.5\" LCD, 90 Hz"
+      },
+      {
+        "key": "Processor",
+        "value": "Nova N1 octa-core"
+      },
+      {
+        "key": "Storage",
+        "value": "128 GB, microSD up to 1 TB"
+      },
+      {
+        "key": "RAM",
+        "value": "6 GB"
+      },
+      {
+        "key": "Camera",
+        "value": "48 MP main + 8 MP ultra-wide"
+      },
+      {
+        "key": "Battery",
+        "value": "5,000 mAh, 25 W wired"
+      },
+      {
+        "key": "Weight",
+        "value": "196 g"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 50,
+    "soldCount": 146,
+    "viewCount": 1242,
+    "visual": "smartphone",
+    "palette": [
+      "#374151",
+      "#c4b5fd",
+      "#ede9fe"
+    ],
+    "variants": [
+      {
+        "color": "Charcoal",
+        "colorHex": "#374151",
+        "size": null,
+        "stock": 32
+      },
+      {
+        "color": "Lilac",
+        "colorHex": "#c4b5fd",
+        "size": null,
+        "stock": 24
+      },
+      {
+        "color": "Cloud White",
+        "colorHex": "#f3f4f6",
+        "size": null,
+        "stock": 37
+      }
+    ]
+  },
+  {
+    "name": "Kairo Fold Air",
+    "slug": "kairo-fold-air",
+    "brand": "kairo",
+    "category": "smartphones",
+    "shortDescription": "An impossibly thin foldable that opens into a 7.8-inch tablet-sized canvas.",
+    "description": "Kairo Fold Air is just 4.2 mm thin when open, with a crease-free hinge that holds any angle. Unfolded, its 7.8-inch inner display gives you room for two apps side by side.\n\nClose it and the full-width 6.3-inch cover screen works exactly like a regular phone. Under the hood, a flagship chip, 16 GB of RAM and a 50 MP triple camera keep pace with everything you throw at it.\n\nKairo phones come unlocked and work with all major carriers. Every order includes a USB-C cable, a 2-year limited warranty and free returns within 30 days.",
+    "price": 1499.99,
+    "compareAtPrice": null,
+    "stock": 0,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "7.8\" inner OLED + 6.3\" cover OLED, 120 Hz"
+      },
+      {
+        "key": "Processor",
+        "value": "Kairo Volt 8 Gen 3"
+      },
+      {
+        "key": "Storage",
+        "value": "512 GB"
+      },
+      {
+        "key": "RAM",
+        "value": "16 GB"
+      },
+      {
+        "key": "Camera",
+        "value": "50 MP main + 12 MP ultra-wide + 10 MP 3× telephoto"
+      },
+      {
+        "key": "Battery",
+        "value": "4,600 mAh, 67 W wired"
+      },
+      {
+        "key": "Weight",
+        "value": "229 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 153,
+    "soldCount": 768,
+    "viewCount": 8902,
+    "visual": "smartphone",
+    "palette": [
+      "#1e1b2e",
+      "#e8d5b5",
+      "#f5ede0"
+    ],
+    "variants": [
+      {
+        "color": "Phantom",
+        "colorHex": "#1e1b2e",
+        "size": null,
+        "stock": 0
+      },
+      {
+        "color": "Champagne",
+        "colorHex": "#e8d5b5",
+        "size": null,
+        "stock": 0
+      }
+    ]
+  },
+  {
+    "name": "Voltix Edge 14",
+    "slug": "voltix-edge-14",
+    "brand": "voltix",
+    "category": "smartphones",
+    "shortDescription": "A titanium-framed performance phone with 100 W charging and a pro-grade camera.",
+    "description": "Voltix Edge 14 is built for people who push their phones hard. A vapour-chamber cooling system keeps the flagship chip running at full speed through long gaming sessions.\n\nIts 100 W charger fills the battery from empty in 26 minutes, and the 50 MP camera with Hasselstein colour tuning produces vibrant yet true-to-life images. IP68 protection means rain is no problem.\n\nVoltix phones come unlocked and work with all major carriers. Every order includes a USB-C cable, a 2-year limited warranty and free returns within 30 days.",
+    "price": 799.99,
+    "compareAtPrice": 1304.99,
+    "stock": 70,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "6.7\" AMOLED, 144 Hz"
+      },
+      {
+        "key": "Processor",
+        "value": "Voltix V9 Ultra"
+      },
+      {
+        "key": "Storage",
+        "value": "256 GB"
+      },
+      {
+        "key": "RAM",
+        "value": "12 GB"
+      },
+      {
+        "key": "Camera",
+        "value": "50 MP main + 50 MP ultra-wide + 64 MP 3× telephoto"
+      },
+      {
+        "key": "Battery",
+        "value": "5,400 mAh, 100 W wired"
+      },
+      {
+        "key": "Water resistance",
+        "value": "IP68"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 55,
+    "soldCount": 51,
+    "viewCount": 1396,
+    "visual": "smartphone",
+    "palette": [
+      "#8b8f98",
+      "#1e3a8a",
+      "#dbeafe"
+    ],
+    "variants": [
+      {
+        "color": "Titanium",
+        "colorHex": "#8b8f98",
+        "size": null,
+        "stock": 23
+      },
+      {
+        "color": "Deep Blue",
+        "colorHex": "#1e3a8a",
+        "size": null,
+        "stock": 14
+      },
+      {
+        "color": "Onyx",
+        "colorHex": "#0b0b0f",
+        "size": null,
+        "stock": 33
+      }
+    ]
+  },
+  {
+    "name": "Novatech AirBook 14",
+    "slug": "novatech-airbook-14",
+    "brand": "novatech",
+    "category": "laptops",
+    "shortDescription": "A 1.2 kg aluminium ultrabook with an 18-hour battery and a stunning 2.8K display.",
+    "description": "AirBook 14 is the laptop you forget you're carrying. A single slab of recycled aluminium keeps it rigid and just 13 mm thin, while the fanless design means it stays completely silent.\n\nThe 14-inch 2.8K display covers 100% of the DCI-P3 colour space, and an 18-hour battery gets you through a long-haul flight with charge to spare. A 1080p webcam and studio mics make calls look and sound great.\n\nCovered by Novatech's 2-year limited warranty with optional accidental-damage protection. Ships with a compact USB-C charger and free standard delivery on every order.",
+    "price": 1199.99,
+    "compareAtPrice": null,
+    "stock": 95,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "14\" 2880×1800 IPS, 500 nits"
+      },
+      {
+        "key": "Processor",
+        "value": "Nova M2 10-core"
+      },
+      {
+        "key": "Memory",
+        "value": "16 GB unified"
+      },
+      {
+        "key": "Storage",
+        "value": "512 GB SSD"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 18 hours"
+      },
+      {
+        "key": "Ports",
+        "value": "2× USB-C, MagCharge, headphone jack"
+      },
+      {
+        "key": "Weight",
+        "value": "1.2 kg"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 2,
+    "soldCount": 0,
+    "viewCount": 659,
+    "visual": "laptop",
+    "palette": [
+      "#9ca3af",
+      "#6366f1",
+      "#e0e7ff"
+    ]
+  },
+  {
+    "name": "Voltix ProStation 16",
+    "slug": "voltix-prostation-16",
+    "brand": "voltix",
+    "category": "laptops",
+    "shortDescription": "A 16-inch creator workstation with RTX-class graphics and a colour-accurate mini-LED panel.",
+    "description": "ProStation 16 is designed for editors, 3D artists and developers who need desktop power on the move. Its 16-inch mini-LED display reaches 1,600 nits peak brightness for true HDR grading.\n\nA 14-core processor paired with dedicated 8 GB graphics renders timelines in real time, while a dual-fan cooling system stays quiet under sustained load. Full-size HDMI, SD and Thunderbolt ports mean no dongles.\n\nCovered by Voltix's 2-year limited warranty with optional accidental-damage protection. Ships with a compact USB-C charger and free standard delivery on every order.",
+    "price": 2299.99,
+    "compareAtPrice": 2646.99,
+    "stock": 126,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "16\" 3200×2000 mini-LED, 165 Hz"
+      },
+      {
+        "key": "Processor",
+        "value": "14-core Intelion i9"
+      },
+      {
+        "key": "Graphics",
+        "value": "8 GB dedicated GPU"
+      },
+      {
+        "key": "Memory",
+        "value": "32 GB DDR5"
+      },
+      {
+        "key": "Storage",
+        "value": "1 TB NVMe SSD"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 11 hours"
+      },
+      {
+        "key": "Weight",
+        "value": "2.1 kg"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 0,
+    "soldCount": 78,
+    "viewCount": 1133,
+    "visual": "laptop",
+    "palette": [
+      "#27272a",
+      "#22d3ee",
+      "#cffafe"
+    ]
+  },
+  {
+    "name": "Voltix Swift 13",
+    "slug": "voltix-swift-13",
+    "brand": "voltix",
+    "category": "laptops",
+    "shortDescription": "A compact everyday laptop with a crisp 13.3-inch OLED screen and all-day battery.",
+    "description": "Swift 13 makes a premium experience affordable. The 13.3-inch OLED display delivers inky blacks and vivid colour for streaming, and the backlit keyboard is a joy to type on.\n\nAt 1.1 kg it slips easily into a tote, and the battery lasts up to 14 hours. Fast-charge gets you 50% in 30 minutes, so you're never tethered to a wall for long.\n\nCovered by Voltix's 2-year limited warranty with optional accidental-damage protection. Ships with a compact USB-C charger and free standard delivery on every order.",
+    "price": 849.99,
+    "compareAtPrice": null,
+    "stock": 40,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "13.3\" 1920×1200 OLED"
+      },
+      {
+        "key": "Processor",
+        "value": "8-core Ryzo 7"
+      },
+      {
+        "key": "Memory",
+        "value": "16 GB LPDDR5"
+      },
+      {
+        "key": "Storage",
+        "value": "512 GB SSD"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 14 hours"
+      },
+      {
+        "key": "Ports",
+        "value": "2× USB-C, 1× USB-A, microSD"
+      },
+      {
+        "key": "Weight",
+        "value": "1.1 kg"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 166,
+    "soldCount": 47,
+    "viewCount": 907,
+    "visual": "laptop",
+    "palette": [
+      "#cbd5e1",
+      "#f472b6",
+      "#fce7f3"
+    ]
+  },
+  {
+    "name": "Novatech Titan G17",
+    "slug": "novatech-titan-g17",
+    "brand": "novatech",
+    "category": "laptops",
+    "shortDescription": "A 17.3-inch gaming laptop with a 240 Hz display and per-key RGB lighting.",
+    "description": "Titan G17 is built to win. A 240 Hz QHD display with 3 ms response keeps fast-paced shooters razor sharp, and the high-wattage GPU pushes ultra settings at high frame rates.\n\nLiquid-metal thermal compound and four exhaust vents keep temperatures in check, while the mechanical-feel keyboard features per-key RGB you can sync with your games. Upgradable RAM and two M.2 slots future-proof your rig.\n\nCovered by Novatech's 2-year limited warranty with optional accidental-damage protection. Ships with a compact USB-C charger and free standard delivery on every order.",
+    "price": 1899.99,
+    "compareAtPrice": null,
+    "stock": 5,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "17.3\" 2560×1440, 240 Hz"
+      },
+      {
+        "key": "Processor",
+        "value": "16-core Intelion i9 HX"
+      },
+      {
+        "key": "Graphics",
+        "value": "12 GB dedicated GPU"
+      },
+      {
+        "key": "Memory",
+        "value": "32 GB DDR5 (up to 64 GB)"
+      },
+      {
+        "key": "Storage",
+        "value": "2 TB NVMe SSD"
+      },
+      {
+        "key": "Keyboard",
+        "value": "Per-key RGB"
+      },
+      {
+        "key": "Weight",
+        "value": "2.9 kg"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 106,
+    "soldCount": 743,
+    "viewCount": 7684,
+    "visual": "laptop",
+    "palette": [
+      "#111827",
+      "#ef4444",
+      "#fee2e2"
+    ]
+  },
+  {
+    "name": "Kairo Flex 2-in-1",
+    "slug": "kairo-flex-2-in-1",
+    "brand": "kairo",
+    "category": "laptops",
+    "shortDescription": "A convertible touchscreen laptop that folds into a tablet, with pen included.",
+    "description": "Kairo Flex flips 360° from laptop to tent to tablet, so it adapts to whatever you're doing. The 14-inch touchscreen responds instantly to fingers and the included active pen.\n\nWith 4,096 levels of pressure sensitivity, the pen is perfect for handwritten notes and quick sketches. A 1440p camera with face unlock signs you in instantly, and 16 hours of battery handles a full day of classes or meetings.\n\nCovered by Kairo's 2-year limited warranty with optional accidental-damage protection. Ships with a compact USB-C charger and free standard delivery on every order.",
+    "price": 999.99,
+    "compareAtPrice": 1132.99,
+    "stock": 99,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "14\" 2240×1400 touch, 90 Hz"
+      },
+      {
+        "key": "Processor",
+        "value": "10-core Intelion i7"
+      },
+      {
+        "key": "Memory",
+        "value": "16 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "512 GB SSD"
+      },
+      {
+        "key": "Pen",
+        "value": "Included, 4,096 pressure levels"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 16 hours"
+      },
+      {
+        "key": "Weight",
+        "value": "1.4 kg"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 175,
+    "soldCount": 700,
+    "viewCount": 5758,
+    "visual": "laptop",
+    "palette": [
+      "#64748b",
+      "#fbbf24",
+      "#fef3c7"
+    ]
+  },
+  {
+    "name": "NovaPad 11",
+    "slug": "novapad-11",
+    "brand": "novatech",
+    "category": "tablets",
+    "shortDescription": "An 11-inch 120 Hz tablet for drawing, streaming and getting work done.",
+    "description": "NovaPad 11 combines a fluid 120 Hz LCD with quad speakers tuned for spatial audio, making it a superb portable entertainment hub.\n\nSnap on the optional keyboard and it becomes a capable work machine with desktop-class multitasking. The magnetic NovaPen attaches to the side and charges wirelessly, so it's always ready.\n\nIncludes a USB-C cable and power adapter. Novatech tablets receive at least five years of software updates, and every purchase is protected by our 30-day return policy.",
+    "price": 599.99,
+    "compareAtPrice": 855.99,
+    "stock": 84,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "11\" 2560×1600 LCD, 120 Hz"
+      },
+      {
+        "key": "Processor",
+        "value": "Nova M1 8-core"
+      },
+      {
+        "key": "Storage",
+        "value": "128 GB"
+      },
+      {
+        "key": "Battery",
+        "value": "8,600 mAh, up to 12 hours"
+      },
+      {
+        "key": "Speakers",
+        "value": "Quad, spatial audio"
+      },
+      {
+        "key": "Weight",
+        "value": "480 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 32,
+    "soldCount": 217,
+    "viewCount": 2815,
+    "visual": "tablet",
+    "palette": [
+      "#6b7280",
+      "#38bdf8",
+      "#e0f2fe"
+    ]
+  },
+  {
+    "name": "Kairo Tab S Lite",
+    "slug": "kairo-tab-s-lite",
+    "brand": "kairo",
+    "category": "tablets",
+    "shortDescription": "A lightweight 10.4-inch tablet for reading, video and family sharing.",
+    "description": "Tab S Lite is the easy-going tablet for everyone in the house. Multiple user profiles and a dedicated kids' mode let the whole family share one device safely.\n\nIts 10.4-inch display features a low blue light mode for comfortable night-time reading, and the 7,040 mAh battery streams video for up to 13 hours.\n\nIncludes a USB-C cable and power adapter. Kairo tablets receive at least five years of software updates, and every purchase is protected by our 30-day return policy.",
+    "price": 279.99,
+    "compareAtPrice": null,
+    "stock": 140,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "10.4\" 2000×1200 LCD"
+      },
+      {
+        "key": "Processor",
+        "value": "Kairo Volt 6 octa-core"
+      },
+      {
+        "key": "Storage",
+        "value": "64 GB, microSD up to 1 TB"
+      },
+      {
+        "key": "Battery",
+        "value": "7,040 mAh"
+      },
+      {
+        "key": "Cameras",
+        "value": "8 MP rear, 5 MP front"
+      },
+      {
+        "key": "Weight",
+        "value": "465 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 19,
+    "soldCount": 20,
+    "viewCount": 1103,
+    "visual": "tablet",
+    "palette": [
+      "#94a3b8",
+      "#a78bfa",
+      "#ede9fe"
+    ]
+  },
+  {
+    "name": "Voltix Canvas Pro 13",
+    "slug": "voltix-canvas-pro-13",
+    "brand": "voltix",
+    "category": "tablets",
+    "shortDescription": "A 13-inch OLED pro tablet built for illustrators and photo editors.",
+    "description": "Canvas Pro 13 gives creatives a huge, colour-accurate OLED canvas that is factory calibrated to Delta E < 1. Its matte nano-texture glass gives the pen a satisfying paper-like bite.\n\nThe included Canvas Pen 2 has tilt and hover detection, and the tablet runs full desktop creative apps thanks to a laptop-class processor and 16 GB of RAM.\n\nIncludes a USB-C cable and power adapter. Voltix tablets receive at least five years of software updates, and every purchase is protected by our 30-day return policy.",
+    "price": 1099.99,
+    "compareAtPrice": 1436.99,
+    "stock": 2,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "13\" 2880×1920 OLED, 120 Hz"
+      },
+      {
+        "key": "Processor",
+        "value": "Voltix V9 Pro"
+      },
+      {
+        "key": "Memory",
+        "value": "16 GB"
+      },
+      {
+        "key": "Storage",
+        "value": "512 GB"
+      },
+      {
+        "key": "Pen",
+        "value": "Canvas Pen 2 included"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 10 hours"
+      },
+      {
+        "key": "Weight",
+        "value": "640 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 159,
+    "soldCount": 1864,
+    "viewCount": 22596,
+    "visual": "tablet",
+    "palette": [
+      "#1f2937",
+      "#f97316",
+      "#ffedd5"
+    ]
+  },
+  {
+    "name": "NovaPad Mini",
+    "slug": "novapad-mini",
+    "brand": "novatech",
+    "category": "tablets",
+    "shortDescription": "An 8.3-inch tablet that fits in a jacket pocket but does it all.",
+    "description": "NovaPad Mini packs the full NovaPad experience into a compact 8.3-inch body that you can hold comfortably in one hand — ideal for reading, note-taking and travel.\n\nA powerful chip makes it surprisingly capable for gaming and photo editing, and 5G support keeps you connected far from Wi-Fi.\n\nIncludes a USB-C cable and power adapter. Novatech tablets receive at least five years of software updates, and every purchase is protected by our 30-day return policy.",
+    "price": 449.99,
+    "compareAtPrice": 732.99,
+    "stock": 131,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "8.3\" 2266×1488 LCD"
+      },
+      {
+        "key": "Processor",
+        "value": "Nova N3 octa-core"
+      },
+      {
+        "key": "Storage",
+        "value": "128 GB"
+      },
+      {
+        "key": "Connectivity",
+        "value": "Wi-Fi 6E, optional 5G"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 10 hours"
+      },
+      {
+        "key": "Weight",
+        "value": "293 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 123,
+    "soldCount": 149,
+    "viewCount": 1338,
+    "visual": "tablet",
+    "palette": [
+      "#c4b5fd",
+      "#ec4899",
+      "#fce7f3"
+    ]
+  },
+  {
+    "name": "Sonique Arc ANC Headphones",
+    "slug": "sonique-arc-anc-headphones",
+    "brand": "sonique",
+    "category": "audio",
+    "shortDescription": "Over-ear headphones with adaptive noise cancelling and 40-hour battery life.",
+    "description": "Arc ANC uses eight microphones and a dedicated noise processor to silence planes, trains and open-plan offices. Adaptive mode continuously tunes cancellation to your surroundings.\n\nCustom 40 mm drivers deliver detailed, balanced sound with deep, controlled bass, and memory-foam cushions keep them comfortable for hours. Forty hours of playback with ANC on — and five minutes of charging gives you three more.\n\nPair it once and it remembers up to eight devices. Comes with a USB-C charging cable, a travel pouch and Sonique's 2-year warranty.",
+    "price": 349.99,
+    "compareAtPrice": null,
+    "stock": 28,
+    "specs": [
+      {
+        "key": "Driver",
+        "value": "40 mm dynamic"
+      },
+      {
+        "key": "Noise cancelling",
+        "value": "Adaptive, 8 microphones"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 40 hours (ANC on)"
+      },
+      {
+        "key": "Charging",
+        "value": "USB-C, 5 min = 3 h"
+      },
+      {
+        "key": "Bluetooth",
+        "value": "5.3, multipoint"
+      },
+      {
+        "key": "Codecs",
+        "value": "AAC, LDAC"
+      },
+      {
+        "key": "Weight",
+        "value": "254 g"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 38,
+    "soldCount": 0,
+    "viewCount": 514,
+    "visual": "headphones",
+    "palette": [
+      "#1f2937",
+      "#f472b6",
+      "#fbcfe8"
+    ]
+  },
+  {
+    "name": "Sonique Pulse Buds Pro",
+    "slug": "sonique-pulse-buds-pro",
+    "brand": "sonique",
+    "category": "audio",
+    "shortDescription": "True wireless earbuds with spatial audio and pro-level noise cancelling.",
+    "description": "Pulse Buds Pro sit flush and secure in your ears, with three sizes of memory-foam tips to find the perfect seal. Head-tracked spatial audio places sound around you for an immersive experience.\n\nNoise cancelling blocks out up to 98% of background noise, and transparency mode lets you hear the world when you need to. The pocketable case supports wireless charging.\n\nPair it once and it remembers up to eight devices. Comes with a USB-C charging cable, a travel pouch and Sonique's 2-year warranty.",
+    "price": 199.99,
+    "compareAtPrice": 250.99,
+    "stock": 62,
+    "specs": [
+      {
+        "key": "Driver",
+        "value": "11 mm dynamic"
+      },
+      {
+        "key": "Noise cancelling",
+        "value": "Hybrid ANC"
+      },
+      {
+        "key": "Battery",
+        "value": "8 h buds + 24 h case"
+      },
+      {
+        "key": "Water resistance",
+        "value": "IPX5"
+      },
+      {
+        "key": "Charging",
+        "value": "USB-C, Qi wireless"
+      },
+      {
+        "key": "Bluetooth",
+        "value": "5.3"
+      },
+      {
+        "key": "Weight",
+        "value": "5.3 g per bud"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 64,
+    "soldCount": 693,
+    "viewCount": 7834,
+    "visual": "earbuds",
+    "palette": [
+      "#f8fafc",
+      "#6366f1",
+      "#e0e7ff"
+    ]
+  },
+  {
+    "name": "Sonique Boom Go Speaker",
+    "slug": "sonique-boom-go-speaker",
+    "brand": "sonique",
+    "category": "audio",
+    "shortDescription": "A rugged, waterproof portable speaker with 360° sound and 20-hour battery.",
+    "description": "Boom Go is made for beaches, campsites and backyard barbecues. Its cylindrical design fires sound in every direction, so everyone gets the same great mix.\n\nIt's IP67 dustproof and waterproof — it even floats — and pairs with a second Boom Go for true stereo. Twenty hours of playtime keeps the party going well into the night.\n\nPair it once and it remembers up to eight devices. Comes with a USB-C charging cable, a travel pouch and Sonique's 2-year warranty.",
+    "price": 129.99,
+    "compareAtPrice": null,
+    "stock": 27,
+    "specs": [
+      {
+        "key": "Output",
+        "value": "30 W, 360°"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 20 hours"
+      },
+      {
+        "key": "Water resistance",
+        "value": "IP67, floats"
+      },
+      {
+        "key": "Bluetooth",
+        "value": "5.3, 40 m range"
+      },
+      {
+        "key": "Stereo pairing",
+        "value": "Yes"
+      },
+      {
+        "key": "Weight",
+        "value": "680 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 12,
+    "soldCount": 1090,
+    "viewCount": 7363,
+    "visual": "speaker",
+    "palette": [
+      "#0ea5e9",
+      "#f59e0b",
+      "#e0f2fe"
+    ]
+  },
+  {
+    "name": "Sonique Studio One Headphones",
+    "slug": "sonique-studio-one-headphones",
+    "brand": "sonique",
+    "category": "audio",
+    "shortDescription": "Closed-back studio monitors tuned for flat, accurate mixing and long sessions.",
+    "description": "Studio One headphones are trusted by producers and podcasters for their honest, uncoloured sound. Closed-back cups isolate you from the room, so you hear every detail of your mix.\n\nVelour-wrapped memory-foam pads and a padded steel headband stay comfortable through all-day sessions. The detachable cable has a twist-lock connector, and a coiled cable is included too.\n\nPair it once and it remembers up to eight devices. Comes with a USB-C charging cable, a travel pouch and Sonique's 2-year warranty.",
+    "price": 149.99,
+    "compareAtPrice": 169.99,
+    "stock": 75,
+    "specs": [
+      {
+        "key": "Type",
+        "value": "Closed-back, over-ear"
+      },
+      {
+        "key": "Driver",
+        "value": "45 mm neodymium"
+      },
+      {
+        "key": "Frequency response",
+        "value": "5 Hz – 40 kHz"
+      },
+      {
+        "key": "Impedance",
+        "value": "38 Ω"
+      },
+      {
+        "key": "Cable",
+        "value": "Detachable, straight + coiled"
+      },
+      {
+        "key": "Weight",
+        "value": "285 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 101,
+    "soldCount": 0,
+    "viewCount": 103,
+    "visual": "headphones",
+    "palette": [
+      "#57534e",
+      "#d4a373",
+      "#f5ebe0"
+    ]
+  },
+  {
+    "name": "Kairo Buds Lite",
+    "slug": "kairo-buds-lite",
+    "brand": "kairo",
+    "category": "audio",
+    "shortDescription": "Feather-light earbuds with punchy sound and 30 hours of total playtime.",
+    "description": "Kairo Buds Lite deliver big, energetic sound in a tiny package. At 4 g per bud you'll barely notice them during a workout or commute.\n\nQuick pairing connects them instantly to Kairo phones, and the companion app offers a 10-band EQ. Sweat- and splash-resistant to IPX4.\n\nPair it once and it remembers up to eight devices. Comes with a USB-C charging cable, a travel pouch and Kairo's 2-year warranty.",
+    "price": 69.99,
+    "compareAtPrice": 86.99,
+    "stock": 40,
+    "specs": [
+      {
+        "key": "Driver",
+        "value": "10 mm dynamic"
+      },
+      {
+        "key": "Battery",
+        "value": "7 h buds + 23 h case"
+      },
+      {
+        "key": "Water resistance",
+        "value": "IPX4"
+      },
+      {
+        "key": "Charging",
+        "value": "USB-C"
+      },
+      {
+        "key": "Bluetooth",
+        "value": "5.3"
+      },
+      {
+        "key": "Weight",
+        "value": "4 g per bud"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 155,
+    "soldCount": 935,
+    "viewCount": 9126,
+    "visual": "earbuds",
+    "palette": [
+      "#a7f3d0",
+      "#0f766e",
+      "#ecfdf5"
+    ]
+  },
+  {
+    "name": "Kairo Watch 3",
+    "slug": "kairo-watch-3",
+    "brand": "kairo",
+    "category": "wearables",
+    "shortDescription": "A sleek smartwatch with ECG, sleep coaching and a bright always-on display.",
+    "description": "Kairo Watch 3 tracks heart rate, blood oxygen, ECG and skin temperature, turning the data into clear daily readiness scores. Personalised sleep coaching helps you build better habits.\n\nThe sapphire-protected AMOLED display is easy to read in direct sunlight, and LTE models let you leave your phone at home. Battery life reaches 2 days with always-on enabled.\n\nCompatible with iOS and Android. Fully water resistant for swimming and backed by a 2-year Kairo warranty — straps can be swapped in seconds without tools.",
+    "price": 329.99,
+    "compareAtPrice": 538.99,
+    "stock": 22,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "1.4\" AMOLED, always-on"
+      },
+      {
+        "key": "Sensors",
+        "value": "HR, SpO2, ECG, skin temperature"
+      },
+      {
+        "key": "GPS",
+        "value": "Dual-band"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 48 hours"
+      },
+      {
+        "key": "Water resistance",
+        "value": "5 ATM"
+      },
+      {
+        "key": "Case",
+        "value": "44 mm aluminium"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 141,
+    "soldCount": 2450,
+    "viewCount": 17580,
+    "visual": "smartwatch",
+    "palette": [
+      "#1f2937",
+      "#34d399",
+      "#a7f3d0"
+    ]
+  },
+  {
+    "name": "Pulsefit Stride Band",
+    "slug": "pulsefit-stride-band",
+    "brand": "pulsefit",
+    "category": "wearables",
+    "shortDescription": "A slim fitness band with 14-day battery life and 100+ workout modes.",
+    "description": "Stride Band is the easiest way to start tracking your activity. It automatically recognises walks, runs and swims, and nudges you to move when you've been sitting too long.\n\nWith 14 days of battery, you can track sleep every night without worrying about charging. The soft silicone strap is comfortable enough to forget you're wearing it.\n\nCompatible with iOS and Android. Fully water resistant for swimming and backed by a 2-year Pulsefit warranty — straps can be swapped in seconds without tools.",
+    "price": 89.99,
+    "compareAtPrice": null,
+    "stock": 125,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "1.1\" AMOLED"
+      },
+      {
+        "key": "Sensors",
+        "value": "HR, SpO2, accelerometer"
+      },
+      {
+        "key": "Workout modes",
+        "value": "100+"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 14 days"
+      },
+      {
+        "key": "Water resistance",
+        "value": "5 ATM"
+      },
+      {
+        "key": "Weight",
+        "value": "21 g"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 126,
+    "soldCount": 809,
+    "viewCount": 7690,
+    "visual": "smartwatch",
+    "palette": [
+      "#6366f1",
+      "#f472b6",
+      "#e0e7ff"
+    ]
+  },
+  {
+    "name": "Pulsefit Trail GPS Watch",
+    "slug": "pulsefit-trail-gps-watch",
+    "brand": "pulsefit",
+    "category": "wearables",
+    "shortDescription": "A rugged multisport GPS watch with offline maps and a 3-week battery.",
+    "description": "Trail GPS is built for ultrarunners, hikers and triathletes. Preloaded topographic maps and turn-by-turn navigation keep you on course even without signal.\n\nA fibre-reinforced case and scratch-resistant lens shrug off knocks, while solar-assisted charging stretches battery life to three weeks in smartwatch mode.\n\nCompatible with iOS and Android. Fully water resistant for swimming and backed by a 2-year Pulsefit warranty — straps can be swapped in seconds without tools.",
+    "price": 249.99,
+    "compareAtPrice": null,
+    "stock": 147,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "1.3\" transflective MIP"
+      },
+      {
+        "key": "GPS",
+        "value": "Multi-band, offline maps"
+      },
+      {
+        "key": "Sensors",
+        "value": "HR, SpO2, barometric altimeter, compass"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 21 days"
+      },
+      {
+        "key": "Water resistance",
+        "value": "10 ATM"
+      },
+      {
+        "key": "Case",
+        "value": "47 mm fibre-reinforced polymer"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 177,
+    "soldCount": 499,
+    "viewCount": 5171,
+    "visual": "smartwatch",
+    "palette": [
+      "#365314",
+      "#f97316",
+      "#ecfccb"
+    ]
+  },
+  {
+    "name": "Nova Watch Classic",
+    "slug": "nova-watch-classic",
+    "brand": "novatech",
+    "category": "wearables",
+    "shortDescription": "A refined hybrid of classic watch design and modern health tracking.",
+    "description": "Nova Watch Classic pairs a polished stainless-steel case and rotating bezel with a vibrant round display, so it looks as good at dinner as it does at the gym.\n\nIt tracks heart rate, stress and sleep, offers contactless payments and lets you reply to messages with quick voice dictation. Swap the leather strap for any standard 22 mm band.\n\nCompatible with iOS and Android. Fully water resistant for swimming and backed by a 2-year Novatech warranty — straps can be swapped in seconds without tools.",
+    "price": 279.99,
+    "compareAtPrice": 347.99,
+    "stock": 78,
+    "specs": [
+      {
+        "key": "Display",
+        "value": "1.4\" round AMOLED"
+      },
+      {
+        "key": "Case",
+        "value": "46 mm stainless steel, rotating bezel"
+      },
+      {
+        "key": "Strap",
+        "value": "Genuine leather, 22 mm"
+      },
+      {
+        "key": "Sensors",
+        "value": "HR, SpO2, stress"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 72 hours"
+      },
+      {
+        "key": "Water resistance",
+        "value": "5 ATM"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 50,
+    "soldCount": 387,
+    "viewCount": 2496,
+    "visual": "smartwatch",
+    "palette": [
+      "#78716c",
+      "#d4a373",
+      "#f5ebe0"
+    ]
+  },
+  {
+    "name": "Quillo GaN 65W Charger",
+    "slug": "quillo-gan-65w-charger",
+    "brand": "quillo",
+    "category": "electronics-accessories",
+    "shortDescription": "A pocket-sized 65 W GaN charger that powers a laptop, tablet and phone at once.",
+    "description": "Thanks to gallium nitride technology, this 65 W charger is half the size of a standard laptop brick. Three ports intelligently share power between your devices.\n\nFold-flat prongs make it travel friendly, and active temperature monitoring keeps everything safe. A 1.5 m braided USB-C cable is included.\n\nDesigned to work with laptops, tablets and phones from every major manufacturer. Quillo accessories are covered by an 18-month warranty and free 30-day returns.",
+    "price": 49.99,
+    "compareAtPrice": 85.99,
+    "stock": 51,
+    "specs": [
+      {
+        "key": "Output",
+        "value": "65 W max"
+      },
+      {
+        "key": "Ports",
+        "value": "2× USB-C, 1× USB-A"
+      },
+      {
+        "key": "Technology",
+        "value": "GaN III"
+      },
+      {
+        "key": "Protocols",
+        "value": "USB PD 3.0, PPS, QC 4+"
+      },
+      {
+        "key": "Cable",
+        "value": "1.5 m braided USB-C"
+      },
+      {
+        "key": "Weight",
+        "value": "112 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 165,
+    "soldCount": 503,
+    "viewCount": 3099,
+    "visual": "charger",
+    "palette": [
+      "#f8fafc",
+      "#6366f1",
+      "#e0e7ff"
+    ]
+  },
+  {
+    "name": "Quillo Slim Mechanical Keyboard",
+    "slug": "quillo-slim-mechanical-keyboard",
+    "brand": "quillo",
+    "category": "electronics-accessories",
+    "shortDescription": "A low-profile wireless mechanical keyboard with hot-swappable switches.",
+    "description": "The Slim Mechanical brings the satisfying feel of mechanical switches to a low-profile aluminium chassis that sits comfortably on any desk.\n\nConnect up to three devices via Bluetooth or the 2.4 GHz receiver, and switch between them with a keystroke. Hot-swappable sockets let you try different switches without soldering.\n\nDesigned to work with laptops, tablets and phones from every major manufacturer. Quillo accessories are covered by an 18-month warranty and free 30-day returns.",
+    "price": 129.99,
+    "compareAtPrice": null,
+    "stock": 141,
+    "specs": [
+      {
+        "key": "Layout",
+        "value": "75%, 84 keys"
+      },
+      {
+        "key": "Switches",
+        "value": "Low-profile tactile, hot-swappable"
+      },
+      {
+        "key": "Connectivity",
+        "value": "Bluetooth 5.1, 2.4 GHz, USB-C"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 200 hours (backlight off)"
+      },
+      {
+        "key": "Frame",
+        "value": "CNC aluminium"
+      },
+      {
+        "key": "Weight",
+        "value": "620 g"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 59,
+    "soldCount": 12,
+    "viewCount": 561,
+    "visual": "keyboard",
+    "palette": [
+      "#e5e7eb",
+      "#f59e0b",
+      "#f9fafb"
+    ]
+  },
+  {
+    "name": "Quillo Glide Wireless Mouse",
+    "slug": "quillo-glide-wireless-mouse",
+    "brand": "quillo",
+    "category": "electronics-accessories",
+    "shortDescription": "An ergonomic wireless mouse with silent clicks and a hyper-fast scroll wheel.",
+    "description": "Glide is sculpted to support your hand in a natural position, reducing strain over long workdays. Silent switches keep things quiet in shared spaces.\n\nThe electromagnetic scroll wheel flies through long documents at 1,000 lines per second, and the 8K DPI sensor tracks even on glass.\n\nDesigned to work with laptops, tablets and phones from every major manufacturer. Quillo accessories are covered by an 18-month warranty and free 30-day returns.",
+    "price": 59.99,
+    "compareAtPrice": null,
+    "stock": 126,
+    "specs": [
+      {
+        "key": "Sensor",
+        "value": "8,000 DPI, tracks on glass"
+      },
+      {
+        "key": "Buttons",
+        "value": "6, customisable"
+      },
+      {
+        "key": "Connectivity",
+        "value": "Bluetooth, 2.4 GHz"
+      },
+      {
+        "key": "Battery",
+        "value": "Up to 70 days, USB-C"
+      },
+      {
+        "key": "Weight",
+        "value": "141 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 122,
+    "soldCount": 80,
+    "viewCount": 1216,
+    "visual": "mouse",
+    "palette": [
+      "#374151",
+      "#22d3ee",
+      "#cffafe"
+    ]
+  },
+  {
+    "name": "Voltix Vlog Cam Z50",
+    "slug": "voltix-vlog-cam-z50",
+    "brand": "voltix",
+    "category": "electronics-accessories",
+    "shortDescription": "A compact mirrorless camera with 4K60 video, a flip screen and fast autofocus.",
+    "description": "Z50 is designed for creators who want stunning image quality without the bulk. Its 24 MP APS-C sensor delivers creamy background blur and clean low-light footage.\n\nEye-tracking autofocus locks onto faces instantly, and the fully articulating screen makes self-recording effortless. The kit includes a versatile 16–50 mm lens.\n\nDesigned to work with laptops, tablets and phones from every major manufacturer. Voltix accessories are covered by an 18-month warranty and free 30-day returns.",
+    "price": 899.99,
+    "compareAtPrice": null,
+    "stock": 108,
+    "specs": [
+      {
+        "key": "Sensor",
+        "value": "24.2 MP APS-C"
+      },
+      {
+        "key": "Video",
+        "value": "4K 60p, 10-bit"
+      },
+      {
+        "key": "Autofocus",
+        "value": "Hybrid, eye and subject tracking"
+      },
+      {
+        "key": "Screen",
+        "value": "3\" fully articulating touch"
+      },
+      {
+        "key": "Lens",
+        "value": "16–50 mm f/3.5–6.3 kit"
+      },
+      {
+        "key": "Weight",
+        "value": "395 g (body)"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 5,
+    "soldCount": 3,
+    "viewCount": 677,
+    "visual": "camera",
+    "palette": [
+      "#27272a",
+      "#f59e0b",
+      "#fef3c7"
+    ]
+  },
+  {
+    "name": "Quillo PowerCore 20K Power Bank",
+    "slug": "quillo-powercore-20k-power-bank",
+    "brand": "quillo",
+    "category": "electronics-accessories",
+    "shortDescription": "A 20,000 mAh power bank that charges a laptop at 45 W.",
+    "description": "PowerCore 20K holds enough energy to charge a phone four times or top up a laptop to full. The smart display shows exact remaining charge and estimated time.\n\nIts 45 W USB-C port charges itself in just two hours, and the slim aluminium shell slides easily into a backpack. Approved for carry-on luggage.\n\nDesigned to work with laptops, tablets and phones from every major manufacturer. Quillo accessories are covered by an 18-month warranty and free 30-day returns.",
+    "price": 69.99,
+    "compareAtPrice": null,
+    "stock": 67,
+    "specs": [
+      {
+        "key": "Capacity",
+        "value": "20,000 mAh / 72 Wh"
+      },
+      {
+        "key": "Output",
+        "value": "45 W USB-C, 18 W USB-A"
+      },
+      {
+        "key": "Recharge time",
+        "value": "~2 hours"
+      },
+      {
+        "key": "Ports",
+        "value": "2× USB-C, 1× USB-A"
+      },
+      {
+        "key": "Display",
+        "value": "Smart digital"
+      },
+      {
+        "key": "Weight",
+        "value": "350 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 103,
+    "soldCount": 440,
+    "viewCount": 4138,
+    "visual": "charger",
+    "palette": [
+      "#1e293b",
+      "#84cc16",
+      "#ecfccb"
+    ]
+  },
+  {
+    "name": "Essential Organic Tee",
+    "slug": "essential-organic-tee",
+    "brand": "urbanthread",
+    "category": "men",
+    "shortDescription": "A midweight organic cotton tee with a relaxed, modern fit.",
+    "description": "The Essential Tee is the foundation of a great wardrobe. Cut from 180 gsm organic cotton jersey, it has enough structure to hold its shape yet softens beautifully with every wash.\n\nA slightly dropped shoulder and straight hem give it a relaxed fit that looks just as good tucked in as worn loose. Pre-shrunk, so the fit you buy is the fit you keep.\n\nOur model is 6'1\" (185 cm) and wears a size M. Machine wash cold with similar colours and hang to dry to keep the fit and colour looking new.",
+    "price": 29.99,
+    "compareAtPrice": null,
+    "stock": 109,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "100% organic cotton, 180 gsm"
+      },
+      {
+        "key": "Fit",
+        "value": "Relaxed"
+      },
+      {
+        "key": "Neckline",
+        "value": "Ribbed crew"
+      },
+      {
+        "key": "Origin",
+        "value": "Made in Portugal"
+      },
+      {
+        "key": "Care",
+        "value": "Machine wash cold"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 178,
+    "soldCount": 1079,
+    "viewCount": 5692,
+    "visual": "tshirt",
+    "palette": [
+      "#f5f5f4",
+      "#1f2937",
+      "#e7e5e4"
+    ],
+    "variants": [
+      {
+        "color": "White",
+        "colorHex": "#f5f5f4",
+        "size": "S",
+        "stock": 3
+      },
+      {
+        "color": "White",
+        "colorHex": "#f5f5f4",
+        "size": "M",
+        "stock": 6
+      },
+      {
+        "color": "White",
+        "colorHex": "#f5f5f4",
+        "size": "L",
+        "stock": 10
+      },
+      {
+        "color": "White",
+        "colorHex": "#f5f5f4",
+        "size": "XL",
+        "stock": 12
+      },
+      {
+        "color": "Black",
+        "colorHex": "#18181b",
+        "size": "S",
+        "stock": 10
+      },
+      {
+        "color": "Black",
+        "colorHex": "#18181b",
+        "size": "M",
+        "stock": 6
+      },
+      {
+        "color": "Black",
+        "colorHex": "#18181b",
+        "size": "L",
+        "stock": 11
+      },
+      {
+        "color": "Black",
+        "colorHex": "#18181b",
+        "size": "XL",
+        "stock": 7
+      },
+      {
+        "color": "Olive",
+        "colorHex": "#5b6b3a",
+        "size": "S",
+        "stock": 8
+      },
+      {
+        "color": "Olive",
+        "colorHex": "#5b6b3a",
+        "size": "M",
+        "stock": 15
+      },
+      {
+        "color": "Olive",
+        "colorHex": "#5b6b3a",
+        "size": "L",
+        "stock": 9
+      },
+      {
+        "color": "Olive",
+        "colorHex": "#5b6b3a",
+        "size": "XL",
+        "stock": 12
+      }
+    ]
+  },
+  {
+    "name": "Heavyweight Fleece Hoodie",
+    "slug": "heavyweight-fleece-hoodie",
+    "brand": "halden-co",
+    "category": "men",
+    "shortDescription": "A 450 gsm brushed-fleece hoodie with a structured hood and kangaroo pocket.",
+    "description": "Built from dense 450 gsm loopback cotton brushed on the inside, this hoodie feels substantial and incredibly soft. The double-layer hood holds its shape all day.\n\nRibbed cuffs and hem keep the warmth in, and flat drawcords with metal tips add a refined finish. A boxy fit leaves room for layering.\n\nOur model is 6'1\" (185 cm) and wears a size M. Machine wash cold with similar colours and hang to dry to keep the fit and colour looking new.",
+    "price": 79.99,
+    "compareAtPrice": null,
+    "stock": 97,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "100% cotton fleece, 450 gsm"
+      },
+      {
+        "key": "Fit",
+        "value": "Boxy"
+      },
+      {
+        "key": "Hood",
+        "value": "Double-layer"
+      },
+      {
+        "key": "Pocket",
+        "value": "Kangaroo"
+      },
+      {
+        "key": "Care",
+        "value": "Machine wash cold, tumble dry low"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 148,
+    "soldCount": 399,
+    "viewCount": 2538,
+    "visual": "hoodie",
+    "palette": [
+      "#9ca3af",
+      "#1f2937",
+      "#f3f4f6"
+    ],
+    "variants": [
+      {
+        "color": "Heather Grey",
+        "colorHex": "#9ca3af",
+        "size": "S",
+        "stock": 7
+      },
+      {
+        "color": "Heather Grey",
+        "colorHex": "#9ca3af",
+        "size": "M",
+        "stock": 7
+      },
+      {
+        "color": "Heather Grey",
+        "colorHex": "#9ca3af",
+        "size": "L",
+        "stock": 9
+      },
+      {
+        "color": "Heather Grey",
+        "colorHex": "#9ca3af",
+        "size": "XL",
+        "stock": 11
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "S",
+        "stock": 7
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "M",
+        "stock": 8
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "L",
+        "stock": 7
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "XL",
+        "stock": 10
+      },
+      {
+        "color": "Forest",
+        "colorHex": "#1f4d3a",
+        "size": "S",
+        "stock": 8
+      },
+      {
+        "color": "Forest",
+        "colorHex": "#1f4d3a",
+        "size": "M",
+        "stock": 9
+      },
+      {
+        "color": "Forest",
+        "colorHex": "#1f4d3a",
+        "size": "L",
+        "stock": 7
+      },
+      {
+        "color": "Forest",
+        "colorHex": "#1f4d3a",
+        "size": "XL",
+        "stock": 7
+      }
+    ]
+  },
+  {
+    "name": "Summit Down Jacket",
+    "slug": "summit-down-jacket",
+    "brand": "northpeak",
+    "category": "men",
+    "shortDescription": "A lightweight 700-fill down jacket that packs into its own pocket.",
+    "description": "Summit Down is your go-to insulation layer from autumn city days to alpine mornings. Responsibly sourced 700-fill-power down delivers serious warmth for its weight.\n\nThe ripstop shell is treated with a PFC-free water repellent to shrug off light rain and snow, and the whole jacket packs into its chest pocket for travel.\n\nOur model is 6'1\" (185 cm) and wears a size M. Machine wash cold with similar colours and hang to dry to keep the fit and colour looking new.",
+    "price": 229.99,
+    "compareAtPrice": null,
+    "stock": 181,
+    "specs": [
+      {
+        "key": "Shell",
+        "value": "100% recycled ripstop nylon"
+      },
+      {
+        "key": "Insulation",
+        "value": "700-fill RDS down"
+      },
+      {
+        "key": "Fit",
+        "value": "Regular"
+      },
+      {
+        "key": "Weight",
+        "value": "340 g"
+      },
+      {
+        "key": "Features",
+        "value": "Packable, DWR finish, zip hand pockets"
+      },
+      {
+        "key": "Care",
+        "value": "Machine wash cold, tumble dry with tennis balls"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 152,
+    "soldCount": 522,
+    "viewCount": 6100,
+    "visual": "jacket",
+    "palette": [
+      "#1f2937",
+      "#f97316",
+      "#e5e7eb"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "colorHex": "#1f2937",
+        "size": "S",
+        "stock": 6
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1f2937",
+        "size": "M",
+        "stock": 14
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1f2937",
+        "size": "L",
+        "stock": 18
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1f2937",
+        "size": "XL",
+        "stock": 16
+      },
+      {
+        "color": "Forest",
+        "colorHex": "#1f4d3a",
+        "size": "S",
+        "stock": 18
+      },
+      {
+        "color": "Forest",
+        "colorHex": "#1f4d3a",
+        "size": "M",
+        "stock": 17
+      },
+      {
+        "color": "Forest",
+        "colorHex": "#1f4d3a",
+        "size": "L",
+        "stock": 18
+      },
+      {
+        "color": "Forest",
+        "colorHex": "#1f4d3a",
+        "size": "XL",
+        "stock": 8
+      },
+      {
+        "color": "Rust",
+        "colorHex": "#b45309",
+        "size": "S",
+        "stock": 19
+      },
+      {
+        "color": "Rust",
+        "colorHex": "#b45309",
+        "size": "M",
+        "stock": 19
+      },
+      {
+        "color": "Rust",
+        "colorHex": "#b45309",
+        "size": "L",
+        "stock": 19
+      },
+      {
+        "color": "Rust",
+        "colorHex": "#b45309",
+        "size": "XL",
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "name": "Selvedge Slim Jeans",
+    "slug": "selvedge-slim-jeans",
+    "brand": "halden-co",
+    "category": "men",
+    "shortDescription": "Slim-tapered jeans in 13.5 oz Japanese selvedge denim.",
+    "description": "Woven on vintage shuttle looms in Okayama, this 13.5 oz selvedge denim has a rich, slubby texture that will fade beautifully to your personal wear pattern.\n\nA slim-tapered leg sits comfortably below the waist, with a button fly, copper rivets and chain-stitched hems for authentic workwear detailing.\n\nOur model is 6'1\" (185 cm) and wears a size M. Machine wash cold with similar colours and hang to dry to keep the fit and colour looking new.",
+    "price": 119.99,
+    "compareAtPrice": null,
+    "stock": 132,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "100% cotton selvedge denim, 13.5 oz"
+      },
+      {
+        "key": "Fit",
+        "value": "Slim taper"
+      },
+      {
+        "key": "Rise",
+        "value": "Mid"
+      },
+      {
+        "key": "Closure",
+        "value": "Button fly"
+      },
+      {
+        "key": "Origin",
+        "value": "Japanese fabric, made in Portugal"
+      },
+      {
+        "key": "Care",
+        "value": "Wash inside out, cold, sparingly"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 45,
+    "soldCount": 1551,
+    "viewCount": 8171,
+    "visual": "jeans",
+    "palette": [
+      "#283a63",
+      "#d4a24c",
+      "#e0e7ff"
+    ],
+    "variants": [
+      {
+        "color": "Indigo",
+        "colorHex": "#283a63",
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "color": "Indigo",
+        "colorHex": "#283a63",
+        "size": "M",
+        "stock": 11
+      },
+      {
+        "color": "Indigo",
+        "colorHex": "#283a63",
+        "size": "L",
+        "stock": 17
+      },
+      {
+        "color": "Indigo",
+        "colorHex": "#283a63",
+        "size": "XL",
+        "stock": 22
+      },
+      {
+        "color": "Washed Blue",
+        "colorHex": "#5b7aa6",
+        "size": "S",
+        "stock": 17
+      },
+      {
+        "color": "Washed Blue",
+        "colorHex": "#5b7aa6",
+        "size": "M",
+        "stock": 23
+      },
+      {
+        "color": "Washed Blue",
+        "colorHex": "#5b7aa6",
+        "size": "L",
+        "stock": 8
+      },
+      {
+        "color": "Washed Blue",
+        "colorHex": "#5b7aa6",
+        "size": "XL",
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "name": "Piqué Polo Shirt",
+    "slug": "pique-polo-shirt",
+    "brand": "urbanthread",
+    "category": "men",
+    "shortDescription": "A breathable cotton piqué polo with a clean, tailored silhouette.",
+    "description": "Our Piqué Polo is cut from a textured cotton weave that breathes beautifully on warm days. A two-button placket and soft ribbed collar strike the balance between smart and relaxed.\n\nSide vents and a slightly longer back hem make it equally easy to wear tucked or untucked, from the office to the weekend.\n\nOur model is 6'1\" (185 cm) and wears a size M. Machine wash cold with similar colours and hang to dry to keep the fit and colour looking new.",
+    "price": 49.99,
+    "compareAtPrice": null,
+    "stock": 112,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "100% cotton piqué, 220 gsm"
+      },
+      {
+        "key": "Fit",
+        "value": "Tailored"
+      },
+      {
+        "key": "Collar",
+        "value": "Ribbed"
+      },
+      {
+        "key": "Placket",
+        "value": "Two-button"
+      },
+      {
+        "key": "Care",
+        "value": "Machine wash cold"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 164,
+    "soldCount": 2250,
+    "viewCount": 11885,
+    "visual": "tshirt",
+    "palette": [
+      "#1e293b",
+      "#e2e8f0",
+      "#f1f5f9"
+    ],
+    "variants": [
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "S",
+        "stock": 12
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "M",
+        "stock": 11
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "L",
+        "stock": 9
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "XL",
+        "stock": 4
+      },
+      {
+        "color": "White",
+        "colorHex": "#f8fafc",
+        "size": "S",
+        "stock": 9
+      },
+      {
+        "color": "White",
+        "colorHex": "#f8fafc",
+        "size": "M",
+        "stock": 8
+      },
+      {
+        "color": "White",
+        "colorHex": "#f8fafc",
+        "size": "L",
+        "stock": 13
+      },
+      {
+        "color": "White",
+        "colorHex": "#f8fafc",
+        "size": "XL",
+        "stock": 9
+      },
+      {
+        "color": "Sage",
+        "colorHex": "#9caf88",
+        "size": "S",
+        "stock": 6
+      },
+      {
+        "color": "Sage",
+        "colorHex": "#9caf88",
+        "size": "M",
+        "stock": 12
+      },
+      {
+        "color": "Sage",
+        "colorHex": "#9caf88",
+        "size": "L",
+        "stock": 13
+      },
+      {
+        "color": "Sage",
+        "colorHex": "#9caf88",
+        "size": "XL",
+        "stock": 6
+      }
+    ]
+  },
+  {
+    "name": "Linen Wrap Dress",
+    "slug": "linen-wrap-dress",
+    "brand": "atelier-maren",
+    "category": "women",
+    "shortDescription": "A breezy midi wrap dress cut from washed European linen.",
+    "description": "Our Linen Wrap Dress is made for warm days and long evenings. Garment-washed European flax linen gives it a lived-in softness from the very first wear.\n\nAn adjustable wrap tie flatters every figure, and the fluttered sleeves and midi length move beautifully as you walk. Concealed side-seam pockets add everyday practicality.\n\nOur model is 5'9\" (175 cm) and wears a size S. Gentle cycle or hand wash cold; reshape while damp and dry flat or on a hanger.",
+    "price": 139.99,
+    "compareAtPrice": null,
+    "stock": 124,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "100% European linen"
+      },
+      {
+        "key": "Fit",
+        "value": "Wrap, adjustable tie"
+      },
+      {
+        "key": "Length",
+        "value": "Midi"
+      },
+      {
+        "key": "Features",
+        "value": "Side pockets"
+      },
+      {
+        "key": "Origin",
+        "value": "Made in Lithuania"
+      },
+      {
+        "key": "Care",
+        "value": "Machine wash cold, line dry"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 128,
+    "soldCount": 1110,
+    "viewCount": 11654,
+    "visual": "dress",
+    "palette": [
+      "#d6b892",
+      "#7c2d12",
+      "#faf3e8"
+    ],
+    "variants": [
+      {
+        "color": "Sand",
+        "colorHex": "#d6b892",
+        "size": "S",
+        "stock": 7
+      },
+      {
+        "color": "Sand",
+        "colorHex": "#d6b892",
+        "size": "M",
+        "stock": 17
+      },
+      {
+        "color": "Sand",
+        "colorHex": "#d6b892",
+        "size": "L",
+        "stock": 17
+      },
+      {
+        "color": "Sand",
+        "colorHex": "#d6b892",
+        "size": "XL",
+        "stock": 6
+      },
+      {
+        "color": "Sage",
+        "colorHex": "#9caf88",
+        "size": "S",
+        "stock": 7
+      },
+      {
+        "color": "Sage",
+        "colorHex": "#9caf88",
+        "size": "M",
+        "stock": 15
+      },
+      {
+        "color": "Sage",
+        "colorHex": "#9caf88",
+        "size": "L",
+        "stock": 17
+      },
+      {
+        "color": "Sage",
+        "colorHex": "#9caf88",
+        "size": "XL",
+        "stock": 11
+      },
+      {
+        "color": "Terracotta",
+        "colorHex": "#c2410c",
+        "size": "S",
+        "stock": 5
+      },
+      {
+        "color": "Terracotta",
+        "colorHex": "#c2410c",
+        "size": "M",
+        "stock": 10
+      },
+      {
+        "color": "Terracotta",
+        "colorHex": "#c2410c",
+        "size": "L",
+        "stock": 8
+      },
+      {
+        "color": "Terracotta",
+        "colorHex": "#c2410c",
+        "size": "XL",
+        "stock": 4
+      }
+    ]
+  },
+  {
+    "name": "Silk Slip Dress",
+    "slug": "silk-slip-dress",
+    "brand": "atelier-maren",
+    "category": "women",
+    "shortDescription": "A bias-cut slip dress in heavyweight sandwashed silk.",
+    "description": "Cut on the bias from 22 momme sandwashed silk, this slip dress skims the body and catches the light with a soft, pearly lustre.\n\nAdjustable spaghetti straps and a cowl neckline make it effortlessly elegant on its own, or layer it over a fine knit for cooler days.\n\nOur model is 5'9\" (175 cm) and wears a size S. Gentle cycle or hand wash cold; reshape while damp and dry flat or on a hanger.",
+    "price": 189.99,
+    "compareAtPrice": null,
+    "stock": 3,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "100% mulberry silk, 22 momme"
+      },
+      {
+        "key": "Fit",
+        "value": "Bias cut"
+      },
+      {
+        "key": "Length",
+        "value": "Midi"
+      },
+      {
+        "key": "Neckline",
+        "value": "Cowl"
+      },
+      {
+        "key": "Care",
+        "value": "Hand wash cold or dry clean"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 4,
+    "soldCount": 0,
+    "viewCount": 581,
+    "visual": "dress",
+    "palette": [
+      "#e9d6b9",
+      "#a16207",
+      "#fdf8f0"
+    ],
+    "variants": [
+      {
+        "color": "Champagne",
+        "colorHex": "#e9d6b9",
+        "size": "S",
+        "stock": 0
+      },
+      {
+        "color": "Champagne",
+        "colorHex": "#e9d6b9",
+        "size": "M",
+        "stock": 0
+      },
+      {
+        "color": "Champagne",
+        "colorHex": "#e9d6b9",
+        "size": "L",
+        "stock": 1
+      },
+      {
+        "color": "Champagne",
+        "colorHex": "#e9d6b9",
+        "size": "XL",
+        "stock": 1
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "S",
+        "stock": 0
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "M",
+        "stock": 1
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "L",
+        "stock": 0
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "XL",
+        "stock": 0
+      },
+      {
+        "color": "Emerald",
+        "colorHex": "#065f46",
+        "size": "S",
+        "stock": 0
+      },
+      {
+        "color": "Emerald",
+        "colorHex": "#065f46",
+        "size": "M",
+        "stock": 0
+      },
+      {
+        "color": "Emerald",
+        "colorHex": "#065f46",
+        "size": "L",
+        "stock": 0
+      },
+      {
+        "color": "Emerald",
+        "colorHex": "#065f46",
+        "size": "XL",
+        "stock": 0
+      }
+    ]
+  },
+  {
+    "name": "Tailored Wool Blazer",
+    "slug": "tailored-wool-blazer",
+    "brand": "atelier-maren",
+    "category": "women",
+    "shortDescription": "A sharply tailored single-breasted blazer in Italian wool blend.",
+    "description": "This blazer is cut with a softly structured shoulder and a gently nipped waist that flatters without feeling stiff. The Italian wool-blend fabric resists creasing through long days.\n\nFully lined in smooth viscose, it slips easily over knits and shirts. Wear it with matching trousers or throw it over jeans for instant polish.\n\nOur model is 5'9\" (175 cm) and wears a size S. Gentle cycle or hand wash cold; reshape while damp and dry flat or on a hanger.",
+    "price": 199.99,
+    "compareAtPrice": null,
+    "stock": 217,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "70% wool, 30% polyamide"
+      },
+      {
+        "key": "Lining",
+        "value": "100% viscose"
+      },
+      {
+        "key": "Fit",
+        "value": "Tailored, single-breasted"
+      },
+      {
+        "key": "Pockets",
+        "value": "Flap pockets, inner pocket"
+      },
+      {
+        "key": "Care",
+        "value": "Dry clean only"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 128,
+    "soldCount": 1183,
+    "viewCount": 9855,
+    "visual": "jacket",
+    "palette": [
+      "#b08457",
+      "#1c1917",
+      "#f5ebe0"
+    ],
+    "variants": [
+      {
+        "color": "Camel",
+        "colorHex": "#b08457",
+        "size": "S",
+        "stock": 31
+      },
+      {
+        "color": "Camel",
+        "colorHex": "#b08457",
+        "size": "M",
+        "stock": 19
+      },
+      {
+        "color": "Camel",
+        "colorHex": "#b08457",
+        "size": "L",
+        "stock": 33
+      },
+      {
+        "color": "Camel",
+        "colorHex": "#b08457",
+        "size": "XL",
+        "stock": 36
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "S",
+        "stock": 17
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "M",
+        "stock": 29
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "L",
+        "stock": 31
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "XL",
+        "stock": 21
+      }
+    ]
+  },
+  {
+    "name": "High-Rise Mom Jeans",
+    "slug": "high-rise-mom-jeans",
+    "brand": "urbanthread",
+    "category": "women",
+    "shortDescription": "Rigid-denim mom jeans with a high waist and relaxed tapered leg.",
+    "description": "Our Mom Jeans are made from 100% rigid cotton denim with a vintage-inspired wash. The high rise sits at your natural waist for a flattering, nostalgic silhouette.\n\nA roomy hip and thigh taper to an ankle-grazing hem, perfect with sneakers or loafers. The denim breaks in and moulds to you over time.\n\nOur model is 5'9\" (175 cm) and wears a size S. Gentle cycle or hand wash cold; reshape while damp and dry flat or on a hanger.",
+    "price": 89.99,
+    "compareAtPrice": 133.99,
+    "stock": 105,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "100% cotton rigid denim, 12 oz"
+      },
+      {
+        "key": "Fit",
+        "value": "Relaxed tapered"
+      },
+      {
+        "key": "Rise",
+        "value": "High"
+      },
+      {
+        "key": "Inseam",
+        "value": "27\""
+      },
+      {
+        "key": "Care",
+        "value": "Machine wash cold, inside out"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 123,
+    "soldCount": 16,
+    "viewCount": 984,
+    "visual": "jeans",
+    "palette": [
+      "#9db4d4",
+      "#c2410c",
+      "#eff6ff"
+    ],
+    "variants": [
+      {
+        "color": "Light Wash",
+        "colorHex": "#9db4d4",
+        "size": "S",
+        "stock": 12
+      },
+      {
+        "color": "Light Wash",
+        "colorHex": "#9db4d4",
+        "size": "M",
+        "stock": 13
+      },
+      {
+        "color": "Light Wash",
+        "colorHex": "#9db4d4",
+        "size": "L",
+        "stock": 16
+      },
+      {
+        "color": "Light Wash",
+        "colorHex": "#9db4d4",
+        "size": "XL",
+        "stock": 18
+      },
+      {
+        "color": "Mid Wash",
+        "colorHex": "#4f6d99",
+        "size": "S",
+        "stock": 13
+      },
+      {
+        "color": "Mid Wash",
+        "colorHex": "#4f6d99",
+        "size": "M",
+        "stock": 13
+      },
+      {
+        "color": "Mid Wash",
+        "colorHex": "#4f6d99",
+        "size": "L",
+        "stock": 11
+      },
+      {
+        "color": "Mid Wash",
+        "colorHex": "#4f6d99",
+        "size": "XL",
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "name": "Cloud Fleece Hoodie",
+    "slug": "cloud-fleece-hoodie",
+    "brand": "urbanthread",
+    "category": "women",
+    "shortDescription": "A cropped, cloud-soft hoodie in recycled brushed fleece.",
+    "description": "The Cloud Fleece Hoodie lives up to its name — brushed recycled fleece makes it unbelievably soft, while the slightly cropped cut pairs perfectly with high-rise bottoms.\n\nDropped shoulders and wide ribbed cuffs give it a relaxed shape, and an oversized hood is made for cosy weekends.\n\nOur model is 5'9\" (175 cm) and wears a size S. Gentle cycle or hand wash cold; reshape while damp and dry flat or on a hanger.",
+    "price": 69.99,
+    "compareAtPrice": null,
+    "stock": 98,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "60% recycled polyester, 40% organic cotton"
+      },
+      {
+        "key": "Fit",
+        "value": "Relaxed, cropped"
+      },
+      {
+        "key": "Pocket",
+        "value": "Kangaroo"
+      },
+      {
+        "key": "Care",
+        "value": "Machine wash cold, tumble dry low"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 66,
+    "soldCount": 1311,
+    "viewCount": 8677,
+    "visual": "hoodie",
+    "palette": [
+      "#e8dcc8",
+      "#a78bfa",
+      "#faf5ee"
+    ],
+    "variants": [
+      {
+        "color": "Oat",
+        "colorHex": "#e8dcc8",
+        "size": "S",
+        "stock": 8
+      },
+      {
+        "color": "Oat",
+        "colorHex": "#e8dcc8",
+        "size": "M",
+        "stock": 8
+      },
+      {
+        "color": "Oat",
+        "colorHex": "#e8dcc8",
+        "size": "L",
+        "stock": 8
+      },
+      {
+        "color": "Oat",
+        "colorHex": "#e8dcc8",
+        "size": "XL",
+        "stock": 7
+      },
+      {
+        "color": "Blush",
+        "colorHex": "#f4c2c2",
+        "size": "S",
+        "stock": 10
+      },
+      {
+        "color": "Blush",
+        "colorHex": "#f4c2c2",
+        "size": "M",
+        "stock": 6
+      },
+      {
+        "color": "Blush",
+        "colorHex": "#f4c2c2",
+        "size": "L",
+        "stock": 6
+      },
+      {
+        "color": "Blush",
+        "colorHex": "#f4c2c2",
+        "size": "XL",
+        "stock": 5
+      },
+      {
+        "color": "Lavender",
+        "colorHex": "#c4b5fd",
+        "size": "S",
+        "stock": 7
+      },
+      {
+        "color": "Lavender",
+        "colorHex": "#c4b5fd",
+        "size": "M",
+        "stock": 15
+      },
+      {
+        "color": "Lavender",
+        "colorHex": "#c4b5fd",
+        "size": "L",
+        "stock": 5
+      },
+      {
+        "color": "Lavender",
+        "colorHex": "#c4b5fd",
+        "size": "XL",
+        "stock": 13
+      }
+    ]
+  },
+  {
+    "name": "Strada Aero Runner",
+    "slug": "strada-aero-runner",
+    "brand": "strada",
+    "category": "shoes",
+    "shortDescription": "A responsive daily trainer with a supercritical foam midsole.",
+    "description": "Aero Runner is built for everything from easy recovery runs to tempo days. A nitrogen-infused foam midsole delivers lively energy return without feeling unstable.\n\nThe engineered mesh upper breathes on hot days and wraps the foot securely, while a durable rubber outsole provides grip on wet roads.\n\nFits true to size — if you are between sizes, we recommend going half a size up. Free exchanges on sizes within 30 days of delivery.",
+    "price": 139.99,
+    "compareAtPrice": null,
+    "stock": 61,
+    "specs": [
+      {
+        "key": "Upper",
+        "value": "Engineered mesh"
+      },
+      {
+        "key": "Midsole",
+        "value": "Supercritical EVA foam"
+      },
+      {
+        "key": "Drop",
+        "value": "8 mm"
+      },
+      {
+        "key": "Outsole",
+        "value": "Carbon rubber"
+      },
+      {
+        "key": "Weight",
+        "value": "255 g (US 9)"
+      },
+      {
+        "key": "Use",
+        "value": "Road running"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 1,
+    "soldCount": 1044,
+    "viewCount": 4359,
+    "visual": "sneaker",
+    "palette": [
+      "#f8fafc",
+      "#4f46e5",
+      "#e0e7ff"
+    ],
+    "variants": [
+      {
+        "color": "White/Indigo",
+        "colorHex": "#f8fafc",
+        "size": "US 7",
+        "stock": 6
+      },
+      {
+        "color": "White/Indigo",
+        "colorHex": "#f8fafc",
+        "size": "US 8",
+        "stock": 5
+      },
+      {
+        "color": "White/Indigo",
+        "colorHex": "#f8fafc",
+        "size": "US 9",
+        "stock": 4
+      },
+      {
+        "color": "White/Indigo",
+        "colorHex": "#f8fafc",
+        "size": "US 10",
+        "stock": 4
+      },
+      {
+        "color": "White/Indigo",
+        "colorHex": "#f8fafc",
+        "size": "US 11",
+        "stock": 3
+      },
+      {
+        "color": "White/Indigo",
+        "colorHex": "#f8fafc",
+        "size": "US 12",
+        "stock": 8
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1f2937",
+        "size": "US 7",
+        "stock": 5
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1f2937",
+        "size": "US 8",
+        "stock": 4
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1f2937",
+        "size": "US 9",
+        "stock": 5
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1f2937",
+        "size": "US 10",
+        "stock": 4
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1f2937",
+        "size": "US 11",
+        "stock": 7
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1f2937",
+        "size": "US 12",
+        "stock": 6
+      }
+    ]
+  },
+  {
+    "name": "Strada Court Classic",
+    "slug": "strada-court-classic",
+    "brand": "strada",
+    "category": "shoes",
+    "shortDescription": "A clean leather court sneaker inspired by vintage tennis shoes.",
+    "description": "Court Classic takes its cues from 1970s tennis silhouettes with a minimal, low-profile design. Full-grain leather softens and creases beautifully with wear.\n\nA cushioned OrthoLite footbed and padded collar make it comfortable from day one, and the stitched cupsole is built to last for years.\n\nFits true to size — if you are between sizes, we recommend going half a size up. Free exchanges on sizes within 30 days of delivery.",
+    "price": 89.99,
+    "compareAtPrice": null,
+    "stock": 191,
+    "specs": [
+      {
+        "key": "Upper",
+        "value": "Full-grain leather"
+      },
+      {
+        "key": "Lining",
+        "value": "Leather"
+      },
+      {
+        "key": "Footbed",
+        "value": "OrthoLite cushioned"
+      },
+      {
+        "key": "Outsole",
+        "value": "Stitched rubber cupsole"
+      },
+      {
+        "key": "Origin",
+        "value": "Made in Portugal"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 151,
+    "soldCount": 51,
+    "viewCount": 726,
+    "visual": "sneaker",
+    "palette": [
+      "#ffffff",
+      "#15803d",
+      "#f0fdf4"
+    ],
+    "variants": [
+      {
+        "color": "White/Green",
+        "colorHex": "#ffffff",
+        "size": "US 7",
+        "stock": 6
+      },
+      {
+        "color": "White/Green",
+        "colorHex": "#ffffff",
+        "size": "US 8",
+        "stock": 9
+      },
+      {
+        "color": "White/Green",
+        "colorHex": "#ffffff",
+        "size": "US 9",
+        "stock": 6
+      },
+      {
+        "color": "White/Green",
+        "colorHex": "#ffffff",
+        "size": "US 10",
+        "stock": 17
+      },
+      {
+        "color": "White/Green",
+        "colorHex": "#ffffff",
+        "size": "US 11",
+        "stock": 6
+      },
+      {
+        "color": "White/Green",
+        "colorHex": "#ffffff",
+        "size": "US 12",
+        "stock": 11
+      },
+      {
+        "color": "Off White",
+        "colorHex": "#f5f0e6",
+        "size": "US 7",
+        "stock": 12
+      },
+      {
+        "color": "Off White",
+        "colorHex": "#f5f0e6",
+        "size": "US 8",
+        "stock": 10
+      },
+      {
+        "color": "Off White",
+        "colorHex": "#f5f0e6",
+        "size": "US 9",
+        "stock": 16
+      },
+      {
+        "color": "Off White",
+        "colorHex": "#f5f0e6",
+        "size": "US 10",
+        "stock": 15
+      },
+      {
+        "color": "Off White",
+        "colorHex": "#f5f0e6",
+        "size": "US 11",
+        "stock": 6
+      },
+      {
+        "color": "Off White",
+        "colorHex": "#f5f0e6",
+        "size": "US 12",
+        "stock": 11
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "US 7",
+        "stock": 16
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "US 8",
+        "stock": 10
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "US 9",
+        "stock": 13
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "US 10",
+        "stock": 7
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "US 11",
+        "stock": 14
+      },
+      {
+        "color": "Navy",
+        "colorHex": "#1e293b",
+        "size": "US 12",
+        "stock": 6
+      }
+    ]
+  },
+  {
+    "name": "Halden Chelsea Boot",
+    "slug": "halden-chelsea-boot",
+    "brand": "halden-co",
+    "category": "shoes",
+    "shortDescription": "A Goodyear-welted Chelsea boot in waxed suede and leather.",
+    "description": "Crafted in Spain, the Halden Chelsea is a timeless boot built to be resoled for years. Goodyear welt construction makes it sturdy, water resistant and easy to repair.\n\nElastic side gussets and a rear pull tab make it effortless to slip on, and the leather sole is paired with a rubber heel tip for grip.\n\nFits true to size — if you are between sizes, we recommend going half a size up. Free exchanges on sizes within 30 days of delivery.",
+    "price": 189.99,
+    "compareAtPrice": null,
+    "stock": 213,
+    "specs": [
+      {
+        "key": "Upper",
+        "value": "Waxed suede / full-grain leather"
+      },
+      {
+        "key": "Construction",
+        "value": "Goodyear welted"
+      },
+      {
+        "key": "Sole",
+        "value": "Leather with rubber heel"
+      },
+      {
+        "key": "Lining",
+        "value": "Calf leather"
+      },
+      {
+        "key": "Origin",
+        "value": "Made in Spain"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 105,
+    "soldCount": 963,
+    "viewCount": 8247,
+    "visual": "boot",
+    "palette": [
+      "#8b5a2b",
+      "#1c1917",
+      "#f5ebe0"
+    ],
+    "variants": [
+      {
+        "color": "Chestnut",
+        "colorHex": "#8b5a2b",
+        "size": "US 7",
+        "stock": 23
+      },
+      {
+        "color": "Chestnut",
+        "colorHex": "#8b5a2b",
+        "size": "US 8",
+        "stock": 13
+      },
+      {
+        "color": "Chestnut",
+        "colorHex": "#8b5a2b",
+        "size": "US 9",
+        "stock": 19
+      },
+      {
+        "color": "Chestnut",
+        "colorHex": "#8b5a2b",
+        "size": "US 10",
+        "stock": 26
+      },
+      {
+        "color": "Chestnut",
+        "colorHex": "#8b5a2b",
+        "size": "US 11",
+        "stock": 8
+      },
+      {
+        "color": "Chestnut",
+        "colorHex": "#8b5a2b",
+        "size": "US 12",
+        "stock": 30
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "US 7",
+        "stock": 13
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "US 8",
+        "stock": 10
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "US 9",
+        "stock": 24
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "US 10",
+        "stock": 10
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "US 11",
+        "stock": 13
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "US 12",
+        "stock": 24
+      }
+    ]
+  },
+  {
+    "name": "Pointed Leather Pump",
+    "slug": "pointed-leather-pump",
+    "brand": "atelier-maren",
+    "category": "shoes",
+    "shortDescription": "A sleek pointed-toe pump on a comfortable 85 mm stiletto heel.",
+    "description": "This elegant pump is crafted from buttery nappa leather with a flattering low-cut vamp that elongates the leg.\n\nA padded insole and subtly cushioned heel cup make the 85 mm heel surprisingly comfortable from desk to dinner.\n\nFits true to size — if you are between sizes, we recommend going half a size up. Free exchanges on sizes within 30 days of delivery.",
+    "price": 149.99,
+    "compareAtPrice": 180.99,
+    "stock": 76,
+    "specs": [
+      {
+        "key": "Upper",
+        "value": "Nappa leather"
+      },
+      {
+        "key": "Heel",
+        "value": "85 mm stiletto"
+      },
+      {
+        "key": "Insole",
+        "value": "Padded leather"
+      },
+      {
+        "key": "Sole",
+        "value": "Leather"
+      },
+      {
+        "key": "Origin",
+        "value": "Made in Italy"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 123,
+    "soldCount": 74,
+    "viewCount": 784,
+    "visual": "heel",
+    "palette": [
+      "#be123c",
+      "#1c1917",
+      "#fff1f2"
+    ],
+    "variants": [
+      {
+        "color": "Crimson",
+        "colorHex": "#be123c",
+        "size": "US 6",
+        "stock": 8
+      },
+      {
+        "color": "Crimson",
+        "colorHex": "#be123c",
+        "size": "US 7",
+        "stock": 5
+      },
+      {
+        "color": "Crimson",
+        "colorHex": "#be123c",
+        "size": "US 8",
+        "stock": 4
+      },
+      {
+        "color": "Crimson",
+        "colorHex": "#be123c",
+        "size": "US 9",
+        "stock": 3
+      },
+      {
+        "color": "Crimson",
+        "colorHex": "#be123c",
+        "size": "US 10",
+        "stock": 4
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "US 6",
+        "stock": 6
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "US 7",
+        "stock": 6
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "US 8",
+        "stock": 5
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "US 9",
+        "stock": 6
+      },
+      {
+        "color": "Black",
+        "colorHex": "#1c1917",
+        "size": "US 10",
+        "stock": 4
+      },
+      {
+        "color": "Nude",
+        "colorHex": "#e7c8a9",
+        "size": "US 6",
+        "stock": 6
+      },
+      {
+        "color": "Nude",
+        "colorHex": "#e7c8a9",
+        "size": "US 7",
+        "stock": 4
+      },
+      {
+        "color": "Nude",
+        "colorHex": "#e7c8a9",
+        "size": "US 8",
+        "stock": 4
+      },
+      {
+        "color": "Nude",
+        "colorHex": "#e7c8a9",
+        "size": "US 9",
+        "stock": 4
+      },
+      {
+        "color": "Nude",
+        "colorHex": "#e7c8a9",
+        "size": "US 10",
+        "stock": 7
+      }
+    ]
+  },
+  {
+    "name": "Northpeak Ridge Trail Shoe",
+    "slug": "northpeak-ridge-trail-shoe",
+    "brand": "northpeak",
+    "category": "shoes",
+    "shortDescription": "A grippy, waterproof trail shoe for muddy hikes and fast mountain runs.",
+    "description": "The Ridge Trail Shoe combines a waterproof breathable membrane with aggressive 5 mm lugs that bite into mud, scree and wet rock.\n\nA rock plate protects your feet on technical descents, and the protective toe bumper deflects roots and stones.\n\nFits true to size — if you are between sizes, we recommend going half a size up. Free exchanges on sizes within 30 days of delivery.",
+    "price": 159.99,
+    "compareAtPrice": null,
+    "stock": 133,
+    "specs": [
+      {
+        "key": "Upper",
+        "value": "Ripstop mesh with waterproof membrane"
+      },
+      {
+        "key": "Midsole",
+        "value": "Dual-density EVA, rock plate"
+      },
+      {
+        "key": "Lugs",
+        "value": "5 mm"
+      },
+      {
+        "key": "Drop",
+        "value": "6 mm"
+      },
+      {
+        "key": "Weight",
+        "value": "310 g (US 9)"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 7,
+    "soldCount": 225,
+    "viewCount": 1985,
+    "visual": "sneaker",
+    "palette": [
+      "#57534e",
+      "#f97316",
+      "#fafaf9"
+    ],
+    "variants": [
+      {
+        "color": "Stone/Orange",
+        "colorHex": "#57534e",
+        "size": "US 7",
+        "stock": 12
+      },
+      {
+        "color": "Stone/Orange",
+        "colorHex": "#57534e",
+        "size": "US 8",
+        "stock": 5
+      },
+      {
+        "color": "Stone/Orange",
+        "colorHex": "#57534e",
+        "size": "US 9",
+        "stock": 6
+      },
+      {
+        "color": "Stone/Orange",
+        "colorHex": "#57534e",
+        "size": "US 10",
+        "stock": 16
+      },
+      {
+        "color": "Stone/Orange",
+        "colorHex": "#57534e",
+        "size": "US 11",
+        "stock": 8
+      },
+      {
+        "color": "Stone/Orange",
+        "colorHex": "#57534e",
+        "size": "US 12",
+        "stock": 16
+      },
+      {
+        "color": "Moss",
+        "colorHex": "#3f6212",
+        "size": "US 7",
+        "stock": 15
+      },
+      {
+        "color": "Moss",
+        "colorHex": "#3f6212",
+        "size": "US 8",
+        "stock": 16
+      },
+      {
+        "color": "Moss",
+        "colorHex": "#3f6212",
+        "size": "US 9",
+        "stock": 12
+      },
+      {
+        "color": "Moss",
+        "colorHex": "#3f6212",
+        "size": "US 10",
+        "stock": 13
+      },
+      {
+        "color": "Moss",
+        "colorHex": "#3f6212",
+        "size": "US 11",
+        "stock": 9
+      },
+      {
+        "color": "Moss",
+        "colorHex": "#3f6212",
+        "size": "US 12",
+        "stock": 5
+      }
+    ]
+  },
+  {
+    "name": "Structured Leather Tote",
+    "slug": "structured-leather-tote",
+    "brand": "atelier-maren",
+    "category": "fashion-accessories",
+    "shortDescription": "A roomy vegetable-tanned leather tote that fits a 15-inch laptop.",
+    "description": "Our Structured Tote is cut from vegetable-tanned Italian leather that develops a rich patina over time. It's spacious enough for your laptop, a notebook and a change of shoes.\n\nInside, a padded laptop sleeve, zip pocket and key clip keep essentials organised, and the magnetic closure keeps everything secure.\n\nArrives in a recyclable Atelier Maren gift box with a dust bag and care card. Free engraving is available on request at checkout.",
+    "price": 249.99,
+    "compareAtPrice": null,
+    "stock": 109,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "Vegetable-tanned leather"
+      },
+      {
+        "key": "Dimensions",
+        "value": "40 × 30 × 14 cm"
+      },
+      {
+        "key": "Laptop sleeve",
+        "value": "Fits up to 15\""
+      },
+      {
+        "key": "Closure",
+        "value": "Magnetic"
+      },
+      {
+        "key": "Handle drop",
+        "value": "24 cm"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 89,
+    "soldCount": 866,
+    "viewCount": 9746,
+    "visual": "bag",
+    "palette": [
+      "#7c4a2d",
+      "#d4a24c",
+      "#f5ebe0"
+    ]
+  },
+  {
+    "name": "Field Automatic Watch",
+    "slug": "field-automatic-watch",
+    "brand": "halden-co",
+    "category": "fashion-accessories",
+    "shortDescription": "A 38 mm automatic field watch with sapphire crystal and 100 m water resistance.",
+    "description": "Inspired by mid-century military watches, the Field Automatic features a highly legible dial with luminous hands and indices for easy reading day or night.\n\nA Japanese automatic movement powers it with every movement of your wrist, visible through the exhibition caseback. It comes on a hand-stitched leather strap.\n\nArrives in a recyclable Halden & Co gift box with a dust bag and care card. Free engraving is available on request at checkout.",
+    "price": 399.99,
+    "compareAtPrice": 453.99,
+    "stock": 4,
+    "specs": [
+      {
+        "key": "Movement",
+        "value": "Japanese automatic, 41 h power reserve"
+      },
+      {
+        "key": "Case",
+        "value": "38 mm stainless steel"
+      },
+      {
+        "key": "Crystal",
+        "value": "Sapphire, anti-reflective"
+      },
+      {
+        "key": "Water resistance",
+        "value": "100 m"
+      },
+      {
+        "key": "Strap",
+        "value": "Italian leather, 20 mm"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 175,
+    "soldCount": 77,
+    "viewCount": 549,
+    "visual": "watch",
+    "palette": [
+      "#5b3a29",
+      "#d4d4d8",
+      "#1f2937"
+    ]
+  },
+  {
+    "name": "Aviator Polarized Sunglasses",
+    "slug": "aviator-polarized-sunglasses",
+    "brand": "halden-co",
+    "category": "fashion-accessories",
+    "shortDescription": "Classic aviators with polarized lenses and a lightweight titanium frame.",
+    "description": "Our Aviators feature polarized mineral-glass lenses that cut glare from water and roads while delivering crisp, true colour.\n\nThe titanium frame weighs just 22 g and adjustable nose pads give a custom fit. Comes with a hard case and cleaning cloth.\n\nArrives in a recyclable Halden & Co gift box with a dust bag and care card. Free engraving is available on request at checkout.",
+    "price": 159.99,
+    "compareAtPrice": 224.99,
+    "stock": 51,
+    "specs": [
+      {
+        "key": "Frame",
+        "value": "Titanium"
+      },
+      {
+        "key": "Lenses",
+        "value": "Polarized mineral glass, G-15"
+      },
+      {
+        "key": "UV protection",
+        "value": "100% UVA/UVB"
+      },
+      {
+        "key": "Lens width",
+        "value": "58 mm"
+      },
+      {
+        "key": "Weight",
+        "value": "22 g"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 128,
+    "soldCount": 1038,
+    "viewCount": 12098,
+    "visual": "sunglasses",
+    "palette": [
+      "#b08d57",
+      "#14532d",
+      "#fef3c7"
+    ]
+  },
+  {
+    "name": "Washed Cotton Cap",
+    "slug": "washed-cotton-cap",
+    "brand": "urbanthread",
+    "category": "fashion-accessories",
+    "shortDescription": "A garment-washed six-panel cap with an adjustable brass buckle.",
+    "description": "This classic six-panel cap is garment washed for a soft, broken-in feel and a subtly faded colour that only gets better with age.\n\nAn unstructured crown sits low and comfortable, and the adjustable strap with brass buckle fits most heads.\n\nArrives in a recyclable Urbanthread gift box with a dust bag and care card. Free engraving is available on request at checkout.",
+    "price": 29.99,
+    "compareAtPrice": null,
+    "stock": 123,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "100% cotton twill"
+      },
+      {
+        "key": "Construction",
+        "value": "Six-panel, unstructured"
+      },
+      {
+        "key": "Closure",
+        "value": "Adjustable strap, brass buckle"
+      },
+      {
+        "key": "Fit",
+        "value": "One size"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 70,
+    "soldCount": 250,
+    "viewCount": 3900,
+    "visual": "cap",
+    "palette": [
+      "#5b6b3a",
+      "#f5f5f4",
+      "#ecfccb"
+    ]
+  },
+  {
+    "name": "Mini Crossbody Bag",
+    "slug": "mini-crossbody-bag",
+    "brand": "atelier-maren",
+    "category": "fashion-accessories",
+    "shortDescription": "A compact pebbled-leather crossbody with an adjustable strap.",
+    "description": "The Mini Crossbody holds exactly what you need — phone, cards, keys and a lipstick — in a neat, pebbled-leather package.\n\nWear it crossbody or on the shoulder thanks to an adjustable strap, and keep cards handy in the exterior slip pocket.\n\nArrives in a recyclable Atelier Maren gift box with a dust bag and care card. Free engraving is available on request at checkout.",
+    "price": 129.99,
+    "compareAtPrice": null,
+    "stock": 71,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "Pebbled leather"
+      },
+      {
+        "key": "Dimensions",
+        "value": "20 × 14 × 6 cm"
+      },
+      {
+        "key": "Strap",
+        "value": "Adjustable, 110–130 cm"
+      },
+      {
+        "key": "Closure",
+        "value": "Zip"
+      },
+      {
+        "key": "Hardware",
+        "value": "Gold-tone brass"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 178,
+    "soldCount": 4,
+    "viewCount": 685,
+    "visual": "bag",
+    "palette": [
+      "#1c1917",
+      "#d4a24c",
+      "#f5f5f4"
+    ]
+  },
+  {
+    "name": "Haven Bouclé Lounge Chair",
+    "slug": "haven-boucle-lounge-chair",
+    "brand": "oakhaven",
+    "category": "furniture",
+    "shortDescription": "A sculptural lounge chair upholstered in soft bouclé on solid oak legs.",
+    "description": "The Haven Lounge Chair is all soft curves and inviting comfort. Wrapped in a textured bouclé, its deep seat and enveloping back are perfect for reading corners.\n\nHigh-resilience foam and pocket springs keep it supportive for years, while solid oak legs bring natural warmth to the design.\n\nDelivered flat-packed with all hardware included; most customers assemble it in under 30 minutes. Oakhaven backs the frame with a 10-year warranty.",
+    "price": 549.99,
+    "compareAtPrice": null,
+    "stock": 3,
+    "specs": [
+      {
+        "key": "Dimensions",
+        "value": "W 78 × D 82 × H 76 cm"
+      },
+      {
+        "key": "Seat height",
+        "value": "42 cm"
+      },
+      {
+        "key": "Upholstery",
+        "value": "Bouclé (88% polyester, 12% wool)"
+      },
+      {
+        "key": "Frame",
+        "value": "Kiln-dried hardwood"
+      },
+      {
+        "key": "Legs",
+        "value": "Solid oak"
+      },
+      {
+        "key": "Assembly",
+        "value": "Legs screw on"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 4,
+    "soldCount": 39,
+    "viewCount": 1287,
+    "visual": "chair",
+    "palette": [
+      "#efe8dc",
+      "#a47148",
+      "#faf7f2"
+    ],
+    "variants": [
+      {
+        "color": "Bouclé Cream",
+        "colorHex": "#efe8dc",
+        "size": null,
+        "stock": 1
+      },
+      {
+        "color": "Sage",
+        "colorHex": "#9caf88",
+        "size": null,
+        "stock": 2
+      }
+    ]
+  },
+  {
+    "name": "Fjord 3-Seat Sofa",
+    "slug": "fjord-3-seat-sofa",
+    "brand": "nordvik",
+    "category": "furniture",
+    "shortDescription": "A deep, modular three-seater with feather-blend cushions and removable covers.",
+    "description": "Fjord is designed for lazy Sundays and movie nights. Extra-deep seats and feather-wrapped foam cushions sink in just enough without losing their shape.\n\nCovers are fully removable and machine washable, and the solid pine frame is built to support a lifetime of family use.\n\nDelivered flat-packed with all hardware included; most customers assemble it in under 30 minutes. Nordvik backs the frame with a 10-year warranty.",
+    "price": 1499.99,
+    "compareAtPrice": 1948.99,
+    "stock": 90,
+    "specs": [
+      {
+        "key": "Dimensions",
+        "value": "W 228 × D 98 × H 82 cm"
+      },
+      {
+        "key": "Seat depth",
+        "value": "62 cm"
+      },
+      {
+        "key": "Upholstery",
+        "value": "Performance woven fabric"
+      },
+      {
+        "key": "Cushions",
+        "value": "Feather-wrapped foam"
+      },
+      {
+        "key": "Frame",
+        "value": "Solid pine"
+      },
+      {
+        "key": "Legs",
+        "value": "Oiled oak"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 124,
+    "soldCount": 678,
+    "viewCount": 4675,
+    "visual": "sofa",
+    "palette": [
+      "#64748b",
+      "#a47148",
+      "#f1f5f9"
+    ],
+    "variants": [
+      {
+        "color": "Slate Grey",
+        "colorHex": "#64748b",
+        "size": null,
+        "stock": 12
+      },
+      {
+        "color": "Oat",
+        "colorHex": "#d9cbb3",
+        "size": null,
+        "stock": 34
+      },
+      {
+        "color": "Forest",
+        "colorHex": "#2f4f3e",
+        "size": null,
+        "stock": 44
+      }
+    ]
+  },
+  {
+    "name": "Round Oak Dining Table",
+    "slug": "round-oak-dining-table",
+    "brand": "oakhaven",
+    "category": "furniture",
+    "shortDescription": "A solid oak pedestal dining table that seats four to six.",
+    "description": "This round dining table is crafted from FSC-certified solid oak with a hand-oiled finish that highlights the natural grain.\n\nIts sculpted pedestal base means no table legs to bump into, so everyone gets a comfortable seat. The 120 cm top comfortably seats four to six.\n\nDelivered flat-packed with all hardware included; most customers assemble it in under 30 minutes. Oakhaven backs the frame with a 10-year warranty.",
+    "price": 899.99,
+    "compareAtPrice": null,
+    "stock": 41,
+    "specs": [
+      {
+        "key": "Dimensions",
+        "value": "Ø 120 × H 75 cm"
+      },
+      {
+        "key": "Material",
+        "value": "Solid FSC oak"
+      },
+      {
+        "key": "Finish",
+        "value": "Hand-applied natural oil"
+      },
+      {
+        "key": "Seats",
+        "value": "4–6"
+      },
+      {
+        "key": "Weight",
+        "value": "48 kg"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 85,
+    "soldCount": 49,
+    "viewCount": 746,
+    "visual": "table",
+    "palette": [
+      "#c8a27a",
+      "#5b3a29",
+      "#faf3e8"
+    ],
+    "variants": [
+      {
+        "color": "Natural Oak",
+        "colorHex": "#c8a27a",
+        "size": null,
+        "stock": 25
+      },
+      {
+        "color": "Walnut",
+        "colorHex": "#6b4423",
+        "size": null,
+        "stock": 16
+      }
+    ]
+  },
+  {
+    "name": "Arc Dining Chair",
+    "slug": "arc-dining-chair",
+    "brand": "nordvik",
+    "category": "furniture",
+    "shortDescription": "A curved-back dining chair with a moulded plywood shell and oak legs.",
+    "description": "The Arc Chair's gently curved backrest supports you through long dinners. The moulded plywood shell is lightweight yet incredibly strong.\n\nSolid oak legs are finished with felt pads to protect your floors, and the chairs stack two high for easy storage.\n\nDelivered flat-packed with all hardware included; most customers assemble it in under 30 minutes. Nordvik backs the frame with a 10-year warranty.",
+    "price": 189.99,
+    "compareAtPrice": null,
+    "stock": 110,
+    "specs": [
+      {
+        "key": "Dimensions",
+        "value": "W 52 × D 54 × H 80 cm"
+      },
+      {
+        "key": "Seat height",
+        "value": "46 cm"
+      },
+      {
+        "key": "Shell",
+        "value": "Moulded plywood"
+      },
+      {
+        "key": "Legs",
+        "value": "Solid oak"
+      },
+      {
+        "key": "Max load",
+        "value": "120 kg"
+      },
+      {
+        "key": "Stackable",
+        "value": "Yes, 2 high"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 4,
+    "soldCount": 1,
+    "viewCount": 867,
+    "visual": "chair",
+    "palette": [
+      "#1f2937",
+      "#c8a27a",
+      "#f3f4f6"
+    ],
+    "variants": [
+      {
+        "color": "Black",
+        "colorHex": "#1f2937",
+        "size": null,
+        "stock": 68
+      },
+      {
+        "color": "Natural",
+        "colorHex": "#d6b88f",
+        "size": null,
+        "stock": 42
+      }
+    ]
+  },
+  {
+    "name": "Stoneware Mug Set of 4",
+    "slug": "stoneware-mug-set-of-4",
+    "brand": "copperleaf",
+    "category": "kitchen",
+    "shortDescription": "Four hand-glazed stoneware mugs with a speckled reactive finish.",
+    "description": "Every mug in this set is hand-glazed, so the reactive finish pools and speckles a little differently on each one. They hold a generous 350 ml.\n\nFired at high temperature for durability, they're dishwasher and microwave safe, with a comfortable handle that fits three fingers.\n\nBuilt for daily use and backed by a lifetime Copperleaf guarantee against manufacturing defects. Hand wash recommended to keep it looking its best.",
+    "price": 39.99,
+    "compareAtPrice": 50.99,
+    "stock": 136,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "Stoneware"
+      },
+      {
+        "key": "Capacity",
+        "value": "350 ml each"
+      },
+      {
+        "key": "Set",
+        "value": "4 mugs"
+      },
+      {
+        "key": "Dishwasher safe",
+        "value": "Yes"
+      },
+      {
+        "key": "Microwave safe",
+        "value": "Yes"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 55,
+    "soldCount": 0,
+    "viewCount": 890,
+    "visual": "mug",
+    "palette": [
+      "#9bb7a8",
+      "#f5efe6",
+      "#ecfdf5"
+    ]
+  },
+  {
+    "name": "Cast Iron Skillet 12\"",
+    "slug": "cast-iron-skillet-12",
+    "brand": "copperleaf",
+    "category": "kitchen",
+    "shortDescription": "A pre-seasoned 12-inch cast iron skillet that only gets better with age.",
+    "description": "Our 12-inch skillet is cast in one piece and pre-seasoned with flaxseed oil, ready to sear steaks, bake cornbread and fry eggs straight out of the box.\n\nSuperior heat retention gives you an even, golden crust, and it works on every hob including induction — and in the oven or over a campfire.\n\nBuilt for daily use and backed by a lifetime Copperleaf guarantee against manufacturing defects. Hand wash recommended to keep it looking its best.",
+    "price": 59.99,
+    "compareAtPrice": null,
+    "stock": 83,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "Cast iron, pre-seasoned"
+      },
+      {
+        "key": "Diameter",
+        "value": "30 cm (12\")"
+      },
+      {
+        "key": "Weight",
+        "value": "3.4 kg"
+      },
+      {
+        "key": "Compatible",
+        "value": "All hobs incl. induction, oven safe"
+      },
+      {
+        "key": "Care",
+        "value": "Hand wash, dry and oil"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 98,
+    "soldCount": 1721,
+    "viewCount": 18002,
+    "visual": "pan",
+    "palette": [
+      "#27272a",
+      "#b45309",
+      "#f5f5f4"
+    ]
+  },
+  {
+    "name": "Damascus Chef's Knife 8\"",
+    "slug": "damascus-chefs-knife-8",
+    "brand": "copperleaf",
+    "category": "kitchen",
+    "shortDescription": "A 67-layer Damascus steel chef's knife with a razor-sharp VG-10 core.",
+    "description": "Forged from 67 layers of Damascus steel around a VG-10 core, this 8-inch chef's knife holds a razor edge and shows a stunning rippled pattern.\n\nA full-tang pakkawood handle balances perfectly at the bolster, making long prep sessions comfortable and precise.\n\nBuilt for daily use and backed by a lifetime Copperleaf guarantee against manufacturing defects. Hand wash recommended to keep it looking its best.",
+    "price": 149.99,
+    "compareAtPrice": null,
+    "stock": 58,
+    "specs": [
+      {
+        "key": "Blade",
+        "value": "67-layer Damascus, VG-10 core"
+      },
+      {
+        "key": "Length",
+        "value": "20 cm (8\")"
+      },
+      {
+        "key": "Hardness",
+        "value": "60±2 HRC"
+      },
+      {
+        "key": "Handle",
+        "value": "Pakkawood, full tang"
+      },
+      {
+        "key": "Edge angle",
+        "value": "15° per side"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 0,
+    "soldCount": 71,
+    "viewCount": 1098,
+    "visual": "knife",
+    "palette": [
+      "#cbd5e1",
+      "#5b3a29",
+      "#f1f5f9"
+    ]
+  },
+  {
+    "name": "Enameled Dutch Oven 5.5 qt",
+    "slug": "enameled-dutch-oven-5-5-qt",
+    "brand": "copperleaf",
+    "category": "kitchen",
+    "shortDescription": "A heavy enamelled cast iron Dutch oven for braises, stews and bread.",
+    "description": "This 5.5-quart Dutch oven locks in moisture and distributes heat evenly for perfect braises, soups and crusty homemade bread.\n\nThe chip-resistant enamel needs no seasoning and the light interior makes it easy to monitor browning. Oven safe to 260 °C.\n\nBuilt for daily use and backed by a lifetime Copperleaf guarantee against manufacturing defects. Hand wash recommended to keep it looking its best.",
+    "price": 219.99,
+    "compareAtPrice": 294.99,
+    "stock": 0,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "Enamelled cast iron"
+      },
+      {
+        "key": "Capacity",
+        "value": "5.2 L (5.5 qt)"
+      },
+      {
+        "key": "Oven safe",
+        "value": "Up to 260 °C"
+      },
+      {
+        "key": "Compatible",
+        "value": "All hobs incl. induction"
+      },
+      {
+        "key": "Weight",
+        "value": "5.4 kg"
+      },
+      {
+        "key": "Care",
+        "value": "Dishwasher safe, hand wash recommended"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 110,
+    "soldCount": 1761,
+    "viewCount": 19851,
+    "visual": "pan",
+    "palette": [
+      "#c2410c",
+      "#1f2937",
+      "#ffedd5"
+    ]
+  },
+  {
+    "name": "Pour-Over Coffee Set",
+    "slug": "pour-over-coffee-set",
+    "brand": "nordvik",
+    "category": "kitchen",
+    "shortDescription": "A ceramic dripper, glass carafe and two cups for slow, flavourful coffee.",
+    "description": "Our Pour-Over Set has everything you need for a café-quality brew at home. The ribbed ceramic dripper ensures even extraction and a clean, bright cup.\n\nThe heat-resistant borosilicate carafe holds 600 ml, enough for two generous servings in the matching ceramic cups.\n\nBuilt for daily use and backed by a lifetime Nordvik guarantee against manufacturing defects. Hand wash recommended to keep it looking its best.",
+    "price": 54.99,
+    "compareAtPrice": 68.99,
+    "stock": 143,
+    "specs": [
+      {
+        "key": "Includes",
+        "value": "Dripper, 600 ml carafe, 2 cups"
+      },
+      {
+        "key": "Dripper",
+        "value": "Porcelain"
+      },
+      {
+        "key": "Carafe",
+        "value": "Borosilicate glass"
+      },
+      {
+        "key": "Filter size",
+        "value": "02"
+      },
+      {
+        "key": "Dishwasher safe",
+        "value": "Yes"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 1,
+    "soldCount": 1246,
+    "viewCount": 8365,
+    "visual": "mug",
+    "palette": [
+      "#f5f5f4",
+      "#78350f",
+      "#fafaf9"
+    ]
+  },
+  {
+    "name": "Ripple Ceramic Vase",
+    "slug": "ripple-ceramic-vase",
+    "brand": "lumora",
+    "category": "decoration",
+    "shortDescription": "A hand-thrown ceramic vase with a soft rippled texture and matte glaze.",
+    "description": "Each Ripple Vase is thrown by hand on the wheel, leaving subtle ridges that catch light and shadow throughout the day.\n\nIts matte stone glaze complements dried stems and fresh flowers alike, and the inside is fully glazed to hold water.\n\nEach piece is finished by hand, so slight variations in colour and texture make yours one of a kind. Ships in plastic-free, fully recyclable packaging.",
+    "price": 69.99,
+    "compareAtPrice": null,
+    "stock": 112,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "Stoneware"
+      },
+      {
+        "key": "Dimensions",
+        "value": "Ø 18 × H 28 cm"
+      },
+      {
+        "key": "Finish",
+        "value": "Matte glaze"
+      },
+      {
+        "key": "Watertight",
+        "value": "Yes"
+      },
+      {
+        "key": "Handmade",
+        "value": "Yes"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 50,
+    "soldCount": 318,
+    "viewCount": 4373,
+    "visual": "vase",
+    "palette": [
+      "#e7d8c9",
+      "#65a30d",
+      "#faf5ef"
+    ]
+  },
+  {
+    "name": "Amber & Oud Scented Candle",
+    "slug": "amber-oud-scented-candle",
+    "brand": "lumora",
+    "category": "decoration",
+    "shortDescription": "A 60-hour soy candle with warm notes of amber, oud and vanilla.",
+    "description": "Amber & Oud wraps your room in a warm, enveloping scent with top notes of saffron, a heart of oud and a base of amber and vanilla.\n\nHand-poured from natural soy wax with a cotton wick for a clean, even burn of around 60 hours. The amber glass vessel can be reused once finished.\n\nEach piece is finished by hand, so slight variations in colour and texture make yours one of a kind. Ships in plastic-free, fully recyclable packaging.",
+    "price": 34.99,
+    "compareAtPrice": null,
+    "stock": 31,
+    "specs": [
+      {
+        "key": "Wax",
+        "value": "100% soy"
+      },
+      {
+        "key": "Burn time",
+        "value": "Approx. 60 hours"
+      },
+      {
+        "key": "Notes",
+        "value": "Saffron, oud, amber, vanilla"
+      },
+      {
+        "key": "Weight",
+        "value": "300 g"
+      },
+      {
+        "key": "Wick",
+        "value": "Cotton"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 87,
+    "soldCount": 1305,
+    "viewCount": 14832,
+    "visual": "candle",
+    "palette": [
+      "#f5efe6",
+      "#92400e",
+      "#fef3c7"
+    ]
+  },
+  {
+    "name": "Oak Gallery Frame Set",
+    "slug": "oak-gallery-frame-set",
+    "brand": "oakhaven",
+    "category": "decoration",
+    "shortDescription": "A set of three solid oak frames with museum-grade mats.",
+    "description": "Create a gallery wall in minutes. This set includes three solid oak frames in complementary sizes, each with an acid-free mat and shatter-resistant glazing.\n\nHang them portrait or landscape with the included hardware, or stand the smallest on a shelf using its built-in easel back.\n\nEach piece is finished by hand, so slight variations in colour and texture make yours one of a kind. Ships in plastic-free, fully recyclable packaging.",
+    "price": 79.99,
+    "compareAtPrice": null,
+    "stock": 71,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "Solid oak"
+      },
+      {
+        "key": "Sizes",
+        "value": "30×40, 21×30, 13×18 cm"
+      },
+      {
+        "key": "Glazing",
+        "value": "Shatter-resistant acrylic"
+      },
+      {
+        "key": "Mat",
+        "value": "Acid-free"
+      },
+      {
+        "key": "Includes",
+        "value": "Hanging hardware"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 0,
+    "soldCount": 0,
+    "viewCount": 102,
+    "visual": "frame",
+    "palette": [
+      "#c8a27a",
+      "#0ea5e9",
+      "#f8fafc"
+    ]
+  },
+  {
+    "name": "Bud Vase Trio",
+    "slug": "bud-vase-trio",
+    "brand": "oakhaven",
+    "category": "decoration",
+    "shortDescription": "Three mouth-blown glass bud vases in soft, smoky tones.",
+    "description": "This trio of bud vases is mouth-blown from recycled glass, with tiny air bubbles and gentle colour variations that make each set unique.\n\nDisplay a single stem in each or group them along a windowsill for an effortless, curated look.\n\nEach piece is finished by hand, so slight variations in colour and texture make yours one of a kind. Ships in plastic-free, fully recyclable packaging.",
+    "price": 44.99,
+    "compareAtPrice": null,
+    "stock": 26,
+    "specs": [
+      {
+        "key": "Material",
+        "value": "Recycled mouth-blown glass"
+      },
+      {
+        "key": "Heights",
+        "value": "10, 14 and 18 cm"
+      },
+      {
+        "key": "Set",
+        "value": "3 vases"
+      },
+      {
+        "key": "Care",
+        "value": "Hand wash"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 13,
+    "soldCount": 145,
+    "viewCount": 1074,
+    "visual": "vase",
+    "palette": [
+      "#94a3b8",
+      "#e11d48",
+      "#f1f5f9"
+    ]
+  },
+  {
+    "name": "Fig & Cedar Scented Candle",
+    "slug": "fig-cedar-scented-candle",
+    "brand": "lumora",
+    "category": "decoration",
+    "shortDescription": "A fresh, green soy candle with notes of fig leaf, cedar and bergamot.",
+    "description": "Fig & Cedar captures a Mediterranean garden in late summer: crushed fig leaves, bright bergamot and a dry cedarwood base.\n\nHand-poured into a reusable ceramic vessel, it burns cleanly for around 45 hours and fills a medium room with scent.\n\nEach piece is finished by hand, so slight variations in colour and texture make yours one of a kind. Ships in plastic-free, fully recyclable packaging.",
+    "price": 29.99,
+    "compareAtPrice": null,
+    "stock": 55,
+    "specs": [
+      {
+        "key": "Wax",
+        "value": "Soy and coconut blend"
+      },
+      {
+        "key": "Burn time",
+        "value": "Approx. 45 hours"
+      },
+      {
+        "key": "Notes",
+        "value": "Fig leaf, bergamot, cedarwood"
+      },
+      {
+        "key": "Weight",
+        "value": "220 g"
+      },
+      {
+        "key": "Vessel",
+        "value": "Reusable ceramic"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 164,
+    "soldCount": 542,
+    "viewCount": 5573,
+    "visual": "candle",
+    "palette": [
+      "#ecfccb",
+      "#3f6212",
+      "#f7fee7"
+    ]
+  },
+  {
+    "name": "Halo Table Lamp",
+    "slug": "halo-table-lamp",
+    "brand": "lumora",
+    "category": "lighting",
+    "shortDescription": "A linen-shade table lamp with a warm, glowing ceramic base.",
+    "description": "The Halo Table Lamp casts a soft, diffused glow through its natural linen shade, perfect for bedside tables and sideboards.\n\nIts hand-glazed ceramic base adds a sculptural touch, and an in-line dimmer lets you set the mood from bright reading light to a gentle evening glow.\n\nCompatible with standard E26/E27 LED bulbs (included). Lumora lighting is safety certified and covered by a 3-year warranty.",
+    "price": 129.99,
+    "compareAtPrice": 151.99,
+    "stock": 23,
+    "specs": [
+      {
+        "key": "Dimensions",
+        "value": "Ø 32 × H 48 cm"
+      },
+      {
+        "key": "Shade",
+        "value": "Natural linen"
+      },
+      {
+        "key": "Base",
+        "value": "Glazed ceramic"
+      },
+      {
+        "key": "Bulb",
+        "value": "E27 LED, 8 W (included)"
+      },
+      {
+        "key": "Switch",
+        "value": "In-line dimmer"
+      },
+      {
+        "key": "Cable",
+        "value": "1.8 m fabric"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 119,
+    "soldCount": 320,
+    "viewCount": 2036,
+    "visual": "lamp",
+    "palette": [
+      "#f5efe6",
+      "#a47148",
+      "#fffbeb"
+    ]
+  },
+  {
+    "name": "Dome Pendant Light",
+    "slug": "dome-pendant-light",
+    "brand": "nordvik",
+    "category": "lighting",
+    "shortDescription": "A spun-aluminium dome pendant that brings focused light to dining tables.",
+    "description": "Spun from a single sheet of aluminium, the Dome Pendant has a clean Scandinavian silhouette with a brass-finished canopy.\n\nIts matte exterior and white inner reflector direct warm, glare-free light downward — ideal above dining tables and kitchen islands.\n\nCompatible with standard E26/E27 LED bulbs (included). Nordvik lighting is safety certified and covered by a 3-year warranty.",
+    "price": 189.99,
+    "compareAtPrice": 234.99,
+    "stock": 117,
+    "specs": [
+      {
+        "key": "Dimensions",
+        "value": "Ø 40 × H 26 cm"
+      },
+      {
+        "key": "Material",
+        "value": "Spun aluminium"
+      },
+      {
+        "key": "Finish",
+        "value": "Matte powder coat, brass canopy"
+      },
+      {
+        "key": "Bulb",
+        "value": "E27 LED (included)"
+      },
+      {
+        "key": "Cable",
+        "value": "2 m adjustable"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 142,
+    "soldCount": 360,
+    "viewCount": 2464,
+    "visual": "lamp",
+    "palette": [
+      "#1f2937",
+      "#fbbf24",
+      "#f3f4f6"
+    ]
+  },
+  {
+    "name": "Arc Floor Lamp",
+    "slug": "arc-floor-lamp",
+    "brand": "lumora",
+    "category": "lighting",
+    "shortDescription": "An elegant arched floor lamp with a marble base and brushed brass finish.",
+    "description": "The Arc Floor Lamp reaches gracefully over sofas and reading chairs, putting light exactly where you need it without taking up floor space.\n\nA solid marble base keeps it perfectly stable, and the brushed-brass arm and dome shade bring a mid-century touch to any living room.\n\nCompatible with standard E26/E27 LED bulbs (included). Lumora lighting is safety certified and covered by a 3-year warranty.",
+    "price": 279.99,
+    "compareAtPrice": 319.99,
+    "stock": 123,
+    "specs": [
+      {
+        "key": "Dimensions",
+        "value": "H 190 cm, reach 120 cm"
+      },
+      {
+        "key": "Base",
+        "value": "Solid marble"
+      },
+      {
+        "key": "Finish",
+        "value": "Brushed brass"
+      },
+      {
+        "key": "Bulb",
+        "value": "E27 LED (included)"
+      },
+      {
+        "key": "Switch",
+        "value": "Foot switch"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 171,
+    "soldCount": 93,
+    "viewCount": 1345,
+    "visual": "lamp",
+    "palette": [
+      "#d4a24c",
+      "#1c1917",
+      "#fefce8"
+    ]
+  },
+  {
+    "name": "Orb Bedside Lamp",
+    "slug": "orb-bedside-lamp",
+    "brand": "lumora",
+    "category": "lighting",
+    "shortDescription": "A glowing opal-glass orb lamp with touch dimming.",
+    "description": "The Orb Bedside Lamp is a soft globe of opal glass that glows evenly from every angle, creating a calming atmosphere in bedrooms and nurseries.\n\nTap the base to cycle through three brightness levels, from a warm night-light to full reading brightness.\n\nCompatible with standard E26/E27 LED bulbs (included). Lumora lighting is safety certified and covered by a 3-year warranty.",
+    "price": 89.99,
+    "compareAtPrice": 138.99,
+    "stock": 108,
+    "specs": [
+      {
+        "key": "Dimensions",
+        "value": "Ø 20 × H 24 cm"
+      },
+      {
+        "key": "Shade",
+        "value": "Opal glass"
+      },
+      {
+        "key": "Base",
+        "value": "Solid ash"
+      },
+      {
+        "key": "Bulb",
+        "value": "E14 LED (included)"
+      },
+      {
+        "key": "Control",
+        "value": "3-step touch dimmer"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 146,
+    "soldCount": 1266,
+    "viewCount": 11965,
+    "visual": "lamp",
+    "palette": [
+      "#fef3c7",
+      "#0f766e",
+      "#fffbeb"
+    ]
+  },
+  {
+    "name": "Hex Dumbbell Pair 10 kg",
+    "slug": "hex-dumbbell-pair-10-kg",
+    "brand": "ironclad",
+    "category": "fitness",
+    "shortDescription": "A pair of rubber-coated hex dumbbells with knurled chrome handles.",
+    "description": "Ironclad hex dumbbells are a home-gym staple. The hexagonal heads stop them rolling away and make them stable for renegade rows and push-ups.\n\nA durable rubber coating protects your floors and keeps noise down, while the ergonomic knurled chrome handles give a confident, secure grip.\n\nBuilt for home gyms and studio use alike. Backed by Ironclad's 5-year warranty and our 30-day returns, so you can train with confidence.",
+    "price": 79.99,
+    "compareAtPrice": null,
+    "stock": 123,
+    "specs": [
+      {
+        "key": "Weight",
+        "value": "2 × 10 kg"
+      },
+      {
+        "key": "Head",
+        "value": "Rubber-coated cast iron"
+      },
+      {
+        "key": "Handle",
+        "value": "Knurled chrome, ergonomic"
+      },
+      {
+        "key": "Handle diameter",
+        "value": "33 mm"
+      },
+      {
+        "key": "Sold as",
+        "value": "Pair"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 125,
+    "soldCount": 1502,
+    "viewCount": 9834,
+    "visual": "dumbbell",
+    "palette": [
+      "#27272a",
+      "#ef4444",
+      "#f4f4f5"
+    ]
+  },
+  {
+    "name": "Align Yoga Mat 6mm",
+    "slug": "align-yoga-mat-6mm",
+    "brand": "pulsefit",
+    "category": "fitness",
+    "shortDescription": "A 6 mm natural-rubber yoga mat with a grippy, sweat-resistant top layer.",
+    "description": "The Align Mat combines a natural tree-rubber base with a polyurethane top layer that stays grippy even in the sweatiest hot-yoga sessions.\n\nLaser-etched alignment lines help you perfect your positioning, and 6 mm of cushioning protects knees and wrists. A carry strap is included.\n\nBuilt for home gyms and studio use alike. Backed by Pulsefit's 5-year warranty and our 30-day returns, so you can train with confidence.",
+    "price": 69.99,
+    "compareAtPrice": null,
+    "stock": 61,
+    "specs": [
+      {
+        "key": "Dimensions",
+        "value": "183 × 68 cm"
+      },
+      {
+        "key": "Thickness",
+        "value": "6 mm"
+      },
+      {
+        "key": "Material",
+        "value": "Natural rubber, PU top"
+      },
+      {
+        "key": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "key": "Includes",
+        "value": "Carry strap"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 44,
+    "soldCount": 2,
+    "viewCount": 398,
+    "visual": "yoga-mat",
+    "palette": [
+      "#7c3aed",
+      "#fbbf24",
+      "#ede9fe"
+    ]
+  },
+  {
+    "name": "Cast Iron Kettlebell 16 kg",
+    "slug": "cast-iron-kettlebell-16-kg",
+    "brand": "ironclad",
+    "category": "fitness",
+    "shortDescription": "A single-cast 16 kg kettlebell with a smooth, wide handle.",
+    "description": "Cast from a single piece of iron with no welds or seams, this kettlebell is built to handle swings, cleans and snatches for a lifetime.\n\nA smooth powder-coat finish provides grip without tearing hands, and the flat base keeps it stable for renegade rows.\n\nBuilt for home gyms and studio use alike. Backed by Ironclad's 5-year warranty and our 30-day returns, so you can train with confidence.",
+    "price": 59.99,
+    "compareAtPrice": null,
+    "stock": 126,
+    "specs": [
+      {
+        "key": "Weight",
+        "value": "16 kg"
+      },
+      {
+        "key": "Material",
+        "value": "Single-cast iron"
+      },
+      {
+        "key": "Finish",
+        "value": "Powder coat"
+      },
+      {
+        "key": "Handle diameter",
+        "value": "35 mm"
+      },
+      {
+        "key": "Colour band",
+        "value": "Red"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 13,
+    "soldCount": 917,
+    "viewCount": 5924,
+    "visual": "kettlebell",
+    "palette": [
+      "#1f2937",
+      "#ef4444",
+      "#e5e7eb"
+    ]
+  },
+  {
+    "name": "Hydro Shaker Bottle",
+    "slug": "hydro-shaker-bottle",
+    "brand": "pulsefit",
+    "category": "fitness",
+    "shortDescription": "A leak-proof 700 ml shaker with a stainless mixing ball.",
+    "description": "The Hydro Shaker blends protein shakes smooth in seconds thanks to its stainless-steel whisk ball. The leak-proof flip cap clicks firmly shut.\n\nMade from BPA-free Tritan, it's dishwasher safe and won't hold onto odours. Measurement markings make mixing easy.\n\nBuilt for home gyms and studio use alike. Backed by Pulsefit's 5-year warranty and our 30-day returns, so you can train with confidence.",
+    "price": 19.99,
+    "compareAtPrice": null,
+    "stock": 20,
+    "specs": [
+      {
+        "key": "Capacity",
+        "value": "700 ml"
+      },
+      {
+        "key": "Material",
+        "value": "BPA-free Tritan"
+      },
+      {
+        "key": "Mixer",
+        "value": "Stainless whisk ball"
+      },
+      {
+        "key": "Lid",
+        "value": "Leak-proof flip cap"
+      },
+      {
+        "key": "Dishwasher safe",
+        "value": "Yes"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 174,
+    "soldCount": 414,
+    "viewCount": 4108,
+    "visual": "bottle",
+    "palette": [
+      "#22d3ee",
+      "#0f172a",
+      "#ecfeff"
+    ]
+  },
+  {
+    "name": "Adjustable Dumbbell 24 kg",
+    "slug": "adjustable-dumbbell-24-kg",
+    "brand": "ironclad",
+    "category": "fitness",
+    "shortDescription": "One dumbbell that replaces fifteen, adjusting from 2.5 to 24 kg in seconds.",
+    "description": "Turn the dial and the Adjustable Dumbbell selects anywhere from 2.5 to 24 kg in 2.5 kg increments, replacing an entire rack in a compact footprint.\n\nDurable moulding around steel plates keeps things quiet, and the included tray makes switching weights quick and safe.\n\nBuilt for home gyms and studio use alike. Backed by Ironclad's 5-year warranty and our 30-day returns, so you can train with confidence.",
+    "price": 349.99,
+    "compareAtPrice": 491.99,
+    "stock": 116,
+    "specs": [
+      {
+        "key": "Weight range",
+        "value": "2.5–24 kg"
+      },
+      {
+        "key": "Increments",
+        "value": "2.5 kg"
+      },
+      {
+        "key": "Plates",
+        "value": "Steel with moulded casing"
+      },
+      {
+        "key": "Includes",
+        "value": "Storage tray"
+      },
+      {
+        "key": "Sold as",
+        "value": "Single"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 161,
+    "soldCount": 140,
+    "viewCount": 2044,
+    "visual": "dumbbell",
+    "palette": [
+      "#3f3f46",
+      "#f59e0b",
+      "#fafafa"
+    ]
+  },
+  {
+    "name": "Basecamp 2P Tent",
+    "slug": "basecamp-2p-tent",
+    "brand": "northpeak",
+    "category": "outdoor",
+    "shortDescription": "A freestanding two-person backpacking tent that pitches in three minutes.",
+    "description": "Basecamp 2P is built for three-season adventures. Colour-coded poles and clips make it easy to pitch solo, even in fading light.\n\nTwo doors and two vestibules mean no climbing over your partner, and the 20D ripstop fly with taped seams keeps you dry through serious storms.\n\nField-tested by the Northpeak team across alpine and coastal trips. Covered by a lifetime warranty against defects in materials and workmanship.",
+    "price": 299.99,
+    "compareAtPrice": 363.99,
+    "stock": 118,
+    "specs": [
+      {
+        "key": "Capacity",
+        "value": "2 person"
+      },
+      {
+        "key": "Packed weight",
+        "value": "1.6 kg"
+      },
+      {
+        "key": "Floor area",
+        "value": "2.7 m²"
+      },
+      {
+        "key": "Fly",
+        "value": "20D ripstop nylon, 3,000 mm HH"
+      },
+      {
+        "key": "Poles",
+        "value": "DAC aluminium"
+      },
+      {
+        "key": "Doors",
+        "value": "2"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 82,
+    "soldCount": 0,
+    "viewCount": 702,
+    "visual": "tent",
+    "palette": [
+      "#f97316",
+      "#15803d",
+      "#fff7ed"
+    ]
+  },
+  {
+    "name": "Ridgeline 40L Backpack",
+    "slug": "ridgeline-40l-backpack",
+    "brand": "trailborne",
+    "category": "outdoor",
+    "shortDescription": "A ventilated 40-litre trekking pack with an adjustable torso fit.",
+    "description": "The Ridgeline 40L carries comfortably on multi-day hikes thanks to a tensioned mesh back panel that lets air flow freely.\n\nAn adjustable torso length dials in the perfect fit, and plentiful pockets — including hip-belt pockets for snacks — keep essentials organised. A rain cover stows in the base.\n\nField-tested by the Trailborne team across alpine and coastal trips. Covered by a lifetime warranty against defects in materials and workmanship.",
+    "price": 179.99,
+    "compareAtPrice": null,
+    "stock": 79,
+    "specs": [
+      {
+        "key": "Capacity",
+        "value": "40 L"
+      },
+      {
+        "key": "Weight",
+        "value": "1.4 kg"
+      },
+      {
+        "key": "Back system",
+        "value": "Tensioned mesh, adjustable torso"
+      },
+      {
+        "key": "Material",
+        "value": "210D recycled nylon"
+      },
+      {
+        "key": "Includes",
+        "value": "Integrated rain cover"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 2,
+    "soldCount": 2244,
+    "viewCount": 18296,
+    "visual": "backpack",
+    "palette": [
+      "#0f766e",
+      "#facc15",
+      "#ccfbf1"
+    ]
+  },
+  {
+    "name": "Summit Insulated Bottle 1L",
+    "slug": "summit-insulated-bottle-1l",
+    "brand": "trailborne",
+    "category": "outdoor",
+    "shortDescription": "A vacuum-insulated steel bottle that keeps drinks cold for 24 hours.",
+    "description": "The Summit Bottle's double-wall vacuum insulation keeps water ice-cold for 24 hours or coffee hot for 12, from summit to campsite.\n\nIts powder-coated finish provides grip and resists scratches, and the leak-proof cap has a sturdy carry loop.\n\nField-tested by the Trailborne team across alpine and coastal trips. Covered by a lifetime warranty against defects in materials and workmanship.",
+    "price": 39.99,
+    "compareAtPrice": 62.99,
+    "stock": 59,
+    "specs": [
+      {
+        "key": "Capacity",
+        "value": "1 L"
+      },
+      {
+        "key": "Material",
+        "value": "18/8 stainless steel"
+      },
+      {
+        "key": "Insulation",
+        "value": "Double-wall vacuum"
+      },
+      {
+        "key": "Cold",
+        "value": "24 h · Hot: 12 h"
+      },
+      {
+        "key": "Weight",
+        "value": "420 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 1,
+    "soldCount": 58,
+    "viewCount": 969,
+    "visual": "bottle",
+    "palette": [
+      "#1d4ed8",
+      "#e2e8f0",
+      "#dbeafe"
+    ]
+  },
+  {
+    "name": "Ember Camp Lantern",
+    "slug": "ember-camp-lantern",
+    "brand": "northpeak",
+    "category": "outdoor",
+    "shortDescription": "A rechargeable LED camp lantern with 500 lumens and power-bank output.",
+    "description": "The Ember Lantern lights up your whole camp with up to 500 lumens of warm, flicker-free light, adjustable from a gentle glow to full brightness.\n\nIts 5,200 mAh battery runs for up to 100 hours on low and doubles as a power bank for your phone. The collapsible handle hangs from tent loops.\n\nField-tested by the Northpeak team across alpine and coastal trips. Covered by a lifetime warranty against defects in materials and workmanship.",
+    "price": 49.99,
+    "compareAtPrice": null,
+    "stock": 112,
+    "specs": [
+      {
+        "key": "Brightness",
+        "value": "Up to 500 lumens"
+      },
+      {
+        "key": "Battery",
+        "value": "5,200 mAh"
+      },
+      {
+        "key": "Runtime",
+        "value": "Up to 100 hours"
+      },
+      {
+        "key": "Water resistance",
+        "value": "IPX4"
+      },
+      {
+        "key": "Charging",
+        "value": "USB-C"
+      },
+      {
+        "key": "Weight",
+        "value": "380 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 86,
+    "soldCount": 207,
+    "viewCount": 2852,
+    "visual": "lamp",
+    "palette": [
+      "#15803d",
+      "#fbbf24",
+      "#ecfdf5"
+    ]
+  },
+  {
+    "name": "Trek Daypack 22L",
+    "slug": "trek-daypack-22l",
+    "brand": "northpeak",
+    "category": "outdoor",
+    "shortDescription": "A lightweight 22-litre daypack for day hikes and everyday carry.",
+    "description": "Our Trek Daypack is sized for day hikes and commuting, with a padded sleeve for a hydration bladder or 15-inch laptop.\n\nStretch side pockets hold bottles securely, and a removable hip belt keeps the load stable on the trail.\n\nField-tested by the Northpeak team across alpine and coastal trips. Covered by a lifetime warranty against defects in materials and workmanship.",
+    "price": 89.99,
+    "compareAtPrice": null,
+    "stock": 107,
+    "specs": [
+      {
+        "key": "Capacity",
+        "value": "22 L"
+      },
+      {
+        "key": "Weight",
+        "value": "680 g"
+      },
+      {
+        "key": "Material",
+        "value": "420D recycled nylon"
+      },
+      {
+        "key": "Sleeve",
+        "value": "Hydration or 15\" laptop"
+      },
+      {
+        "key": "Features",
+        "value": "Removable hip belt, stretch side pockets"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 124,
+    "soldCount": 1382,
+    "viewCount": 15673,
+    "visual": "backpack",
+    "palette": [
+      "#b91c1c",
+      "#1f2937",
+      "#fee2e2"
+    ]
+  },
+  {
+    "name": "Strada Carbon Road Bike",
+    "slug": "strada-carbon-road-bike",
+    "brand": "veloce",
+    "category": "cycling",
+    "shortDescription": "A lightweight carbon endurance road bike with electronic 12-speed shifting.",
+    "description": "The Strada Carbon is designed for long days in the saddle. A full carbon frame and fork absorb road buzz while staying stiff and responsive when you sprint.\n\nWireless electronic 12-speed shifting delivers crisp gear changes every time, and hydraulic disc brakes give confident stopping in any weather.\n\nShips 95% assembled with tools and instructions included. Free first service at any partner workshop within 60 days of purchase.",
+    "price": 2899.99,
+    "compareAtPrice": 4149.99,
+    "stock": 101,
+    "specs": [
+      {
+        "key": "Frame",
+        "value": "Full carbon, endurance geometry"
+      },
+      {
+        "key": "Groupset",
+        "value": "Electronic 12-speed"
+      },
+      {
+        "key": "Brakes",
+        "value": "Hydraulic disc"
+      },
+      {
+        "key": "Wheels",
+        "value": "Carbon, 45 mm depth"
+      },
+      {
+        "key": "Tyres",
+        "value": "30 mm tubeless-ready"
+      },
+      {
+        "key": "Weight",
+        "value": "7.9 kg (size M)"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 158,
+    "soldCount": 625,
+    "viewCount": 5996,
+    "visual": "bicycle",
+    "palette": [
+      "#dc2626",
+      "#1f2937",
+      "#fee2e2"
+    ]
+  },
+  {
+    "name": "Urbano City Bike",
+    "slug": "urbano-city-bike",
+    "brand": "veloce",
+    "category": "cycling",
+    "shortDescription": "A comfortable step-through city bike with an internal 7-speed hub.",
+    "description": "Urbano is your stylish ride for commuting and errands. The step-through frame makes getting on and off effortless, even in a skirt or suit.\n\nA low-maintenance internal 7-speed hub, full fenders and integrated dynamo lights mean it's ready for every season.\n\nShips 95% assembled with tools and instructions included. Free first service at any partner workshop within 60 days of purchase.",
+    "price": 749.99,
+    "compareAtPrice": null,
+    "stock": 143,
+    "specs": [
+      {
+        "key": "Frame",
+        "value": "Aluminium, step-through"
+      },
+      {
+        "key": "Gears",
+        "value": "Internal 7-speed hub"
+      },
+      {
+        "key": "Brakes",
+        "value": "Roller brakes"
+      },
+      {
+        "key": "Lights",
+        "value": "Integrated dynamo"
+      },
+      {
+        "key": "Extras",
+        "value": "Fenders, rear rack, kickstand"
+      },
+      {
+        "key": "Weight",
+        "value": "15.8 kg"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 166,
+    "soldCount": 0,
+    "viewCount": 503,
+    "visual": "bicycle",
+    "palette": [
+      "#0f766e",
+      "#f5efe6",
+      "#ccfbf1"
+    ]
+  },
+  {
+    "name": "Aero MIPS Road Helmet",
+    "slug": "aero-mips-road-helmet",
+    "brand": "veloce",
+    "category": "cycling",
+    "shortDescription": "An aerodynamic road helmet with MIPS rotational impact protection.",
+    "description": "The Aero Helmet balances speed and ventilation with 14 strategically placed vents that channel air across your head.\n\nMIPS technology reduces rotational forces in angled impacts, and the dial fit system dials in a secure, comfortable fit.\n\nShips 95% assembled with tools and instructions included. Free first service at any partner workshop within 60 days of purchase.",
+    "price": 179.99,
+    "compareAtPrice": null,
+    "stock": 18,
+    "specs": [
+      {
+        "key": "Protection",
+        "value": "MIPS, CPSC & EN 1078 certified"
+      },
+      {
+        "key": "Vents",
+        "value": "14"
+      },
+      {
+        "key": "Fit",
+        "value": "360° dial system"
+      },
+      {
+        "key": "Weight",
+        "value": "265 g (size M)"
+      },
+      {
+        "key": "Sizes",
+        "value": "S, M, L"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 96,
+    "soldCount": 800,
+    "viewCount": 9931,
+    "visual": "helmet",
+    "palette": [
+      "#f8fafc",
+      "#dc2626",
+      "#fef2f2"
+    ]
+  },
+  {
+    "name": "Gravel Squeeze Bottle 750ml",
+    "slug": "gravel-squeeze-bottle-750ml",
+    "brand": "trailborne",
+    "category": "cycling",
+    "shortDescription": "A soft, high-flow cycling bottle with a self-sealing valve.",
+    "description": "The Gravel Bottle's soft walls squeeze easily mid-ride, and the high-flow self-sealing valve delivers plenty of water without leaking.\n\nMade from odour-free, BPA-free plastic, it fits every standard bottle cage.\n\nShips 95% assembled with tools and instructions included. Free first service at any partner workshop within 60 days of purchase.",
+    "price": 14.99,
+    "compareAtPrice": null,
+    "stock": 124,
+    "specs": [
+      {
+        "key": "Capacity",
+        "value": "750 ml"
+      },
+      {
+        "key": "Material",
+        "value": "BPA-free LDPE"
+      },
+      {
+        "key": "Valve",
+        "value": "Self-sealing, high-flow"
+      },
+      {
+        "key": "Dishwasher safe",
+        "value": "Top rack"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 105,
+    "soldCount": 390,
+    "viewCount": 3740,
+    "visual": "bottle",
+    "palette": [
+      "#facc15",
+      "#1f2937",
+      "#fefce8"
+    ]
+  },
+  {
+    "name": "Trail MTB Helmet",
+    "slug": "trail-mtb-helmet",
+    "brand": "trailborne",
+    "category": "cycling",
+    "shortDescription": "An extended-coverage mountain bike helmet with an adjustable visor.",
+    "description": "The Trail Helmet offers extended rear coverage for confidence on technical descents, with a three-position visor that stows goggles when you climb.\n\nSixteen vents keep you cool on long climbs, and the antimicrobial padding is removable and washable.\n\nShips 95% assembled with tools and instructions included. Free first service at any partner workshop within 60 days of purchase.",
+    "price": 99.99,
+    "compareAtPrice": null,
+    "stock": 0,
+    "specs": [
+      {
+        "key": "Protection",
+        "value": "EPS in-mould, CPSC & EN 1078"
+      },
+      {
+        "key": "Vents",
+        "value": "16"
+      },
+      {
+        "key": "Visor",
+        "value": "3-position adjustable"
+      },
+      {
+        "key": "Fit",
+        "value": "Dial system"
+      },
+      {
+        "key": "Weight",
+        "value": "340 g"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 98,
+    "soldCount": 922,
+    "viewCount": 6543,
+    "visual": "helmet",
+    "palette": [
+      "#3f6212",
+      "#facc15",
+      "#ecfccb"
+    ]
+  },
+  {
+    "name": "Vitamin C Brightening Serum",
+    "slug": "vitamin-c-brightening-serum",
+    "brand": "solenne",
+    "category": "skincare",
+    "shortDescription": "A stable 15% vitamin C serum that brightens and evens skin tone.",
+    "description": "Our Vitamin C Serum combines 15% stabilised ascorbic acid with ferulic acid and vitamin E to visibly brighten dull skin and fade dark spots.\n\nThe lightweight, fast-absorbing formula sits perfectly under moisturiser and SPF. Most users see a more radiant complexion within four weeks.\n\nDermatologist tested, fragrance free and suitable for sensitive skin. Vegan, cruelty free and packaged in recyclable glass.",
+    "price": 48,
+    "compareAtPrice": 80,
+    "stock": 107,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "30 ml"
+      },
+      {
+        "key": "Key ingredients",
+        "value": "15% vitamin C, ferulic acid, vitamin E"
+      },
+      {
+        "key": "Skin type",
+        "value": "All"
+      },
+      {
+        "key": "Use",
+        "value": "Morning"
+      },
+      {
+        "key": "Packaging",
+        "value": "Amber glass dropper"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 53,
+    "soldCount": 452,
+    "viewCount": 5233,
+    "visual": "serum",
+    "palette": [
+      "#f59e0b",
+      "#fde68a",
+      "#fffbeb"
+    ]
+  },
+  {
+    "name": "Barrier Repair Moisturizer",
+    "slug": "barrier-repair-moisturizer",
+    "brand": "verdelle",
+    "category": "skincare",
+    "shortDescription": "A rich, ceramide-packed cream that restores a stressed skin barrier.",
+    "description": "Barrier Repair is a cushiony moisturiser with a skin-identical blend of ceramides, cholesterol and fatty acids to strengthen dry, irritated skin.\n\nColloidal oatmeal and panthenol calm redness, leaving skin soft, comfortable and hydrated for 72 hours.\n\nDermatologist tested, fragrance free and suitable for sensitive skin. Vegan, cruelty free and packaged in recyclable glass.",
+    "price": 36,
+    "compareAtPrice": null,
+    "stock": 68,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "50 ml"
+      },
+      {
+        "key": "Key ingredients",
+        "value": "Ceramides, colloidal oatmeal, panthenol"
+      },
+      {
+        "key": "Skin type",
+        "value": "Dry, sensitive"
+      },
+      {
+        "key": "Use",
+        "value": "Morning and evening"
+      },
+      {
+        "key": "Fragrance",
+        "value": "Free"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 176,
+    "soldCount": 29,
+    "viewCount": 1131,
+    "visual": "cream-jar",
+    "palette": [
+      "#e0f2fe",
+      "#0284c7",
+      "#f0f9ff"
+    ]
+  },
+  {
+    "name": "Hyaluronic Hydra Serum",
+    "slug": "hyaluronic-hydra-serum",
+    "brand": "solenne",
+    "category": "skincare",
+    "shortDescription": "A plumping serum with five weights of hyaluronic acid.",
+    "description": "Hydra Serum uses five molecular weights of hyaluronic acid to hydrate multiple layers of the skin for an instantly plumper, dewier look.\n\nIts water-light texture layers easily under other products, and added niacinamide helps refine the appearance of pores.\n\nDermatologist tested, fragrance free and suitable for sensitive skin. Vegan, cruelty free and packaged in recyclable glass.",
+    "price": 34,
+    "compareAtPrice": null,
+    "stock": 84,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "30 ml"
+      },
+      {
+        "key": "Key ingredients",
+        "value": "5-weight hyaluronic acid, niacinamide"
+      },
+      {
+        "key": "Skin type",
+        "value": "All"
+      },
+      {
+        "key": "Use",
+        "value": "Morning and evening"
+      },
+      {
+        "key": "Packaging",
+        "value": "Glass dropper"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 130,
+    "soldCount": 9,
+    "viewCount": 278,
+    "visual": "serum",
+    "palette": [
+      "#7dd3fc",
+      "#0e7490",
+      "#ecfeff"
+    ]
+  },
+  {
+    "name": "Overnight Renewal Cream",
+    "slug": "overnight-renewal-cream",
+    "brand": "aurelle",
+    "category": "skincare",
+    "shortDescription": "A luxurious retinal night cream that smooths fine lines while you sleep.",
+    "description": "Overnight Renewal uses encapsulated retinal — a faster-acting form of vitamin A — to smooth fine lines and refine texture with minimal irritation.\n\nSqualane and peptides support the skin barrier overnight, so you wake up to softer, smoother, more radiant skin.\n\nDermatologist tested, fragrance free and suitable for sensitive skin. Vegan, cruelty free and packaged in recyclable glass.",
+    "price": 72,
+    "compareAtPrice": null,
+    "stock": 133,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "50 ml"
+      },
+      {
+        "key": "Key ingredients",
+        "value": "0.05% encapsulated retinal, peptides, squalane"
+      },
+      {
+        "key": "Skin type",
+        "value": "Normal to dry"
+      },
+      {
+        "key": "Use",
+        "value": "Evening"
+      },
+      {
+        "key": "Packaging",
+        "value": "Recyclable glass jar"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 26,
+    "soldCount": 1348,
+    "viewCount": 9707,
+    "visual": "cream-jar",
+    "palette": [
+      "#fce7f3",
+      "#be185d",
+      "#fdf2f8"
+    ]
+  },
+  {
+    "name": "Gentle Gel Cleanser",
+    "slug": "gentle-gel-cleanser",
+    "brand": "verdelle",
+    "category": "skincare",
+    "shortDescription": "A low-pH gel cleanser that removes makeup without stripping skin.",
+    "description": "Gentle Gel Cleanser lifts away makeup, sunscreen and excess oil while respecting your skin's natural pH. It leaves skin clean but never tight.\n\nGreen tea and aloe soothe and refresh, making it ideal for morning and evening routines on every skin type.\n\nDermatologist tested, fragrance free and suitable for sensitive skin. Vegan, cruelty free and packaged in recyclable glass.",
+    "price": 22,
+    "compareAtPrice": null,
+    "stock": 70,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "150 ml"
+      },
+      {
+        "key": "Key ingredients",
+        "value": "Green tea, aloe vera, glycerin"
+      },
+      {
+        "key": "pH",
+        "value": "5.5"
+      },
+      {
+        "key": "Skin type",
+        "value": "All"
+      },
+      {
+        "key": "Use",
+        "value": "Morning and evening"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 131,
+    "soldCount": 1495,
+    "viewCount": 7847,
+    "visual": "shampoo",
+    "palette": [
+      "#bbf7d0",
+      "#15803d",
+      "#f0fdf4"
+    ]
+  },
+  {
+    "name": "Argan Repair Shampoo",
+    "slug": "argan-repair-shampoo",
+    "brand": "verdelle",
+    "category": "haircare",
+    "shortDescription": "A sulfate-free shampoo with cold-pressed argan oil for dry, damaged hair.",
+    "description": "Argan Repair Shampoo cleanses gently with coconut-derived surfactants while cold-pressed Moroccan argan oil restores moisture and shine.\n\nHydrolysed keratin helps strengthen damaged strands, making hair noticeably smoother and easier to detangle.\n\nFree from sulfates, parabens and silicones. Safe for colour-treated hair and made with 92% naturally derived ingredients.",
+    "price": 24,
+    "compareAtPrice": null,
+    "stock": 94,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "300 ml"
+      },
+      {
+        "key": "Key ingredients",
+        "value": "Argan oil, hydrolysed keratin"
+      },
+      {
+        "key": "Hair type",
+        "value": "Dry, damaged"
+      },
+      {
+        "key": "Free from",
+        "value": "Sulfates, parabens, silicones"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 138,
+    "soldCount": 160,
+    "viewCount": 1511,
+    "visual": "shampoo",
+    "palette": [
+      "#fbbf24",
+      "#78350f",
+      "#fffbeb"
+    ]
+  },
+  {
+    "name": "Argan Repair Conditioner",
+    "slug": "argan-repair-conditioner",
+    "brand": "verdelle",
+    "category": "haircare",
+    "shortDescription": "A silky, detangling conditioner that seals in moisture.",
+    "description": "The perfect partner to our Argan Repair Shampoo, this conditioner melts into wet hair to detangle instantly and seal the cuticle.\n\nShea butter and argan oil leave hair soft and glossy without weighing it down.\n\nFree from sulfates, parabens and silicones. Safe for colour-treated hair and made with 92% naturally derived ingredients.",
+    "price": 24,
+    "compareAtPrice": 39,
+    "stock": 64,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "300 ml"
+      },
+      {
+        "key": "Key ingredients",
+        "value": "Argan oil, shea butter"
+      },
+      {
+        "key": "Hair type",
+        "value": "Dry, damaged"
+      },
+      {
+        "key": "Free from",
+        "value": "Sulfates, parabens, silicones"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 121,
+    "soldCount": 80,
+    "viewCount": 1664,
+    "visual": "shampoo",
+    "palette": [
+      "#fde68a",
+      "#92400e",
+      "#fffbeb"
+    ]
+  },
+  {
+    "name": "Silk Hair Oil",
+    "slug": "silk-hair-oil",
+    "brand": "solenne",
+    "category": "haircare",
+    "shortDescription": "A weightless finishing oil that tames frizz and adds mirror-like shine.",
+    "description": "Silk Hair Oil blends camellia, jojoba and argan oils into a weightless elixir that smooths frizz and flyaways instantly.\n\nApply a few drops to damp hair before styling for heat protection up to 230 °C, or to dry ends for a glossy finish.\n\nFree from sulfates, parabens and silicones. Safe for colour-treated hair and made with 92% naturally derived ingredients.",
+    "price": 32,
+    "compareAtPrice": null,
+    "stock": 73,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "50 ml"
+      },
+      {
+        "key": "Key ingredients",
+        "value": "Camellia, jojoba and argan oils"
+      },
+      {
+        "key": "Hair type",
+        "value": "All"
+      },
+      {
+        "key": "Heat protection",
+        "value": "Up to 230 °C"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 2,
+    "soldCount": 1649,
+    "viewCount": 17389,
+    "visual": "serum",
+    "palette": [
+      "#fcd34d",
+      "#a16207",
+      "#fefce8"
+    ]
+  },
+  {
+    "name": "Deep Hydration Hair Mask",
+    "slug": "deep-hydration-hair-mask",
+    "brand": "verdelle",
+    "category": "haircare",
+    "shortDescription": "A rich weekly mask that revives dry, brittle and colour-treated hair.",
+    "description": "Our Deep Hydration Mask is a once-a-week treatment that floods thirsty hair with moisture from avocado oil, shea butter and aloe.\n\nLeave it on for five minutes — or overnight for an intensive treatment — and rinse to reveal soft, bouncy, healthy-looking hair.\n\nFree from sulfates, parabens and silicones. Safe for colour-treated hair and made with 92% naturally derived ingredients.",
+    "price": 28,
+    "compareAtPrice": null,
+    "stock": 144,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "200 ml"
+      },
+      {
+        "key": "Key ingredients",
+        "value": "Avocado oil, shea butter, aloe"
+      },
+      {
+        "key": "Hair type",
+        "value": "Dry, colour-treated"
+      },
+      {
+        "key": "Use",
+        "value": "1–2 times per week"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 141,
+    "soldCount": 54,
+    "viewCount": 1002,
+    "visual": "cream-jar",
+    "palette": [
+      "#99f6e4",
+      "#0f766e",
+      "#f0fdfa"
+    ]
+  },
+  {
+    "name": "Néroli Blanc Eau de Parfum",
+    "slug": "neroli-blanc-eau-de-parfum",
+    "brand": "maison-riviere",
+    "category": "fragrance",
+    "shortDescription": "A luminous floral with Tunisian neroli, orange blossom and white musk.",
+    "description": "Néroli Blanc opens with a sparkling burst of bergamot and petitgrain before revealing a radiant heart of Tunisian neroli and orange blossom.\n\nA soft base of white musk and ambrette seeds gives it a clean, skin-like warmth that lingers for hours.\n\nComposed in Grasse and bottled in recycled glass. Every order includes two complimentary 2 ml samples from the Maison Rivière collection.",
+    "price": 115,
+    "compareAtPrice": null,
+    "stock": 118,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "50 ml"
+      },
+      {
+        "key": "Concentration",
+        "value": "Eau de parfum"
+      },
+      {
+        "key": "Top notes",
+        "value": "Bergamot, petitgrain"
+      },
+      {
+        "key": "Heart notes",
+        "value": "Neroli, orange blossom"
+      },
+      {
+        "key": "Base notes",
+        "value": "White musk, ambrette"
+      },
+      {
+        "key": "Longevity",
+        "value": "6–8 hours"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 36,
+    "soldCount": 2177,
+    "viewCount": 20485,
+    "visual": "perfume",
+    "palette": [
+      "#fef3c7",
+      "#d4a24c",
+      "#fffbeb"
+    ]
+  },
+  {
+    "name": "Bois Ambré Eau de Parfum",
+    "slug": "bois-ambre-eau-de-parfum",
+    "brand": "maison-riviere",
+    "category": "fragrance",
+    "shortDescription": "A rich, woody amber with cedar, labdanum and smoked vanilla.",
+    "description": "Bois Ambré is a warm, enveloping fragrance built around Atlas cedar and labdanum resin, softened by a whisper of smoked vanilla.\n\nIts deep, resinous trail is perfect for evenings and cooler months, lasting well into the next morning.\n\nComposed in Grasse and bottled in recycled glass. Every order includes two complimentary 2 ml samples from the Maison Rivière collection.",
+    "price": 135,
+    "compareAtPrice": null,
+    "stock": 67,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "50 ml"
+      },
+      {
+        "key": "Concentration",
+        "value": "Eau de parfum"
+      },
+      {
+        "key": "Top notes",
+        "value": "Pink pepper, cardamom"
+      },
+      {
+        "key": "Heart notes",
+        "value": "Atlas cedar, labdanum"
+      },
+      {
+        "key": "Base notes",
+        "value": "Smoked vanilla, amber"
+      },
+      {
+        "key": "Longevity",
+        "value": "8–10 hours"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 146,
+    "soldCount": 78,
+    "viewCount": 1503,
+    "visual": "perfume",
+    "palette": [
+      "#b45309",
+      "#1c1917",
+      "#fef3c7"
+    ]
+  },
+  {
+    "name": "Rose Velours Eau de Parfum",
+    "slug": "rose-velours-eau-de-parfum",
+    "brand": "aurelle",
+    "category": "fragrance",
+    "shortDescription": "A velvety modern rose with lychee, peony and cashmere woods.",
+    "description": "Rose Velours reimagines the classic rose as something fresh and modern, pairing Damask rose with juicy lychee and airy peony.\n\nA soft base of cashmere woods and musk makes it intimate and endlessly wearable, from office to evening.\n\nComposed in Grasse and bottled in recycled glass. Every order includes two complimentary 2 ml samples from the Aurelle collection.",
+    "price": 98,
+    "compareAtPrice": null,
+    "stock": 112,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "50 ml"
+      },
+      {
+        "key": "Concentration",
+        "value": "Eau de parfum"
+      },
+      {
+        "key": "Top notes",
+        "value": "Lychee, pink grapefruit"
+      },
+      {
+        "key": "Heart notes",
+        "value": "Damask rose, peony"
+      },
+      {
+        "key": "Base notes",
+        "value": "Cashmere woods, musk"
+      },
+      {
+        "key": "Longevity",
+        "value": "6–8 hours"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 114,
+    "soldCount": 26,
+    "viewCount": 948,
+    "visual": "perfume",
+    "palette": [
+      "#fda4af",
+      "#be123c",
+      "#fff1f2"
+    ]
+  },
+  {
+    "name": "Citrus Muse Eau de Toilette",
+    "slug": "citrus-muse-eau-de-toilette",
+    "brand": "aurelle",
+    "category": "fragrance",
+    "shortDescription": "A zesty unisex citrus with yuzu, mandarin and vetiver.",
+    "description": "Citrus Muse is a burst of sunshine in a bottle — bright yuzu and sweet mandarin over a fresh, green heart of basil and fig leaf.\n\nClean vetiver anchors the composition for a crisp, refreshing scent that's perfect for warm days.\n\nComposed in Grasse and bottled in recycled glass. Every order includes two complimentary 2 ml samples from the Aurelle collection.",
+    "price": 72,
+    "compareAtPrice": null,
+    "stock": 119,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "100 ml"
+      },
+      {
+        "key": "Concentration",
+        "value": "Eau de toilette"
+      },
+      {
+        "key": "Top notes",
+        "value": "Yuzu, mandarin"
+      },
+      {
+        "key": "Heart notes",
+        "value": "Basil, fig leaf"
+      },
+      {
+        "key": "Base notes",
+        "value": "Vetiver, white cedar"
+      },
+      {
+        "key": "Longevity",
+        "value": "4–6 hours"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 19,
+    "soldCount": 1749,
+    "viewCount": 7251,
+    "visual": "perfume",
+    "palette": [
+      "#bef264",
+      "#ca8a04",
+      "#f7fee7"
+    ]
+  },
+  {
+    "name": "Nuit de Cuir Parfum",
+    "slug": "nuit-de-cuir-parfum",
+    "brand": "maison-riviere",
+    "category": "fragrance",
+    "shortDescription": "An intense leather and iris parfum with a smoky, sensual dry-down.",
+    "description": "Nuit de Cuir is our most daring creation: supple suede and leather wrapped around powdery orris and a dark, smoky heart of birch tar.\n\nAt parfum concentration, a single spray lasts all night and leaves an unforgettable trail.\n\nComposed in Grasse and bottled in recycled glass. Every order includes two complimentary 2 ml samples from the Maison Rivière collection.",
+    "price": 165,
+    "compareAtPrice": 286,
+    "stock": 0,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "50 ml"
+      },
+      {
+        "key": "Concentration",
+        "value": "Parfum (25%)"
+      },
+      {
+        "key": "Top notes",
+        "value": "Saffron, black pepper"
+      },
+      {
+        "key": "Heart notes",
+        "value": "Orris, suede"
+      },
+      {
+        "key": "Base notes",
+        "value": "Birch tar, leather, tonka"
+      },
+      {
+        "key": "Longevity",
+        "value": "10+ hours"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 93,
+    "soldCount": 1142,
+    "viewCount": 14025,
+    "visual": "perfume",
+    "palette": [
+      "#3b0764",
+      "#d4a24c",
+      "#f5f3ff"
+    ]
+  },
+  {
+    "name": "Velvet Matte Lipstick",
+    "slug": "velvet-matte-lipstick",
+    "brand": "elara",
+    "category": "makeup",
+    "shortDescription": "A comfortable, long-wearing matte lipstick with intense colour payoff.",
+    "description": "Velvet Matte delivers full-coverage colour in a single swipe with a soft-focus finish that never feels dry or cakey.\n\nHyaluronic spheres and jojoba oil keep lips comfortable for up to eight hours of wear.\n\nVegan, cruelty free and dermatologically tested. Not quite your shade? Exchange it free of charge within 30 days.",
+    "price": 24,
+    "compareAtPrice": 32,
+    "stock": 97,
+    "specs": [
+      {
+        "key": "Finish",
+        "value": "Velvet matte"
+      },
+      {
+        "key": "Weight",
+        "value": "3.5 g"
+      },
+      {
+        "key": "Wear",
+        "value": "Up to 8 hours"
+      },
+      {
+        "key": "Key ingredients",
+        "value": "Jojoba oil, hyaluronic acid"
+      },
+      {
+        "key": "Shade",
+        "value": "Berry Rouge"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 86,
+    "soldCount": 2004,
+    "viewCount": 20223,
+    "visual": "lipstick",
+    "palette": [
+      "#9f1239",
+      "#1f2937",
+      "#ffe4e6"
+    ]
+  },
+  {
+    "name": "Golden Hour Eyeshadow Palette",
+    "slug": "golden-hour-eyeshadow-palette",
+    "brand": "elara",
+    "category": "makeup",
+    "shortDescription": "Twelve warm mattes and shimmers inspired by sunset light.",
+    "description": "The Golden Hour Palette brings together twelve buttery shades — from soft champagne to deep bronze — for looks that range from everyday to evening glam.\n\nThe mattes blend effortlessly without patchiness, while the shimmers deliver a metallic, foil-like finish with one tap.\n\nVegan, cruelty free and dermatologically tested. Not quite your shade? Exchange it free of charge within 30 days.",
+    "price": 49,
+    "compareAtPrice": 63,
+    "stock": 1,
+    "specs": [
+      {
+        "key": "Shades",
+        "value": "12 (6 matte, 6 shimmer)"
+      },
+      {
+        "key": "Weight",
+        "value": "12 × 1.2 g"
+      },
+      {
+        "key": "Finish",
+        "value": "Matte and metallic"
+      },
+      {
+        "key": "Includes",
+        "value": "Full-size mirror"
+      },
+      {
+        "key": "Vegan",
+        "value": "Yes"
+      }
+    ],
+    "isFeatured": true,
+    "daysAgo": 72,
+    "soldCount": 0,
+    "viewCount": 385,
+    "visual": "palette",
+    "palette": [
+      "#d97706",
+      "#1c1917",
+      "#fef3c7"
+    ]
+  },
+  {
+    "name": "Satin Glow Lipstick",
+    "slug": "satin-glow-lipstick",
+    "brand": "aurelle",
+    "category": "makeup",
+    "shortDescription": "A hydrating satin lipstick in a refillable gold case.",
+    "description": "Satin Glow wraps lips in sheer-to-medium colour with a luminous satin finish. Nourishing shea and rosehip oils make it feel like a balm.\n\nThe weighty gold case is refillable, so you can keep it for years and simply click in a new shade.\n\nVegan, cruelty free and dermatologically tested. Not quite your shade? Exchange it free of charge within 30 days.",
+    "price": 32,
+    "compareAtPrice": null,
+    "stock": 82,
+    "specs": [
+      {
+        "key": "Finish",
+        "value": "Satin"
+      },
+      {
+        "key": "Weight",
+        "value": "3.8 g"
+      },
+      {
+        "key": "Case",
+        "value": "Refillable metal"
+      },
+      {
+        "key": "Key ingredients",
+        "value": "Shea butter, rosehip oil"
+      },
+      {
+        "key": "Shade",
+        "value": "Coral Bloom"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 177,
+    "soldCount": 175,
+    "viewCount": 1713,
+    "visual": "lipstick",
+    "palette": [
+      "#f43f5e",
+      "#d4a24c",
+      "#fff1f2"
+    ]
+  },
+  {
+    "name": "Blush & Bronze Duo",
+    "slug": "blush-bronze-duo",
+    "brand": "elara",
+    "category": "makeup",
+    "shortDescription": "A silky powder blush and bronzer duo for a sun-kissed glow.",
+    "description": "This duo pairs a fresh rosy blush with a natural matte bronzer so you can warm up and sculpt your face in seconds.\n\nMicronised powders melt into the skin for a seamless, natural-looking finish that lasts all day.\n\nVegan, cruelty free and dermatologically tested. Not quite your shade? Exchange it free of charge within 30 days.",
+    "price": 36,
+    "compareAtPrice": null,
+    "stock": 15,
+    "specs": [
+      {
+        "key": "Shades",
+        "value": "2 (blush + bronzer)"
+      },
+      {
+        "key": "Weight",
+        "value": "2 × 5 g"
+      },
+      {
+        "key": "Finish",
+        "value": "Satin blush, matte bronzer"
+      },
+      {
+        "key": "Includes",
+        "value": "Mirror"
+      },
+      {
+        "key": "Vegan",
+        "value": "Yes"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 95,
+    "soldCount": 1518,
+    "viewCount": 6176,
+    "visual": "palette",
+    "palette": [
+      "#fb7185",
+      "#92400e",
+      "#fff1f2"
+    ]
+  },
+  {
+    "name": "Skin Tint Foundation SPF 20",
+    "slug": "skin-tint-foundation-spf-20",
+    "brand": "elara",
+    "category": "makeup",
+    "shortDescription": "A lightweight skin tint with sheer, buildable coverage and SPF 20.",
+    "description": "Skin Tint evens out your complexion while letting your natural skin show through, with a dewy finish that looks like skin — only better.\n\nSqualane and niacinamide hydrate and smooth, while broad-spectrum SPF 20 adds everyday protection.\n\nVegan, cruelty free and dermatologically tested. Not quite your shade? Exchange it free of charge within 30 days.",
+    "price": 38,
+    "compareAtPrice": 61,
+    "stock": 119,
+    "specs": [
+      {
+        "key": "Volume",
+        "value": "30 ml"
+      },
+      {
+        "key": "Coverage",
+        "value": "Sheer to medium"
+      },
+      {
+        "key": "Finish",
+        "value": "Natural dewy"
+      },
+      {
+        "key": "SPF",
+        "value": "20 broad spectrum"
+      },
+      {
+        "key": "Shades",
+        "value": "24"
+      },
+      {
+        "key": "Key ingredients",
+        "value": "Squalane, niacinamide"
+      }
+    ],
+    "isFeatured": false,
+    "daysAgo": 173,
+    "soldCount": 178,
+    "viewCount": 2723,
+    "visual": "serum",
+    "palette": [
+      "#e7b98a",
+      "#1f2937",
+      "#fdf6ee"
+    ]
+  }
+]

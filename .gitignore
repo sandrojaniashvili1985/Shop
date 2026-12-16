@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+coverage
+*.local
+*.log
+.env
+.env.*
+!.env.example
+server/uploads/*
+!server/uploads/.gitkeep
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store

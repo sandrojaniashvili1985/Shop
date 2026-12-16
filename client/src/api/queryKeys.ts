@@ -1,0 +1,37 @@
+import type { ProductQueryInput } from '@shop/shared';
+import type { AdminListParams, ReviewSort } from './endpoints';
+
+export const qk = {
+  me: ['me'] as const,
+  home: ['home'] as const,
+  categories: ['categories'] as const,
+  category: (slug: string) => ['categories', slug] as const,
+  brands: ['brands'] as const,
+  products: (query: ProductQueryInput) => ['products', 'list', query] as const,
+  productsInfinite: (query: ProductQueryInput) => ['products', 'infinite', query] as const,
+  suggest: (q: string) => ['products', 'suggest', q] as const,
+  byIds: (ids: string[]) => ['products', 'by-ids', ids] as const,
+  product: (slug: string) => ['products', 'detail', slug] as const,
+  related: (slug: string) => ['products', 'related', slug] as const,
+  reviews: (slug: string, page: number, sort: ReviewSort) => ['products', 'reviews', slug, page, sort] as const,
+  cart: ['cart'] as const,
+  cartPreview: (key: string) => ['cart', 'preview', key] as const,
+  wishlist: ['wishlist'] as const,
+  orders: (page: number) => ['orders', page] as const,
+  order: (id: string) => ['orders', 'detail', id] as const,
+  addresses: ['addresses'] as const,
+  admin: {
+    all: ['admin'] as const,
+    stats: (range: number) => ['admin', 'stats', range] as const,
+    products: (params: AdminListParams) => ['admin', 'products', params] as const,
+    product: (id: string) => ['admin', 'product', id] as const,
+    categories: ['admin', 'categories'] as const,
+    brands: ['admin', 'brands'] as const,
+    orders: (params: AdminListParams) => ['admin', 'orders', params] as const,
+    order: (id: string) => ['admin', 'order', id] as const,
+    users: (params: AdminListParams) => ['admin', 'users', params] as const,
+    reviews: (params: AdminListParams) => ['admin', 'reviews', params] as const,
+    coupons: ['admin', 'coupons'] as const,
+    messages: (params: AdminListParams) => ['admin', 'messages', params] as const,
+  },
+};

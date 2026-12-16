@@ -1,0 +1,324 @@
+[
+  {
+    "name": "Electronics",
+    "slug": "electronics",
+    "description": "Smart devices, laptops and audio gear engineered for the way you work and play.",
+    "image": "/images/categories/electronics.svg",
+    "visual": "laptop",
+    "palette": [
+      "#4f46e5",
+      "#a78bfa",
+      "#e0e7ff"
+    ],
+    "children": [
+      {
+        "name": "Smartphones",
+        "slug": "smartphones",
+        "description": "Flagship cameras, all-day batteries and brilliant displays in your pocket.",
+        "image": "/images/categories/smartphones.svg",
+        "visual": "smartphone",
+        "palette": [
+          "#312e81",
+          "#818cf8",
+          "#e0e7ff"
+        ]
+      },
+      {
+        "name": "Laptops",
+        "slug": "laptops",
+        "description": "Ultralight notebooks and creator powerhouses for every workload.",
+        "image": "/images/categories/laptops.svg",
+        "visual": "laptop",
+        "palette": [
+          "#475569",
+          "#60a5fa",
+          "#e2e8f0"
+        ]
+      },
+      {
+        "name": "Tablets",
+        "slug": "tablets",
+        "description": "Sketch, stream and take notes on vivid, pen-ready displays.",
+        "image": "/images/categories/tablets.svg",
+        "visual": "tablet",
+        "palette": [
+          "#334155",
+          "#38bdf8",
+          "#e0f2fe"
+        ]
+      },
+      {
+        "name": "Audio",
+        "slug": "audio",
+        "description": "Noise-cancelling headphones, true wireless earbuds and room-filling speakers.",
+        "image": "/images/categories/audio.svg",
+        "visual": "headphones",
+        "palette": [
+          "#1f2937",
+          "#f472b6",
+          "#fce7f3"
+        ]
+      },
+      {
+        "name": "Wearables",
+        "slug": "wearables",
+        "description": "Smartwatches and fitness trackers that keep pace with your day.",
+        "image": "/images/categories/wearables.svg",
+        "visual": "smartwatch",
+        "palette": [
+          "#0f172a",
+          "#34d399",
+          "#d1fae5"
+        ]
+      },
+      {
+        "name": "Accessories",
+        "slug": "electronics-accessories",
+        "description": "Chargers, keyboards, mice and cameras that complete your setup.",
+        "image": "/images/categories/electronics-accessories.svg",
+        "visual": "keyboard",
+        "palette": [
+          "#374151",
+          "#f59e0b",
+          "#fef3c7"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Fashion",
+    "slug": "fashion",
+    "description": "Modern wardrobe essentials, considered tailoring and everyday footwear.",
+    "image": "/images/categories/fashion.svg",
+    "visual": "dress",
+    "palette": [
+      "#e11d48",
+      "#fbbf24",
+      "#ffe4e6"
+    ],
+    "children": [
+      {
+        "name": "Men",
+        "slug": "men",
+        "description": "Elevated basics, outerwear and denim built to last season after season.",
+        "image": "/images/categories/men.svg",
+        "visual": "jacket",
+        "palette": [
+          "#1e293b",
+          "#d97706",
+          "#f1f5f9"
+        ]
+      },
+      {
+        "name": "Women",
+        "slug": "women",
+        "description": "Fluid dresses, sharp tailoring and soft knits for every occasion.",
+        "image": "/images/categories/women.svg",
+        "visual": "dress",
+        "palette": [
+          "#be185d",
+          "#fda4af",
+          "#fff1f2"
+        ]
+      },
+      {
+        "name": "Shoes",
+        "slug": "shoes",
+        "description": "Runners, court classics and boots crafted for comfort from the first step.",
+        "image": "/images/categories/shoes.svg",
+        "visual": "sneaker",
+        "palette": [
+          "#ea580c",
+          "#1f2937",
+          "#ffedd5"
+        ]
+      },
+      {
+        "name": "Accessories",
+        "slug": "fashion-accessories",
+        "description": "Bags, watches, sunglasses and caps that finish the look.",
+        "image": "/images/categories/fashion-accessories.svg",
+        "visual": "bag",
+        "palette": [
+          "#92400e",
+          "#fbbf24",
+          "#fef3c7"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Home & Living",
+    "slug": "home-living",
+    "description": "Thoughtful furniture, kitchenware and decor to make every room feel like home.",
+    "image": "/images/categories/home-living.svg",
+    "visual": "sofa",
+    "palette": [
+      "#059669",
+      "#14b8a6",
+      "#d1fae5"
+    ],
+    "children": [
+      {
+        "name": "Furniture",
+        "slug": "furniture",
+        "description": "Comfortable seating and solid-wood tables designed for real life.",
+        "image": "/images/categories/furniture.svg",
+        "visual": "chair",
+        "palette": [
+          "#57534e",
+          "#a3e635",
+          "#f5f5f4"
+        ]
+      },
+      {
+        "name": "Kitchen",
+        "slug": "kitchen",
+        "description": "Cookware, knives and tableware that make everyday cooking a pleasure.",
+        "image": "/images/categories/kitchen.svg",
+        "visual": "pan",
+        "palette": [
+          "#b45309",
+          "#334155",
+          "#fef3c7"
+        ]
+      },
+      {
+        "name": "Decoration",
+        "slug": "decoration",
+        "description": "Vases, candles and frames that add warmth and personality.",
+        "image": "/images/categories/decoration.svg",
+        "visual": "vase",
+        "palette": [
+          "#c2410c",
+          "#65a30d",
+          "#ffedd5"
+        ]
+      },
+      {
+        "name": "Lighting",
+        "slug": "lighting",
+        "description": "Table, floor and pendant lights that set the mood after dark.",
+        "image": "/images/categories/lighting.svg",
+        "visual": "lamp",
+        "palette": [
+          "#ca8a04",
+          "#1e293b",
+          "#fef9c3"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sports",
+    "slug": "sports",
+    "description": "Training gear, outdoor equipment and bikes to keep you moving.",
+    "image": "/images/categories/sports.svg",
+    "visual": "dumbbell",
+    "palette": [
+      "#0284c7",
+      "#22d3ee",
+      "#e0f2fe"
+    ],
+    "children": [
+      {
+        "name": "Fitness",
+        "slug": "fitness",
+        "description": "Weights, mats and essentials for strong home workouts.",
+        "image": "/images/categories/fitness.svg",
+        "visual": "kettlebell",
+        "palette": [
+          "#1f2937",
+          "#ef4444",
+          "#fee2e2"
+        ]
+      },
+      {
+        "name": "Outdoor",
+        "slug": "outdoor",
+        "description": "Tents, packs and camp gear for weekends off the grid.",
+        "image": "/images/categories/outdoor.svg",
+        "visual": "tent",
+        "palette": [
+          "#15803d",
+          "#f97316",
+          "#dcfce7"
+        ]
+      },
+      {
+        "name": "Cycling",
+        "slug": "cycling",
+        "description": "Road and city bikes, helmets and ride-ready accessories.",
+        "image": "/images/categories/cycling.svg",
+        "visual": "bicycle",
+        "palette": [
+          "#0f766e",
+          "#facc15",
+          "#ccfbf1"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Beauty",
+    "slug": "beauty",
+    "description": "Clean skincare, salon-grade haircare, fine fragrance and makeup.",
+    "image": "/images/categories/beauty.svg",
+    "visual": "perfume",
+    "palette": [
+      "#db2777",
+      "#c084fc",
+      "#fce7f3"
+    ],
+    "children": [
+      {
+        "name": "Skincare",
+        "slug": "skincare",
+        "description": "Serums, moisturisers and cleansers for healthy, glowing skin.",
+        "image": "/images/categories/skincare.svg",
+        "visual": "serum",
+        "palette": [
+          "#f59e0b",
+          "#fb7185",
+          "#fef3c7"
+        ]
+      },
+      {
+        "name": "Haircare",
+        "slug": "haircare",
+        "description": "Shampoos, oils and masks that repair, smooth and shine.",
+        "image": "/images/categories/haircare.svg",
+        "visual": "shampoo",
+        "palette": [
+          "#0d9488",
+          "#fbbf24",
+          "#ccfbf1"
+        ]
+      },
+      {
+        "name": "Fragrance",
+        "slug": "fragrance",
+        "description": "Eaux de parfum with character — from fresh citrus to deep amber.",
+        "image": "/images/categories/fragrance.svg",
+        "visual": "perfume",
+        "palette": [
+          "#7c3aed",
+          "#f0abfc",
+          "#ede9fe"
+        ]
+      },
+      {
+        "name": "Makeup",
+        "slug": "makeup",
+        "description": "Long-wear lipsticks, buildable palettes and skin-first complexion.",
+        "image": "/images/categories/makeup.svg",
+        "visual": "lipstick",
+        "palette": [
+          "#be123c",
+          "#fda4af",
+          "#ffe4e6"
+        ]
+      }
+    ]
+  }
+]
