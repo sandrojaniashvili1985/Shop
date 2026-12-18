@@ -1,6 +1,6 @@
 export const STORE_NAME = 'Lumen Market';
 export const SUPPORT_EMAIL = 'support@lumenmarket.com';
-export const SUPPORT_PHONE = '+1 (800) 555-0199';
+export const SUPPORT_PHONE = '+995 597 127 697';
 
 export const MAIN_NAV = [
   { label: 'Home', to: '/' },
