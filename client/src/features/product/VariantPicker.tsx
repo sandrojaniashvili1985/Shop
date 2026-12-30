@@ -1,8 +1,9 @@
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { t, tx } from '@/lib/i18n';
 import type { VariantSelection } from './useVariantSelection';
 
-const statusLabel = { available: '', soldout: ' (sold out)', unavailable: ' (unavailable in this combination)' } as const;
+const statusLabel = { available: '', soldout: ` (${t('Sold out')})`, unavailable: ` (${t('unavailable in this combination')})` } as const;
 
 export function VariantPicker({ selection, invalid }: { selection: VariantSelection; invalid?: boolean }) {
   const { hasColors, hasSizes, colorOptions, sizeOptions, color, size, selectColor, selectSize } = selection;
@@ -13,10 +14,9 @@ export function VariantPicker({ selection, invalid }: { selection: VariantSelect
       {hasColors && (
         <fieldset>
           <legend className="mb-3 text-sm text-slate-600">
-            Color:{' '}
-            <span className={cn('font-semibold', color ? 'text-slate-900' : invalid ? 'text-rose-600' : 'text-slate-400')}>
-              {color ?? 'Select a color'}
-            </span>
+            {tx('Color: {span}', { span: <span className={cn('font-semibold', color ? 'text-slate-900' : invalid ? 'text-rose-600' : 'text-slate-400')}>
+              {color ?? t('Select a color')}
+            </span> })}
           </legend>
           <div className="flex flex-wrap gap-3">
             {colorOptions.map((o) => {
@@ -55,10 +55,9 @@ export function VariantPicker({ selection, invalid }: { selection: VariantSelect
       {hasSizes && (
         <fieldset>
           <legend className="mb-3 text-sm text-slate-600">
-            Size:{' '}
-            <span className={cn('font-semibold', size ? 'text-slate-900' : invalid ? 'text-rose-600' : 'text-slate-400')}>
-              {size ?? 'Select a size'}
-            </span>
+            {tx('Size: {span}', { span: <span className={cn('font-semibold', size ? 'text-slate-900' : invalid ? 'text-rose-600' : 'text-slate-400')}>
+              {size ?? t('Select a size')}
+            </span> })}
           </legend>
           <div className="flex flex-wrap gap-2">
             {sizeOptions.map((o) => {
@@ -92,7 +91,7 @@ export function VariantPicker({ selection, invalid }: { selection: VariantSelect
 
       {(color || size) && (colorOptions.length > 1 || sizeOptions.length > 1) && (
         <button type="button" onClick={selection.reset} className="text-xs font-semibold text-slate-500 underline-offset-4 hover:text-slate-900 hover:underline">
-          Clear selection
+          {t('Clear selection')}
         </button>
       )}
     </div>

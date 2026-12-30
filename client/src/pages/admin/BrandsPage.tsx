@@ -12,6 +12,7 @@ import { applyServerErrors } from '@/features/admin/formUtils';
 import { useAdminBrands, useDeleteBrand, useSaveBrand } from '@/features/admin/hooks';
 import { useDocumentTitle } from '@/hooks';
 import { pluralize } from '@/lib/format';
+import { t, tx } from '@/lib/i18n';
 
 type FormInput = z.input<typeof adminBrandSchema>;
 type FormOutput = z.output<typeof adminBrandSchema>;
@@ -35,7 +36,7 @@ function BrandFormModal({ brand, onClose }: { brand: Brand | null; onClose: () =
       await save.mutateAsync({ id: brand?.id, body: values });
       onClose();
     } catch (error) {
-      applyServerErrors(error, setError, 'Could not save the brand');
+      applyServerErrors(error, setError, t('Could not save the brand'));
     }
   });
 
@@ -43,26 +44,26 @@ function BrandFormModal({ brand, onClose }: { brand: Brand | null; onClose: () =
     <Modal
       open
       onClose={onClose}
-      title={brand ? 'Edit brand' : 'New brand'}
-      description={brand ? `Update “${brand.name}”` : 'The slug is generated automatically from the name.'}
+      title={brand ? t('Edit brand') : t('New brand')}
+      description={brand ? t('Update “{name}”', { name: brand.name }) : t('The slug is generated automatically from the name.')}
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button type="submit" form={formId} loading={isSubmitting}>
-            {brand ? 'Save changes' : 'Create brand'}
+            {brand ? t('Save changes') : t('Create brand')}
           </Button>
         </>
       }
     >
       <form id={formId} onSubmit={onSubmit} noValidate className="space-y-5">
-        <Input label="Name" required data-autofocus error={errors.name?.message} {...register('name')} />
+        <Input label={t('Name')} required data-autofocus error={errors.name?.message} {...register('name')} />
         <Controller
           control={control}
           name="logo"
           render={({ field, fieldState }) => (
-            <SingleImageField label="Logo" value={field.value ?? ''} onChange={field.onChange} error={fieldState.error?.message} />
+            <SingleImageField label={t('Logo')} value={field.value ?? ''} onChange={field.onChange} error={fieldState.error?.message} />
           )}
         />
       </form>
@@ -71,7 +72,7 @@ function BrandFormModal({ brand, onClose }: { brand: Brand | null; onClose: () =
 }
 
 export default function BrandsPage() {
-  useDocumentTitle('Brands · Admin');
+  useDocumentTitle(t('Brands · Admin'));
   const { data: brands, isLoading, error, refetch } = useAdminBrands();
   const deleteBrand = useDeleteBrand();
   const [editing, setEditing] = useState<Brand | 'new' | null>(null);
@@ -85,17 +86,17 @@ export default function BrandsPage() {
   return (
     <>
       <PageHeader
-        title="Brands"
-        description={brands ? `${pluralize(brands.length, 'brand')} in your catalog` : 'Manage brands'}
+        title={t('Brands')}
+        description={brands ? t('{count} in your catalog', { count: pluralize(brands.length, 'brand') }) : t('Manage brands')}
         actions={
           <Button size="sm" leftIcon={<Plus className="size-4" />} onClick={() => setEditing('new')}>
-            Add brand
+            {t('Add brand')}
           </Button>
         }
       />
 
       <ListToolbar>
-        <SearchInput value={query} onChange={setQuery} placeholder="Search brands…" label="Search brands" delay={150} />
+        <SearchInput value={query} onChange={setQuery} placeholder={t('Search brands…')} label={t('Search brands')} delay={150} />
       </ListToolbar>
 
       {error && !brands ? (
@@ -116,12 +117,12 @@ export default function BrandsPage() {
         <div className="rounded-2xl border border-slate-200 bg-white">
           <EmptyState
             icon={<Tag className="size-7" />}
-            title={query ? 'No brands match your search' : 'No brands yet'}
-            description={query ? 'Try a different name.' : 'Add the brands you sell to assign them to products.'}
+            title={query ? t('No brands match your search') : t('No brands yet')}
+            description={query ? t('Try a different name.') : t('Add the brands you sell to assign them to products.')}
             action={
               !query && (
                 <Button size="sm" leftIcon={<Plus className="size-4" />} onClick={() => setEditing('new')}>
-                  Add brand
+                  {t('Add brand')}
                 </Button>
               )
             }
@@ -152,8 +153,8 @@ export default function BrandsPage() {
                   type="button"
                   onClick={() => setEditing(brand)}
                   className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-                  aria-label={`Edit ${brand.name}`}
-                  title="Edit"
+                  aria-label={t('Edit {name}', { name: brand.name })}
+                  title={t('Edit')}
                 >
                   <Pencil className="size-4" />
                 </button>
@@ -161,8 +162,8 @@ export default function BrandsPage() {
                   type="button"
                   onClick={() => setToDelete(brand)}
                   className="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600"
-                  aria-label={`Delete ${brand.name}`}
-                  title="Delete"
+                  aria-label={t('Delete {name}', { name: brand.name })}
+                  title={t('Delete')}
                 >
                   <Trash2 className="size-4" />
                 </button>
@@ -177,19 +178,18 @@ export default function BrandsPage() {
       <ConfirmDialog
         open={!!toDelete}
         onClose={() => setToDelete(null)}
-        title="Delete brand?"
-        confirmLabel="Delete brand"
+        title={t('Delete brand?')}
+        confirmLabel={t('Delete brand')}
         loading={deleteBrand.isPending}
         onConfirm={() => toDelete && deleteBrand.mutate({ id: toDelete.id, name: toDelete.name }, { onSuccess: () => setToDelete(null) })}
         message={
           <div className="space-y-2">
             <p>
-              <span className="font-semibold text-slate-900">{toDelete?.name}</span> will be permanently deleted.
+              {tx('{span} will be permanently deleted.', { span: <span className="font-semibold text-slate-900">{toDelete?.name}</span> })}
             </p>
             {(toDelete?.productCount ?? 0) > 0 && (
               <p className="rounded-xl bg-amber-50 px-3 py-2 text-amber-800 ring-1 ring-inset ring-amber-200">
-                This brand still has {pluralize(toDelete?.productCount ?? 0, 'product')}. Reassign or delete them first — brands with
-                products can’t be deleted.
+                {t('This brand still has {count}. Reassign or delete them first — brands with products can’t be deleted.', { count: pluralize(toDelete?.productCount ?? 0, 'product') })}
               </p>
             )}
           </div>

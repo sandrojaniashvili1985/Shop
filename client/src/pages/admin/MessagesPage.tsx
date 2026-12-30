@@ -8,7 +8,8 @@ import { useAdminMessages, useListParams, useMarkMessageRead } from '@/features/
 import { initials } from '@/features/admin/utils';
 import { useDocumentTitle } from '@/hooks';
 import { cn } from '@/lib/cn';
-import { formatDateTime, formatRelative } from '@/lib/format';
+import { formatDateTime, formatRelative, pluralize } from '@/lib/format';
+import { t } from '@/lib/i18n';
 
 function MessageItem({ message, open, onToggle }: { message: ContactMessage; open: boolean; onToggle: () => void }) {
   const panelId = `message-${message.id}`;
@@ -44,7 +45,7 @@ function MessageItem({ message, open, onToggle }: { message: ContactMessage; ope
             {message.subject}
           </span>
           {!open && <span className="mt-0.5 block truncate text-sm text-slate-500">{message.message}</span>}
-          {!message.isRead && <span className="sr-only">(unread)</span>}
+          {!message.isRead && <span className="sr-only">{t('(unread)')}</span>}
         </span>
         <ChevronDown className={cn('mt-3 size-4 shrink-0 text-slate-400 transition-transform', open && 'rotate-180')} aria-hidden />
       </button>
@@ -53,13 +54,13 @@ function MessageItem({ message, open, onToggle }: { message: ContactMessage; ope
           <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
             <dl className="mb-4 grid gap-1 text-xs text-slate-500 sm:grid-cols-2">
               <div>
-                <dt className="inline">From: </dt>
+                <dt className="inline">{t('From:')} </dt>
                 <dd className="inline font-medium text-slate-700">
-                  {message.name} &lt;{message.email}&gt;
+                  {t('{name} <{email}>', { name: message.name, email: message.email })}
                 </dd>
               </div>
               <div className="sm:text-right">
-                <dt className="inline">Received: </dt>
+                <dt className="inline">{t('Received:')} </dt>
                 <dd className="inline font-medium text-slate-700">{formatDateTime(message.createdAt)}</dd>
               </div>
             </dl>
@@ -68,7 +69,7 @@ function MessageItem({ message, open, onToggle }: { message: ContactMessage; ope
               href={replyHref}
               className="mt-5 inline-flex h-9 items-center gap-2 rounded-xl bg-brand-600 px-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700"
             >
-              <Reply className="size-4" aria-hidden /> Reply by email
+              <Reply className="size-4" aria-hidden /> {t('Reply by email')}
             </a>
           </div>
         </div>
@@ -78,7 +79,7 @@ function MessageItem({ message, open, onToggle }: { message: ContactMessage; ope
 }
 
 export default function MessagesPage() {
-  useDocumentTitle('Messages · Admin');
+  useDocumentTitle(t('Messages · Admin'));
   const list = useListParams();
   const { data, isLoading, isFetching, isPlaceholderData, error, refetch } = useAdminMessages(list.params);
   const markRead = useMarkMessageRead();
@@ -95,8 +96,8 @@ export default function MessagesPage() {
   return (
     <>
       <PageHeader
-        title="Messages"
-        description={data ? `${data.total.toLocaleString()} messages from the contact form${unread ? ` · ${unread} unread on this page` : ''}` : 'Messages sent via the contact form'}
+        title={t('Messages')}
+        description={data ? (unread ? t('{count} · {unread} unread on this page', { count: pluralize(data.total, 'message'), unread }) : pluralize(data.total, 'message')) : t('Messages sent via the contact form')}
       />
 
       {error && !data ? (
@@ -116,7 +117,7 @@ export default function MessagesPage() {
               ))}
             </ul>
           ) : data.items.length === 0 ? (
-            <TableEmpty icon={<Inbox className="size-5" />} title="Inbox zero" description="Messages from the contact form will appear here." />
+            <TableEmpty icon={<Inbox className="size-5" />} title={t('Inbox zero')} description={t('Messages from the contact form will appear here.')} />
           ) : (
             <ul className={cn('divide-y divide-slate-100 transition-opacity', isFetching && isPlaceholderData && 'opacity-60')}>
               {data.items.map((m) => (
@@ -125,7 +126,7 @@ export default function MessagesPage() {
             </ul>
           )}
           {data && (
-            <TableFooter page={data.page} pages={data.pages} total={data.total} limit={data.limit} onPageChange={list.setPage} noun="messages" />
+            <TableFooter page={data.page} pages={data.pages} total={data.total} limit={data.limit} onPageChange={list.setPage} />
           )}
         </div>
       )}

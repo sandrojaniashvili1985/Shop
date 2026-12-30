@@ -5,6 +5,7 @@ import { ProductImage } from '@/components/product/ProductCard';
 import { Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { formatDate, formatPrice, pluralize } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { OrderStatusBadge } from './OrderStatusBadge';
 
 const MAX_THUMBS = 4;
@@ -17,15 +18,15 @@ export function OrderCard({ order, className }: { order: Order; className?: stri
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-slate-100 px-5 py-4">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
           <div>
-            <p className="text-xs text-slate-500">Order</p>
+            <p className="text-xs text-slate-500">{t('Order')}</p>
             <p className="font-semibold text-slate-900">{order.orderNumber}</p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Placed</p>
+            <p className="text-xs text-slate-500">{t('Placed')}</p>
             <p className="font-medium text-slate-700">{formatDate(order.createdAt)}</p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Total</p>
+            <p className="text-xs text-slate-500">{t('Total')}</p>
             <p className="font-semibold text-slate-900 tabular-nums">{formatPrice(order.total)}</p>
           </div>
         </div>
@@ -47,15 +48,15 @@ export function OrderCard({ order, className }: { order: Order; className?: stri
           </div>
           <p className="hidden truncate text-sm text-slate-500 sm:block">
             {pluralize(itemCount, 'item')}
-            {order.status === 'DELIVERED' || order.status === 'CANCELLED' ? '' : ` · Est. delivery ${formatDate(order.estimatedDelivery)}`}
+            {order.status === 'DELIVERED' || order.status === 'CANCELLED' ? '' : t(' · Est. delivery {estimatedDelivery}', { estimatedDelivery: formatDate(order.estimatedDelivery) })}
           </p>
         </div>
         <Link
           to={`/account/orders/${order.id}`}
           className="flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700"
-          aria-label={`View details for order ${order.orderNumber}`}
+          aria-label={t('View details for order {orderNumber}', { orderNumber: order.orderNumber })}
         >
-          View details <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          {t('View details')} <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
     </article>

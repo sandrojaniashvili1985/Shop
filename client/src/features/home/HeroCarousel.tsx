@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { buttonClasses } from '@/components/ui';
 import { useMediaQuery } from '@/hooks';
 import { cn } from '@/lib/cn';
+import { locale, t } from '@/lib/i18n';
 
 interface Slide {
   image: string;
@@ -18,29 +19,29 @@ interface Slide {
 const SLIDES: Slide[] = [
   {
     image: '/images/banners/hero-1.svg',
-    eyebrow: 'New season tech',
-    title: 'Technology that feels effortless',
-    text: 'Flagship phones, ultralight laptops and immersive audio — thoughtfully selected and ready to ship.',
-    cta: { label: 'Shop electronics', to: '/category/electronics' },
-    secondary: { label: 'See today’s deals', to: '/deals' },
+    eyebrow: t('New season tech'),
+    title: t('Technology that feels effortless'),
+    text: t('Flagship phones, ultralight laptops and immersive audio — thoughtfully selected and ready to ship.'),
+    cta: { label: t('Shop electronics'), to: '/category/electronics' },
+    secondary: { label: t('See today’s deals'), to: '/deals' },
     accent: 'text-indigo-200',
   },
   {
     image: '/images/banners/hero-2.svg',
-    eyebrow: 'The wardrobe edit',
-    title: 'Everyday style, elevated',
-    text: 'Considered tailoring, soft-touch basics and footwear made to move with you from desk to weekend.',
-    cta: { label: 'Shop fashion', to: '/category/fashion' },
-    secondary: { label: 'New arrivals', to: '/new-arrivals' },
+    eyebrow: t('The wardrobe edit'),
+    title: t('Everyday style, elevated'),
+    text: t('Considered tailoring, soft-touch basics and footwear made to move with you from desk to weekend.'),
+    cta: { label: t('Shop fashion'), to: '/category/fashion' },
+    secondary: { label: t('New arrivals'), to: '/new-arrivals' },
     accent: 'text-amber-200',
   },
   {
     image: '/images/banners/hero-3.svg',
-    eyebrow: 'Home & living',
-    title: 'Make home your favorite place',
-    text: 'Warm lighting, natural textures and kitchen essentials that turn routines into rituals.',
-    cta: { label: 'Shop home', to: '/category/home-living' },
-    secondary: { label: 'Browse all', to: '/shop' },
+    eyebrow: t('Home & living'),
+    title: t('Make home your favorite place'),
+    text: t('Warm lighting, natural textures and kitchen essentials that turn routines into rituals.'),
+    cta: { label: t('Shop home'), to: '/category/home-living' },
+    secondary: { label: t('Browse all'), to: '/shop' },
     accent: 'text-emerald-200',
   },
 ];
@@ -75,7 +76,7 @@ export function HeroCarousel() {
     <section
       className="container-page pt-4 sm:pt-6"
       aria-roledescription="carousel"
-      aria-label="Featured collections"
+      aria-label={t('Featured collections')}
       onKeyDown={onKeyDown}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -90,7 +91,7 @@ export function HeroCarousel() {
               key={slide.image}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${SLIDES.length}: ${slide.title}`}
+              aria-label={t('{i} of {slides}: {title}', { i: i + 1, slides: SLIDES.length, title: slide.title })}
               aria-hidden={!active}
               inert={!active}
               className={cn('absolute inset-0 transition-opacity duration-700 ease-out', active ? 'z-10 opacity-100' : 'z-0 opacity-0')}
@@ -106,12 +107,15 @@ export function HeroCarousel() {
                 )}
               />
               <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/45 to-transparent sm:via-slate-950/30" />
-              <div className="relative flex h-full items-center px-6 sm:px-12 lg:px-16">
-                <div className={cn('max-w-xl text-white', active && 'animate-fade-up')}>
+              <div className="relative flex h-full items-center px-6 pb-16 sm:px-12 lg:px-16">
+                <div className={cn('max-w-xl text-white lg:max-w-2xl', active && 'animate-fade-up')}>
                   <p className={cn('text-xs font-bold uppercase tracking-[0.2em]', slide.accent)}>{slide.eyebrow}</p>
-                  <h2 className="mt-4 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{slide.title}</h2>
+                  {/* Georgian words are longer, so they need a smaller size to fit. */}
+                  <h2 className={cn('mt-4 font-bold tracking-tight', locale === 'ka' ? 'text-[1.6rem] leading-[1.15] sm:text-4xl lg:text-5xl' : 'text-4xl leading-[1.05] sm:text-5xl lg:text-6xl')}>
+                    {slide.title}
+                  </h2>
                   <p className="mt-5 max-w-md text-base text-white/80 sm:text-lg">{slide.text}</p>
-                  <div className="mt-8 flex flex-wrap gap-3">
+                  <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
                     <Link to={slide.cta.to} className={buttonClasses('primary', 'lg', 'bg-white text-slate-900 shadow-lg hover:bg-brand-50 hover:text-brand-700')}>
                       {slide.cta.label} <ArrowRight className="size-4" />
                     </Link>
@@ -135,7 +139,7 @@ export function HeroCarousel() {
                 key={s.image}
                 type="button"
                 onClick={() => go(i)}
-                aria-label={`Go to slide ${i + 1}`}
+                aria-label={t('Go to slide {i}', { i: i + 1 })}
                 aria-current={i === index ? 'true' : undefined}
                 className="group relative h-2 overflow-hidden rounded-full bg-white/30 transition-all duration-300"
                 style={{ width: i === index ? 40 : 10 }}
@@ -152,17 +156,17 @@ export function HeroCarousel() {
             <button
               type="button"
               onClick={() => setUserPaused((p) => !p)}
-              aria-label={userPaused ? 'Resume auto-play' : 'Pause auto-play'}
+              aria-label={userPaused ? t('Resume auto-play') : t('Pause auto-play')}
               className="ml-2 flex size-8 items-center justify-center rounded-full text-white/80 hover:bg-white/15 hover:text-white"
             >
               {userPaused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
             </button>
           </div>
           <div className="flex gap-2 max-sm:hidden">
-            <button type="button" className={arrow} onClick={() => go(index - 1)} aria-label="Previous slide">
+            <button type="button" className={arrow} onClick={() => go(index - 1)} aria-label={t('Previous slide')}>
               <ChevronLeft className="size-5" />
             </button>
-            <button type="button" className={arrow} onClick={() => go(index + 1)} aria-label="Next slide">
+            <button type="button" className={arrow} onClick={() => go(index + 1)} aria-label={t('Next slide')}>
               <ChevronRight className="size-5" />
             </button>
           </div>

@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
+import { STORE } from '@shop/shared';
 import Logos from '../../../public/logo-aagde.ge.png';
 
 export function Logo({
@@ -13,7 +15,7 @@ export function Logo({
     <Link
       to='/'
       className={cn('group flex items-center gap-2.5', className)}
-      aria-label='Lumen Market home'
+      aria-label={t('{name} home', { name: STORE.name })}
     >
       {/* <span className='relative flex size-9 items-center justify-center rounded-xl bg-linear-to-br from-brand-500 to-violet-600 shadow-md shadow-brand-600/30 transition-transform group-hover:-rotate-6'> */}
       {/* <svg

@@ -5,6 +5,7 @@ import type { Category } from '@shop/shared';
 import type { CategoryWithBreadcrumbs } from '@/api/endpoints';
 import { Breadcrumbs, Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
+import { t, tx } from '@/lib/i18n';
 import type { ListingMode } from './useProductFilters';
 
 interface ListingHeaderProps {
@@ -17,19 +18,19 @@ interface ListingHeaderProps {
 
 const MODE_COPY: Record<Exclude<ListingMode, 'category' | 'search'>, { title: string; description: string; icon?: ReactNode; tone: string }> = {
   shop: {
-    title: 'Shop all products',
-    description: 'Thoughtfully curated essentials across electronics, fashion, home, sports and beauty.',
+    title: t('Shop all products'),
+    description: t('Thoughtfully curated essentials across electronics, fashion, home, sports and beauty.'),
     tone: 'from-slate-50 to-white',
   },
   deals: {
-    title: 'Deals & offers',
-    description: 'Limited-time markdowns on customer favorites. Grab them before they’re gone.',
+    title: t('Deals & offers'),
+    description: t('Limited-time markdowns on customer favorites. Grab them before they’re gone.'),
     icon: <Tag className="size-5" />,
     tone: 'from-rose-50 via-amber-50/60 to-white',
   },
   new: {
-    title: 'New arrivals',
-    description: 'Fresh drops from the last 30 days — be the first to discover them.',
+    title: t('New arrivals'),
+    description: t('Fresh drops from the last 30 days — be the first to discover them.'),
     icon: <Sparkles className="size-5" />,
     tone: 'from-brand-50 via-violet-50/60 to-white',
   },
@@ -66,10 +67,10 @@ export function ListingHeader({ mode, q, category, categoryLoading, countLabel }
   let description: ReactNode = null;
   let icon: ReactNode = null;
   let tone = 'from-slate-50 to-white';
-  const crumbs: { label: string; to?: string }[] = [{ label: 'Home', to: '/' }];
+  const crumbs: { label: string; to?: string }[] = [{ label: t('Home'), to: '/' }];
 
   if (mode === 'category') {
-    crumbs.push({ label: 'Shop', to: '/shop' });
+    crumbs.push({ label: t('Shop'), to: '/shop' });
     if (category) {
       for (const b of category.breadcrumbs.filter((b) => b.slug !== category.slug)) crumbs.push({ label: b.name, to: `/category/${b.slug}` });
       crumbs.push({ label: category.name });
@@ -77,23 +78,23 @@ export function ListingHeader({ mode, q, category, categoryLoading, countLabel }
     title = categoryLoading ? <Skeleton className="h-9 w-56" /> : category?.name;
     description = categoryLoading ? <Skeleton className="mt-1 h-4 w-80 max-w-full" /> : category?.description;
   } else if (mode === 'search') {
-    crumbs.push({ label: 'Search' });
+    crumbs.push({ label: t('Search') });
     icon = <Search className="size-5" />;
     title = q ? (
       <>
-        Results for <span className="text-brand-600">“{q}”</span>
+        {tx('Results for {span}', { span: <span className="text-brand-600">“{q}”</span> })}
       </>
     ) : (
-      'Search the catalog'
+      t('Search the catalog')
     );
-    description = q ? 'Refine with filters to find exactly what you’re after.' : 'Type in the search bar above to find products, brands and categories.';
+    description = q ? t('Refine with filters to find exactly what you’re after.') : t('Type in the search bar above to find products, brands and categories.');
   } else {
     const copy = MODE_COPY[mode];
-    crumbs.push({ label: mode === 'shop' ? 'Shop' : copy.title });
+    crumbs.push({ label: mode === 'shop' ? t('Shop') : copy.title });
     title =
       mode === 'shop' && q ? (
         <>
-          Results for <span className="text-brand-600">“{q}”</span>
+          {tx('Results for {span}', { span: <span className="text-brand-600">“{q}”</span> })}
         </>
       ) : (
         copy.title
@@ -122,7 +123,7 @@ export function ListingHeader({ mode, q, category, categoryLoading, countLabel }
           <div className="flex items-center gap-2 text-sm text-slate-500">
             {mode === 'deals' && (
               <span className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-rose-600 ring-1 ring-rose-200">
-                <Clock className="size-3.5" /> Limited time
+                <Clock className="size-3.5" /> {t('Limited time')}
               </span>
             )}
             <span aria-live="polite">{countLabel}</span>

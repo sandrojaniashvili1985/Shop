@@ -3,7 +3,6 @@ import { computeOrderTotals } from '@shop/shared';
 import { prisma, resetDb } from './helpers/db';
 import { createCoupon, createProduct, createUser, seedCatalog } from './helpers/factories';
 import { loginAs, validCheckout } from './helpers/app';
-import { detectCardBrand } from '../src/modules/orders/orders.service';
 
 async function setup() {
   const { categories, acme } = await seedCatalog();
@@ -50,8 +49,10 @@ describe('orders', () => {
       ...expected,
       couponCode: null,
       deliveryMethod: 'standard',
-      paymentLast4: '4242',
-      paymentBrand: 'Visa',
+      paymentMethod: 'COD',
+      paymentStatus: 'PENDING',
+      paymentLast4: null,
+      redirectUrl: null,
       notes: null,
       shippingAddress: { fullName: 'Jane Doe', line2: null, city: 'Springfield' },
     });
@@ -104,19 +105,6 @@ describe('orders', () => {
     expect(await prisma.order.count()).toBe(0);
   });
 
-  it('declines cards ending in 0002 without touching stock', async () => {
-    const agent = await loginAs(f.user.email);
-    const res = await agent.post('/api/orders').send(
-      validCheckout([{ productId: f.lamp.id, quantity: 1 }], {
-        payment: { cardName: 'Jane Doe', cardNumber: '4000000000000002', expiry: '12/39', cvc: '123' },
-      }),
-    );
-    expect(res.status).toBe(402);
-    expect(res.body.message).toBe('Your card was declined');
-    expect((await prisma.product.findUniqueOrThrow({ where: { id: f.lamp.id } })).stock).toBe(5);
-    expect(await prisma.order.count()).toBe(0);
-  });
-
   it('cancels pending orders and restocks; hides orders from other users', async () => {
     const agent = await loginAs(f.user.email);
     const [, white] = f.tee.variants;
@@ -140,15 +128,5 @@ describe('orders', () => {
     expect(await prisma.product.findUniqueOrThrow({ where: { id: f.lamp.id } })).toMatchObject({ stock: 5, soldCount: 0 });
 
     expect((await agent.post(`/api/orders/${order.body.id}/cancel`)).status).toBe(400);
-  });
-
-  it('detects card brands', () => {
-    expect(detectCardBrand('4242424242424242')).toBe('Visa');
-    expect(detectCardBrand('5555555555554444')).toBe('Mastercard');
-    expect(detectCardBrand('2223003122003222')).toBe('Mastercard');
-    expect(detectCardBrand('378282246310005')).toBe('Amex');
-    expect(detectCardBrand('6011111111111117')).toBe('Discover');
-    expect(detectCardBrand('6500000000000002')).toBe('Discover');
-    expect(detectCardBrand('3530111333300000')).toBe('Card');
   });
 });

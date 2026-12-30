@@ -1,9 +1,10 @@
 import type { FieldPath, FieldValues, UseFormSetError } from 'react-hook-form';
 import { getErrorMessage, getFieldErrors } from '@/api/client';
+import { t } from '@/lib/i18n';
 import { toast } from '@/stores/toastStore';
 
 /** Maps API validation `details` onto form fields and toasts the error message. */
-export function applyServerErrors<T extends FieldValues>(error: unknown, setError: UseFormSetError<T>, fallback = 'Could not save changes') {
+export function applyServerErrors<T extends FieldValues>(error: unknown, setError: UseFormSetError<T>, fallback = t('Could not save changes')) {
   const fieldErrors = getFieldErrors(error);
   if (fieldErrors) {
     let first = true;

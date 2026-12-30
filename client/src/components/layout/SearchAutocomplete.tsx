@@ -8,8 +8,9 @@ import { Spinner } from '@/components/ui';
 import { useClickOutside, useDebounce } from '@/hooks';
 import { cn } from '@/lib/cn';
 import { formatPrice } from '@/lib/format';
+import { t } from '@/lib/i18n';
 
-const POPULAR = ['Headphones', 'Sneakers', 'Laptop', 'Skincare', 'Smartwatch'];
+const POPULAR = [t('Smartphones'), t('Laptops'), t('Audio'), t('Skincare'), t('Furniture')];
 
 type Option = { key: string; label: string; sub?: string; image?: string; to: string; kind: 'product' | 'category' | 'brand' | 'query' };
 
@@ -48,10 +49,10 @@ export function SearchAutocomplete({ className, onNavigate, autoFocus }: { class
   const options = useMemo<Option[]>(() => {
     if (term.length < 2 || !data) return [];
     return [
-      ...data.categories.map((c) => ({ key: `c${c.id}`, label: c.name, sub: c.parentName ?? 'Category', to: `/category/${c.slug}`, kind: 'category' as const })),
-      ...data.brands.map((b) => ({ key: `b${b.id}`, label: b.name, sub: 'Brand', to: `/shop?brands=${b.slug}`, kind: 'brand' as const })),
+      ...data.categories.map((c) => ({ key: `c${c.id}`, label: c.name, sub: c.parentName ?? t('Category'), to: `/category/${c.slug}`, kind: 'category' as const })),
+      ...data.brands.map((b) => ({ key: `b${b.id}`, label: b.name, sub: t('Brand'), to: `/shop?brands=${b.slug}`, kind: 'brand' as const })),
       ...data.products.map((p) => ({ key: `p${p.id}`, label: p.name, sub: `${p.brand} · ${formatPrice(p.price)}`, image: p.image, to: `/product/${p.slug}`, kind: 'product' as const })),
-      { key: 'all', label: `See all results for “${term}”`, to: `/search?q=${encodeURIComponent(term)}`, kind: 'query' as const },
+      { key: 'all', label: t('See all results for “{term}”', { term }), to: `/search?q=${encodeURIComponent(term)}`, kind: 'query' as const },
     ];
   }, [data, term]);
 
@@ -107,8 +108,8 @@ export function SearchAutocomplete({ className, onNavigate, autoFocus }: { class
             }}
             onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
-            placeholder="Search products, brands and categories…"
-            aria-label="Search products"
+            placeholder={t('Search products, brands and categories…')}
+            aria-label={t('Search products')}
             role="combobox"
             aria-expanded={showPanel}
             aria-controls={listId}
@@ -119,11 +120,11 @@ export function SearchAutocomplete({ className, onNavigate, autoFocus }: { class
           <div className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
             {isFetching && <Spinner className="size-4 text-slate-400" />}
             {value && (
-              <button type="button" onClick={() => { setValue(''); inputRef.current?.focus(); }} className="rounded-full p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700" aria-label="Clear search">
+              <button type="button" onClick={() => { setValue(''); inputRef.current?.focus(); }} className="rounded-full p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700" aria-label={t('Clear search')}>
                 <X className="size-4" />
               </button>
             )}
-            <button type="submit" className="flex size-8 items-center justify-center rounded-full bg-slate-900 text-white hover:bg-brand-600" aria-label="Submit search">
+            <button type="submit" className="flex size-8 items-center justify-center rounded-full bg-slate-900 text-white hover:bg-brand-600" aria-label={t('Submit search')}>
               <ArrowRight className="size-4" />
             </button>
           </div>
@@ -135,7 +136,7 @@ export function SearchAutocomplete({ className, onNavigate, autoFocus }: { class
           {term.length < 2 ? (
             <div className="p-4">
               <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <TrendingUp className="size-3.5" /> Popular searches
+                <TrendingUp className="size-3.5" /> {t('Popular searches')}
               </p>
               <div className="flex flex-wrap gap-2">
                 {POPULAR.map((p) => (
@@ -146,7 +147,7 @@ export function SearchAutocomplete({ className, onNavigate, autoFocus }: { class
               </div>
             </div>
           ) : options.length === 0 ? (
-            <p className="p-5 text-sm text-slate-500">{isFetching ? 'Searching…' : `No matches for “${term}”`}</p>
+            <p className="p-5 text-sm text-slate-500">{isFetching ? t('Searching…') : t('No matches for “{term}”', { term })}</p>
           ) : (
             <ul id={listId} role="listbox" className="max-h-[70vh] overflow-y-auto py-2">
               {options.map((o, i) => (

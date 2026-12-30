@@ -2,6 +2,7 @@ import { useFormContext } from 'react-hook-form';
 import type { AddressInput } from '@shop/shared';
 import { Input } from '@/components/ui';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 
 /**
  * Address inputs bound to the surrounding `<FormProvider>`. The parent form must have the
@@ -15,22 +16,22 @@ export function AddressFields({ className, idPrefix = 'address' }: { className?:
   const id = (name: string) => `${idPrefix}-${name}`;
   return (
     <div className={cn('grid gap-4 sm:grid-cols-2', className)}>
-      <Input id={id('fullName')} label="Full name" autoComplete="name" required error={errors.fullName?.message} {...register('fullName')} />
+      <Input id={id('fullName')} label={t('Full name')} autoComplete="name" required error={errors.fullName?.message} {...register('fullName')} />
       <Input
         id={id('phone')}
-        label="Phone"
+        label={t('Phone')}
         type="tel"
         autoComplete="tel"
-        placeholder="+1 555 123 4567"
+        placeholder="+995 5XX XX XX XX"
         required
         error={errors.phone?.message}
         {...register('phone')}
       />
       <Input
         id={id('line1')}
-        label="Address"
+        label={t('Address')}
         autoComplete="address-line1"
-        placeholder="Street address"
+        placeholder={t('Street address')}
         required
         wrapperClassName="sm:col-span-2"
         error={errors.line1?.message}
@@ -38,30 +39,28 @@ export function AddressFields({ className, idPrefix = 'address' }: { className?:
       />
       <Input
         id={id('line2')}
-        label="Apartment, suite, etc. (optional)"
+        label={t('Apartment, suite, etc. (optional)')}
         autoComplete="address-line2"
         wrapperClassName="sm:col-span-2"
         error={errors.line2?.message}
         {...register('line2')}
       />
-      <Input id={id('city')} label="City" autoComplete="address-level2" required error={errors.city?.message} {...register('city')} />
+      <Input id={id('city')} label={t('City')} autoComplete="address-level2" required error={errors.city?.message} {...register('city')} />
       <Input
         id={id('state')}
-        label="State / Region"
+        label={t('Region (optional)')}
         autoComplete="address-level1"
-        required
         error={errors.state?.message}
         {...register('state')}
       />
       <Input
         id={id('postalCode')}
-        label="Postal code"
+        label={t('Postal code (optional)')}
         autoComplete="postal-code"
-        required
         error={errors.postalCode?.message}
         {...register('postalCode')}
       />
-      <Input id={id('country')} label="Country" autoComplete="country-name" required error={errors.country?.message} {...register('country')} />
+      <Input id={id('country')} label={t('Country')} autoComplete="country-name" required error={errors.country?.message} {...register('country')} />
     </div>
   );
 }

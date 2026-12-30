@@ -12,7 +12,8 @@ import {
 import { accountApi, authApi, cartApi, catalogApi, ordersApi } from '@/api/endpoints';
 import { getErrorMessage } from '@/api/client';
 import { qk } from '@/api/queryKeys';
-import { variantLabel } from '@/lib/format';
+import { pluralize, variantLabel } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { useAuthStore } from '@/stores/authStore';
 import { toast } from '@/stores/toastStore';
 import { useUiStore } from '@/stores/uiStore';
@@ -29,11 +30,17 @@ export function useOrders(page = 1) {
   });
 }
 
-export function useOrder(id: string | undefined) {
+/** The bank has not answered yet. */
+export const isAwaitingPayment = (order: Order) =>
+  order.paymentMethod !== 'COD' && order.paymentStatus === 'PENDING' && order.status === 'PENDING';
+
+/** `token` comes from the order's own link and lets guests open it. Refreshes itself while the payment is undecided. */
+export function useOrder(id: string | undefined, token?: string | null) {
   return useQuery({
     queryKey: qk.order(id ?? ''),
-    queryFn: () => ordersApi.get(id!),
+    queryFn: () => ordersApi.get(id!, token),
     enabled: !!id,
+    refetchInterval: (query) => (query.state.data && isAwaitingPayment(query.state.data) ? 4000 : false),
   });
 }
 
@@ -55,9 +62,9 @@ export function useCancelOrder() {
     onSuccess: (order) => {
       syncOrderCaches(queryClient, order);
       void queryClient.invalidateQueries({ queryKey: ['products'] });
-      toast.success('Order cancelled', { description: `Order ${order.orderNumber} has been cancelled.` });
+      toast.success(t('Order cancelled'), { description: t('Order {orderNumber} has been cancelled.', { orderNumber: order.orderNumber }) });
     },
-    onError: (error) => toast.error('Could not cancel order', { description: getErrorMessage(error) }),
+    onError: (error) => toast.error(t('Could not cancel order'), { description: getErrorMessage(error) }),
   });
 }
 
@@ -102,12 +109,12 @@ export function useBuyAgain() {
     },
     onSuccess: ({ added, skipped }) => {
       if (added === 0) {
-        toast.warning('No items could be added', { description: 'The items from this order are no longer available.' });
+        toast.warning(t('No items could be added'), { description: t('The items from this order are no longer available.') });
         return;
       }
-      toast.success(`${added} ${added === 1 ? 'item' : 'items'} added to cart`, {
-        description: skipped > 0 ? `${skipped} unavailable ${skipped === 1 ? 'item was' : 'items were'} skipped.` : undefined,
-        action: { label: 'View cart', onClick: openCart },
+      toast.success(t('{count} added to cart', { count: pluralize(added, 'item') }), {
+        description: skipped > 0 ? t('{count} skipped: no longer available.', { count: pluralize(skipped, 'item') }) : undefined,
+        action: { label: t('View cart'), onClick: openCart },
       });
     },
     onError: (error) => toast.error(getErrorMessage(error)),
@@ -137,15 +144,15 @@ export function useAddressMutations() {
     onSuccess: (_data, id) => {
       queryClient.setQueryData<Address[]>(qk.addresses, (old) => old?.filter((a) => a.id !== id));
       void refresh();
-      toast.success('Address deleted');
+      toast.success(t('Address deleted'));
     },
-    onError: (error) => toast.error('Could not delete address', { description: getErrorMessage(error) }),
+    onError: (error) => toast.error(t('Could not delete address'), { description: getErrorMessage(error) }),
   });
   const setDefault = useMutation({
     mutationFn: (id: string) => accountApi.setDefaultAddress(id),
     onSuccess: (addresses) => {
       queryClient.setQueryData(qk.addresses, addresses);
-      toast.success('Default address updated');
+      toast.success(t('Default address updated'));
     },
     onError: (error) => toast.error(getErrorMessage(error)),
   });

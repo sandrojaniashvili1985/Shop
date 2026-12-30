@@ -19,6 +19,7 @@ export const qk = {
   wishlist: ['wishlist'] as const,
   orders: (page: number) => ['orders', page] as const,
   order: (id: string) => ['orders', 'detail', id] as const,
+  paymentOptions: ['payment-options'] as const,
   addresses: ['addresses'] as const,
   admin: {
     all: ['admin'] as const,

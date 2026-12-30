@@ -1,8 +1,9 @@
 import { Skeleton } from '@/components/ui';
+import { t } from '@/lib/i18n';
 
 export function ProductPageSkeleton() {
   return (
-    <div className="container-page py-8" aria-busy="true" aria-label="Loading product">
+    <div className="container-page py-8" aria-busy="true" aria-label={t('Loading product')}>
       <Skeleton className="h-4 w-72 max-w-full" />
       <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
         <div className="flex flex-col-reverse gap-4 lg:flex-row">

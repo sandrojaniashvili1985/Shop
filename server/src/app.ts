@@ -1,11 +1,11 @@
 import { existsSync } from 'node:fs';
-import path from 'node:path';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express, { Router } from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import { env, isProduction, isTest } from './config/env';
+import { localeMiddleware } from './lib/lang';
 import { CLIENT_DIST_DIR, UPLOADS_DIR } from './lib/paths';
 import { apiNotFound, errorHandler } from './middleware/error';
 import { adminRouter } from './modules/admin/admin.routes';
@@ -18,7 +18,9 @@ import { couponsRouter } from './modules/coupons/coupons.routes';
 import { homeRouter } from './modules/home/home.routes';
 import { newsletterRouter } from './modules/newsletter/newsletter.routes';
 import { ordersRouter } from './modules/orders/orders.routes';
+import { bankCallbackRouter, paymentsRouter } from './modules/payments/payments.routes';
 import { productsRouter, reviewsRouter } from './modules/products/products.routes';
+import { seoRouter, sendPage } from './modules/seo/seo.routes';
 import { usersRouter } from './modules/users/users.routes';
 import { wishlistRouter } from './modules/wishlist/wishlist.routes';
 
@@ -36,12 +38,17 @@ export function createApp() {
         ? {
             directives: {
               'img-src': ["'self'", 'data:', 'blob:', 'https:'],
+              // Bank of Georgia's instalment calculator.
+              'script-src': ["'self'", 'https://webstatic.bog.ge'],
+              'connect-src': ["'self'", 'https://*.bog.ge'],
+              'frame-src': ["'self'", 'https://*.bog.ge'],
             },
           }
         : false,
     }),
   );
   app.use(cors({ origin: env.CLIENT_ORIGIN, credentials: true }));
+  app.use('/api/payments/bog/callback', bankCallbackRouter);
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
   if (!isTest) app.use(morgan('dev'));
@@ -49,6 +56,7 @@ export function createApp() {
   app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '7d', fallthrough: true }));
 
   const api = Router();
+  api.use(localeMiddleware);
   api.get('/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
@@ -63,18 +71,18 @@ export function createApp() {
   api.use('/wishlist', wishlistRouter);
   api.use('/coupons', couponsRouter);
   api.use('/orders', ordersRouter);
+  api.use('/payments', paymentsRouter);
   api.use('/newsletter', newsletterRouter);
   api.use('/contact', contactRouter);
   api.use('/admin', adminRouter);
   api.use(apiNotFound);
 
   app.use('/api', api);
+  app.use(seoRouter);
 
   if (isProduction && existsSync(CLIENT_DIST_DIR)) {
     app.use(express.static(CLIENT_DIST_DIR, { index: false, maxAge: '1h' }));
-    app.get(/^(?!\/api(?:\/|$)|\/uploads(?:\/|$)).*/, (_req, res) => {
-      res.sendFile(path.join(CLIENT_DIST_DIR, 'index.html'));
-    });
+    app.get(/^(?!\/api(?:\/|$)|\/uploads(?:\/|$)).*/, sendPage);
   }
 
   app.use(errorHandler);

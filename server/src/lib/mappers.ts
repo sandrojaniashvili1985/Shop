@@ -19,6 +19,7 @@ import {
   type Review,
   type User,
 } from '@shop/shared';
+import { localized } from './lang';
 
 type Decimalish = Prisma.Decimal | number | string;
 
@@ -69,9 +70,9 @@ export function toCategory(
 ): Category {
   const result: Category = {
     id: c.id,
-    name: c.name,
+    name: localized(c.name, c.nameKa),
     slug: c.slug,
-    description: c.description,
+    description: localized(c.description, c.descriptionKa),
     image: c.image,
     parentId: c.parentId,
     sortOrder: c.sortOrder,
@@ -90,7 +91,7 @@ export function toBrand(b: Prisma.BrandGetPayload<object>, productCount?: number
 export const productSummaryInclude = {
   images: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], take: 2 },
   brand: { select: { id: true, name: true, slug: true } },
-  category: { select: { id: true, name: true, slug: true } },
+  category: { select: { id: true, name: true, nameKa: true, slug: true } },
   _count: { select: { variants: true } },
 } satisfies Prisma.ProductInclude;
 
@@ -100,7 +101,7 @@ export const productDetailInclude = {
   images: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] },
   variants: { orderBy: { id: 'asc' } },
   brand: { select: { id: true, name: true, slug: true } },
-  category: { select: { id: true, name: true, slug: true } },
+  category: { select: { id: true, name: true, nameKa: true, slug: true } },
   _count: { select: { variants: true } },
 } satisfies Prisma.ProductInclude;
 
@@ -112,8 +113,8 @@ export function toProductSummary(p: ProductSummaryRecord): ProductSummary {
   return {
     id: p.id,
     slug: p.slug,
-    name: p.name,
-    shortDescription: p.shortDescription,
+    name: localized(p.name, p.nameKa),
+    shortDescription: localized(p.shortDescription, p.shortDescriptionKa),
     price,
     compareAtPrice,
     discountPercent: discountPercent(price, compareAtPrice),
@@ -126,7 +127,7 @@ export function toProductSummary(p: ProductSummaryRecord): ProductSummary {
     image: p.images[0]?.url ?? '',
     hoverImage: p.images[1]?.url ?? null,
     brand: p.brand,
-    category: p.category,
+    category: { id: p.category.id, name: localized(p.category.name, p.category.nameKa), slug: p.category.slug },
     hasVariants: p._count.variants > 0,
     createdAt: p.createdAt.toISOString(),
   };
@@ -161,7 +162,7 @@ export function toProductDetail(
 ): ProductDetail {
   return {
     ...toProductSummary(p),
-    description: p.description,
+    description: localized(p.description, p.descriptionKa),
     images: p.images.map((i) => ({ id: i.id, url: i.url, alt: i.alt })),
     variants: p.variants.map(toVariant),
     specs: parseSpecs(p.specs),
@@ -175,7 +176,14 @@ export function toAdminProductDetail(
   p: ProductDetailRecord,
   extra: Parameters<typeof toProductDetail>[1],
 ): AdminProductDetail {
-  return { ...toProductDetail(p, extra), categoryId: p.categoryId, brandId: p.brandId };
+  return {
+    ...toProductDetail(p, extra),
+    nameKa: p.nameKa,
+    shortDescriptionKa: p.shortDescriptionKa,
+    descriptionKa: p.descriptionKa,
+    categoryId: p.categoryId,
+    brandId: p.brandId,
+  };
 }
 
 /* ----------------------------- Reviews ---------------------------- */
@@ -209,6 +217,7 @@ function toOrderItem(i: Prisma.OrderItemGetPayload<object>): OrderItem {
   return {
     id: i.id,
     productId: i.productId,
+    variantId: i.variantId,
     productSlug: i.productSlug,
     name: i.name,
     image: i.image,
@@ -249,8 +258,13 @@ export function toOrder(o: OrderRecord, { withCustomer = false } = {}): Order {
     total: toMoney(o.total),
     couponCode: o.couponCode,
     deliveryMethod: method.id as DeliveryMethodId,
+    paymentMethod: o.paymentMethod,
+    paymentStatus: o.paymentStatus,
     paymentLast4: o.paymentLast4,
     paymentBrand: o.paymentBrand,
+    installmentMonths: o.installmentMonths,
+    paymentUrl:
+      o.paymentStatus === 'PENDING' && o.status === 'PENDING' && o.paymentExpiresAt && o.paymentExpiresAt > new Date() ? o.paymentUrl : null,
     notes: o.notes,
     shippingAddress: toShippingAddress(o.shippingAddress),
     items: o.items.map(toOrderItem),
@@ -258,7 +272,7 @@ export function toOrder(o: OrderRecord, { withCustomer = false } = {}): Order {
     createdAt: o.createdAt.toISOString(),
     updatedAt: o.updatedAt.toISOString(),
   };
-  if (withCustomer) order.customer = o.user;
+  if (withCustomer && o.user) order.customer = o.user;
   return order;
 }
 

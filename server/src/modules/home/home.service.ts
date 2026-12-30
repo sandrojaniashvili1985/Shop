@@ -1,5 +1,6 @@
 import type { Prisma } from '@prisma/client';
 import { discountPercent, type HomeData, type Testimonial } from '@shop/shared';
+import { localized } from '../../lib/lang';
 import { productSummaryInclude, reviewInclude, toMoney, toProductSummary, toReview } from '../../lib/mappers';
 import { prisma } from '../../lib/prisma';
 import { listBrands } from '../brands/brands.service';
@@ -48,7 +49,7 @@ async function testimonials(): Promise<Testimonial[]> {
     include: {
       ...reviewInclude,
       product: {
-        select: { slug: true, name: true, images: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], take: 1 } },
+        select: { slug: true, name: true, nameKa: true, images: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], take: 1 } },
       },
     },
     orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
@@ -56,7 +57,7 @@ async function testimonials(): Promise<Testimonial[]> {
   });
   return reviews.map((r) => ({
     ...toReview(r),
-    product: { slug: r.product.slug, name: r.product.name, image: r.product.images[0]?.url ?? '' },
+    product: { slug: r.product.slug, name: localized(r.product.name, r.product.nameKa), image: r.product.images[0]?.url ?? '' },
   }));
 }
 

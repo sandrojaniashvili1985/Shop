@@ -1,15 +1,5 @@
 import type { Category, Order } from '@shop/shared';
 
-export function slugify(value: string) {
-  return value
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 80);
-}
-
 export function initials(first?: string | null, last?: string | null, fallback = '?') {
   const value = `${first?.[0] ?? ''}${last?.[0] ?? ''}`.toUpperCase();
   return value || fallback;

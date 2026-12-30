@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
+import { STORE_NAME } from '@/lib/constants';
 
 export function useDebounce<T>(value: T, delay = 300) {
   const [debounced, setDebounced] = useState(value);
@@ -54,7 +55,7 @@ export function useLockBodyScroll(locked: boolean) {
 
 export function useDocumentTitle(title: string | undefined) {
   useEffect(() => {
-    if (title) document.title = `${title} · Lumen Market`;
+    if (title) document.title = `${title} · ${STORE_NAME}`;
   }, [title]);
 }
 

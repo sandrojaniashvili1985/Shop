@@ -3,6 +3,8 @@ import { forwardRef, useEffect, useRef } from 'react';
 import { Button, ButtonLink, EmptyState, ErrorState, Pagination, Spinner } from '@/components/ui';
 import { ProductGrid } from '@/components/product/ProductCard';
 import { cn } from '@/lib/cn';
+import { formatNumber } from '@/lib/format';
+import { t, tx } from '@/lib/i18n';
 import type { ListingData, ListingViewMode } from './useListingData';
 
 interface ListingResultsProps {
@@ -33,7 +35,7 @@ function LoadMoreFooter({ data }: { data: ListingData }) {
     <div className="mx-auto mt-14 flex max-w-xs flex-col items-center text-center">
       <div ref={sentinel} aria-hidden />
       <p className="text-sm text-slate-600" aria-live="polite">
-        Showing <strong className="text-slate-900">{products.length.toLocaleString()}</strong> of {total.toLocaleString()} products
+        {tx('Showing {strong} of {total} products', { strong: <strong className="text-slate-900">{formatNumber(products.length)}</strong>, total: formatNumber(total) })}
       </p>
       <div
         className="mt-3 h-1 w-full overflow-hidden rounded-full bg-slate-200"
@@ -41,7 +43,7 @@ function LoadMoreFooter({ data }: { data: ListingData }) {
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={products.length}
-        aria-label="Products loaded"
+        aria-label={t('Products loaded')}
       >
         <div className="h-full rounded-full bg-slate-900 transition-all duration-500" style={{ width: `${pct}%` }} />
       </div>
@@ -53,7 +55,7 @@ function LoadMoreFooter({ data }: { data: ListingData }) {
           loading={isFetchingNextPage}
           rightIcon={<ArrowDown className="size-4" />}
         >
-          {isFetchingNextPage ? 'Loading…' : 'Load more'}
+          {isFetchingNextPage ? t('Loading…') : t('Load more')}
         </Button>
       )}
     </div>
@@ -65,25 +67,23 @@ export const ListingResults = forwardRef<HTMLDivElement, ListingResultsProps>(fu
   ref,
 ) {
   if (data.isError) {
-    return <ErrorState className="mt-6" title="We couldn’t load products" onRetry={data.refetch} />;
+    return <ErrorState className="mt-6" title={t('We couldn’t load products')} onRetry={data.refetch} />;
   }
 
   if (!data.isLoading && data.products.length === 0) {
     return (
       <EmptyState
         image="/images/banners/no-results.svg"
-        title="No products found"
-        description={
-          hasFilters
-            ? 'Try removing a filter or widening your price range — there’s plenty more to discover.'
-            : 'We couldn’t find anything here yet. Explore the full catalog instead.'
-        }
+        title={t('No products found')}
+        description={hasFilters
+            ? t('Try removing a filter or widening your price range — there’s plenty more to discover.')
+            : t('We couldn’t find anything here yet. Explore the full catalog instead.')}
         action={
           hasFilters ? (
-            <Button onClick={onClearFilters}>Clear all filters</Button>
+            <Button onClick={onClearFilters}>{t('Clear all filters')}</Button>
           ) : (
             <ButtonLink to="/shop" variant="outline">
-              Browse all products
+              {t('Browse all products')}
             </ButtonLink>
           )
         }
@@ -103,7 +103,7 @@ export const ListingResults = forwardRef<HTMLDivElement, ListingResultsProps>(fu
         {data.isRefreshing && (
           <div className="pointer-events-none absolute inset-x-0 top-24 flex justify-center" aria-live="polite">
             <span className="flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-medium text-slate-700 shadow-pop ring-1 ring-slate-200">
-              <Spinner className="size-4 text-brand-600" /> Updating results…
+              <Spinner className="size-4 text-brand-600" /> {t('Updating results…')}
             </span>
           </div>
         )}

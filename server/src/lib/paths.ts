@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { env } from '../config/env';
 
 /** Locate the server package root (works from src/ via tsx/vitest and from the bundled dist/). */
 function findServerRoot() {
@@ -21,5 +22,5 @@ function findServerRoot() {
 }
 
 export const SERVER_ROOT = findServerRoot();
-export const UPLOADS_DIR = path.join(SERVER_ROOT, 'uploads');
+export const UPLOADS_DIR = env.UPLOADS_DIR ? path.resolve(env.UPLOADS_DIR) : path.join(SERVER_ROOT, 'uploads');
 export const CLIENT_DIST_DIR = path.resolve(SERVER_ROOT, '../client/dist');

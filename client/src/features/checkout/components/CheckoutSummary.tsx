@@ -7,6 +7,7 @@ import { TotalsTable } from '@/features/account/components';
 import { TrustBadges } from '@/features/cart/components/TrustBadges';
 import { cn } from '@/lib/cn';
 import { formatPrice, pluralize, variantLabel } from '@/lib/format';
+import { t } from '@/lib/i18n';
 
 interface SummaryProps {
   lines: CartLine[];
@@ -56,10 +57,10 @@ export function CheckoutSummary(props: SummaryProps) {
       <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-6">
         <div className="mb-4 flex items-center justify-between">
           <h2 id="checkout-summary-heading" className="text-lg font-semibold text-slate-900">
-            Order summary
+            {t('Order summary')}
           </h2>
           <Link to="/cart" className="text-sm font-semibold text-brand-600 hover:text-brand-700 hover:underline">
-            Edit cart
+            {t('Edit cart')}
           </Link>
         </div>
         <p className="mb-2 text-sm text-slate-500">{pluralize(count, 'item')}</p>
@@ -84,7 +85,7 @@ export function MobileCheckoutSummary(props: SummaryProps) {
       >
         <span className="flex items-center gap-2 text-sm font-semibold text-brand-700">
           <ShoppingBag className="size-4" aria-hidden />
-          {open ? 'Hide order summary' : 'Show order summary'}
+          {open ? t('Hide order summary') : t('Show order summary')}
           <ChevronDown className={cn('size-4 transition-transform duration-200', open && 'rotate-180')} aria-hidden />
         </span>
         <span className="text-base font-bold text-slate-900 tabular-nums">{formatPrice(props.totals.total)}</span>

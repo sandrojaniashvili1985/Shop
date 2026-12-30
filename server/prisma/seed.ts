@@ -1,4 +1,4 @@
-/* Idempotent development seed: wipes every table, then loads the catalog from ./seed-data
+/* Development seed: WIPES EVERY TABLE, then loads the catalog from ./seed-data
    plus demo users, reviews, coupons, orders, carts and wishlists. Run: npm run db:seed */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +13,7 @@ const DATA_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'seed-d
 /* ------------------------------- seed data types ------------------------------- */
 interface SeedCategory {
   name: string;
+  nameKa: string;
   slug: string;
   description: string;
   image: string;
@@ -166,7 +167,24 @@ async function inBatches<T>(items: T[], size: number, fn: (item: T) => Promise<u
   for (let i = 0; i < items.length; i += size) await Promise.all(items.slice(i, i + size).map(fn));
 }
 
+/** This script deletes all data, so it only runs on a developer's own database. */
+function assertSafeDatabase() {
+  if (process.env.SEED_WIPE_DATABASE === 'yes-delete-everything') return;
+  let host: string;
+  try {
+    host = new URL(process.env.DATABASE_URL ?? '').hostname;
+  } catch {
+    host = '(unknown)';
+  }
+  if (process.env.NODE_ENV !== 'production' && ['localhost', '127.0.0.1', '[::1]', 'postgres'].includes(host)) return;
+  throw new Error(
+    `The seed deletes ALL data, so it refuses to run on "${host}" (NODE_ENV=${process.env.NODE_ENV ?? 'unset'}).\n` +
+      'If you really want to erase this database, set SEED_WIPE_DATABASE=yes-delete-everything.',
+  );
+}
+
 async function main() {
+  assertSafeDatabase();
   const t0 = Date.now();
   const categoriesData = readJson<SeedCategory[]>('categories.json');
   const brandsData = readJson<SeedBrand[]>('brands.json');
@@ -179,12 +197,12 @@ async function main() {
   const topOf = new Map<string, string>();
   for (const [i, top] of categoriesData.entries()) {
     const created = await prisma.category.create({
-      data: { name: top.name, slug: top.slug, description: top.description, image: top.image, sortOrder: i },
+      data: { name: top.name, nameKa: top.nameKa, slug: top.slug, description: top.description, image: top.image, sortOrder: i },
     });
     categoryIds.set(top.slug, created.id);
     await prisma.category.createMany({
       data: (top.children ?? []).map((ch, j) => ({
-        name: ch.name, slug: ch.slug, description: ch.description, image: ch.image, sortOrder: j, parentId: created.id,
+        name: ch.name, nameKa: ch.nameKa, slug: ch.slug, description: ch.description, image: ch.image, sortOrder: j, parentId: created.id,
       })),
     });
     for (const ch of top.children ?? []) topOf.set(ch.slug, top.slug);
@@ -418,6 +436,9 @@ async function main() {
         couponId: appliedCoupon?.id ?? null,
         couponCode: appliedCoupon?.code ?? null,
         deliveryMethod,
+        paymentMethod: 'CARD',
+        paymentStatus: finalStatus === 'CANCELLED' ? 'REFUNDED' : 'PAID',
+        paidAt: createdAt,
         paymentLast4: String(randInt(0, 9999)).padStart(4, '0').replace(/^0002$/, '4242'),
         paymentBrand: pick(CARD_BRANDS),
         notes: chance(0.12) ? pick(['Please leave the parcel with the concierge.', 'Gift — please don’t include the receipt.', 'Ring the bell twice, thanks!']) : null,

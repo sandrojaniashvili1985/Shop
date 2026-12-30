@@ -1,4 +1,5 @@
 import type { AddressInput } from '@shop/shared';
+import { t } from '@/lib/i18n';
 
 export const ADDRESS_FIELD_NAMES = ['fullName', 'phone', 'line1', 'line2', 'city', 'state', 'postalCode', 'country'] as const;
 
@@ -10,7 +11,7 @@ export const emptyAddress = (fullName = ''): AddressInput => ({
   city: '',
   state: '',
   postalCode: '',
-  country: 'United States',
+  country: t('Georgia'),
 });
 
 /** Picks the plain address fields from a saved address (dropping id/label/isDefault, nulls → ''). */

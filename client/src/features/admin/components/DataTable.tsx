@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { ErrorState, Pagination, Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
+import { formatNumber } from '@/lib/format';
+import { tx } from '@/lib/i18n';
 
 export interface Column<T> {
   key: string;
@@ -124,14 +126,12 @@ export function TableFooter({
   total,
   limit,
   onPageChange,
-  noun = 'results',
 }: {
   page: number;
   pages: number;
   total: number;
   limit: number;
   onPageChange: (page: number) => void;
-  noun?: string;
 }) {
   if (!total) return null;
   const from = (page - 1) * limit + 1;
@@ -139,9 +139,7 @@ export function TableFooter({
   return (
     <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-5 py-3 sm:flex-row">
       <p className="text-sm text-slate-500">
-        Showing <span className="font-semibold text-slate-900">{from.toLocaleString()}</span>–
-        <span className="font-semibold text-slate-900">{to.toLocaleString()}</span> of{' '}
-        <span className="font-semibold text-slate-900">{total.toLocaleString()}</span> {noun}
+        {tx('Showing {span}–{span2} of {span3}', { span: <span className="font-semibold text-slate-900">{formatNumber(from)}</span>, span2: <span className="font-semibold text-slate-900">{formatNumber(to)}</span>, span3: <span className="font-semibold text-slate-900">{formatNumber(total)}</span> })}
       </p>
       <Pagination page={page} pages={pages} onChange={onPageChange} className="[&_button]:size-9" />
     </div>

@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 import { CHECKOUT_STEPS, type CheckoutStepId } from '../draft';
 
 interface StepIndicatorProps {
@@ -11,7 +12,7 @@ interface StepIndicatorProps {
 
 export function StepIndicator({ current, maxReachable, onSelect, className }: StepIndicatorProps) {
   return (
-    <nav aria-label="Checkout progress" className={className}>
+    <nav aria-label={t('Checkout progress')} className={className}>
       <ol className="grid grid-cols-4 gap-2">
         {CHECKOUT_STEPS.map((step, i) => {
           const done = i < current;
@@ -35,7 +36,7 @@ export function StepIndicator({ current, maxReachable, onSelect, className }: St
                 </span>
                 <span className="hidden truncate text-xs text-slate-500 xl:block">{step.description}</span>
               </span>
-              <span className="sr-only">{done ? '(completed)' : active ? '(current step)' : ''}</span>
+              <span className="sr-only">{done ? t('(completed)') : active ? t('(current step)') : ''}</span>
             </>
           );
           return (
@@ -45,7 +46,7 @@ export function StepIndicator({ current, maxReachable, onSelect, className }: St
                   type="button"
                   onClick={() => onSelect(step.id)}
                   className="flex w-full flex-col items-center gap-2 rounded-xl p-1 transition-colors hover:bg-slate-50 sm:flex-row sm:gap-3"
-                  aria-label={`Go to ${step.label} step`}
+                  aria-label={t('Go to {label} step', { label: step.label })}
                 >
                   {content}
                 </button>

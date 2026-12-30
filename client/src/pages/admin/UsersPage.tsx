@@ -10,13 +10,14 @@ import { useAdminUsers, useListParams, useUpdateUserRole } from '@/features/admi
 import { initials } from '@/features/admin/utils';
 import { useDocumentTitle } from '@/hooks';
 import { cn } from '@/lib/cn';
-import { formatDate, formatPrice } from '@/lib/format';
+import { formatDate, formatNumber, formatPrice } from '@/lib/format';
+import { t, tx } from '@/lib/i18n';
 import { useAuthStore } from '@/stores/authStore';
 
-const ROLE_LABEL: Record<Role, string> = { USER: 'Customer', ADMIN: 'Admin' };
+const ROLE_LABEL: Record<Role, string> = { USER: t('Customer'), ADMIN: t('Admin') };
 
 export default function UsersPage() {
-  useDocumentTitle('Customers · Admin');
+  useDocumentTitle(t('Customers · Admin'));
   const currentUserId = useAuthStore((s) => s.user?.id);
   const list = useListParams();
   const { data, isLoading, isFetching, isPlaceholderData, error, refetch } = useAdminUsers(list.params);
@@ -26,7 +27,7 @@ export default function UsersPage() {
   const columns: Column<AdminUserRow>[] = [
     {
       key: 'user',
-      header: 'Customer',
+      header: t('Customer'),
       skeleton: (
         <div className="flex items-center gap-3">
           <Skeleton className="size-9 rounded-full" />
@@ -42,7 +43,7 @@ export default function UsersPage() {
           <div className="min-w-0 max-w-[18rem]">
             <p className="flex items-center gap-2 truncate font-semibold text-slate-900">
               {u.firstName} {u.lastName}
-              {u.id === currentUserId && <Badge tone="info">You</Badge>}
+              {u.id === currentUserId && <Badge tone="info">{t('You')}</Badge>}
             </p>
             <a href={`mailto:${u.email}`} className="block truncate text-xs text-slate-500 hover:text-brand-600">
               {u.email}
@@ -51,15 +52,15 @@ export default function UsersPage() {
         </div>
       ),
     },
-    { key: 'joined', header: 'Joined', cell: (u) => <span className="whitespace-nowrap text-slate-500">{formatDate(u.createdAt)}</span> },
+    { key: 'joined', header: t('Joined'), cell: (u) => <span className="whitespace-nowrap text-slate-500">{formatDate(u.createdAt)}</span> },
     {
       key: 'orders',
-      header: 'Orders',
+      header: t('Orders'),
       align: 'right',
       cell: (u) =>
         u.orderCount > 0 ? (
           <Link to={`/admin/orders?q=${encodeURIComponent(u.email)}`} className="font-medium tabular-nums text-slate-700 hover:text-brand-600">
-            {u.orderCount.toLocaleString()}
+            {formatNumber(u.orderCount)}
           </Link>
         ) : (
           <span className="tabular-nums text-slate-400">0</span>
@@ -67,13 +68,13 @@ export default function UsersPage() {
     },
     {
       key: 'spent',
-      header: 'Total spent',
+      header: t('Total spent'),
       align: 'right',
       cell: (u) => <span className="font-semibold tabular-nums text-slate-900">{formatPrice(u.totalSpent)}</span>,
     },
     {
       key: 'role',
-      header: 'Role',
+      header: t('Role'),
       cell: (u) => (
         <Badge tone={u.role === 'ADMIN' ? 'brand' : 'neutral'}>
           {u.role === 'ADMIN' && <Shield className="size-3" aria-hidden />}
@@ -83,15 +84,15 @@ export default function UsersPage() {
     },
     {
       key: 'change',
-      header: 'Change role',
+      header: t('Change role'),
       align: 'right',
       skeleton: <Skeleton className="ml-auto h-9 w-28 rounded-lg" />,
       cell: (u) => {
         const self = u.id === currentUserId;
         return (
-          <div className="flex justify-end" title={self ? 'You can’t change your own role' : undefined}>
+          <div className="flex justify-end" title={self ? t('You can’t change your own role') : undefined}>
             <label htmlFor={`role-${u.id}`} className="sr-only">
-              Role for {u.firstName} {u.lastName}
+              {t('Role for {firstName} {lastName}', { firstName: u.firstName, lastName: u.lastName })}
             </label>
             <select
               id={`role-${u.id}`}
@@ -117,10 +118,10 @@ export default function UsersPage() {
 
   return (
     <>
-      <PageHeader title="Customers" description={data ? `${data.total.toLocaleString()} registered accounts` : 'People who shop with you'} />
+      <PageHeader title={t('Customers')} description={data ? t('{total} registered accounts', { total: formatNumber(data.total) }) : t('People who shop with you')} />
 
       <ListToolbar>
-        <SearchInput value={list.q} onChange={list.setQ} placeholder="Search name or email…" label="Search customers" />
+        <SearchInput value={list.q} onChange={list.setQ} placeholder={t('Search name or email…')} label={t('Search customers')} />
       </ListToolbar>
 
       <DataTable
@@ -132,23 +133,23 @@ export default function UsersPage() {
         error={error}
         onRetry={() => refetch()}
         minWidth={880}
-        caption="Customers"
+        caption={t('Customers')}
         empty={
           <TableEmpty
             icon={<Users className="size-5" />}
-            title={list.q ? 'No customers match your search' : 'No customers yet'}
-            description={list.q ? 'Try another name or email address.' : 'Registered customers will appear here.'}
+            title={list.q ? t('No customers match your search') : t('No customers yet')}
+            description={list.q ? t('Try another name or email address.') : t('Registered customers will appear here.')}
             action={
               list.q && (
                 <Button variant="outline" size="sm" onClick={list.reset}>
-                  Clear search
+                  {t('Clear search')}
                 </Button>
               )
             }
           />
         }
         footer={
-          data && <TableFooter page={data.page} pages={data.pages} total={data.total} limit={data.limit} onPageChange={list.setPage} noun="customers" />
+          data && <TableFooter page={data.page} pages={data.pages} total={data.total} limit={data.limit} onPageChange={list.setPage} />
         }
       />
 
@@ -157,25 +158,23 @@ export default function UsersPage() {
         onClose={() => setPending(null)}
         danger={pending?.role === 'USER'}
         loading={updateRole.isPending}
-        title={pending?.role === 'ADMIN' ? 'Grant admin access?' : 'Remove admin access?'}
-        confirmLabel={pending?.role === 'ADMIN' ? 'Make admin' : 'Make customer'}
+        title={pending?.role === 'ADMIN' ? t('Grant admin access?') : t('Remove admin access?')}
+        confirmLabel={pending?.role === 'ADMIN' ? t('Make admin') : t('Make customer')}
         onConfirm={() => pending && updateRole.mutate({ id: pending.user.id, role: pending.role }, { onSuccess: () => setPending(null) })}
         message={
           pending && (
             <p>
               {pending.role === 'ADMIN' ? (
                 <>
-                  <span className="font-semibold text-slate-900">
+                  {tx('{span} will get full access to the admin dashboard, including orders, products and customer data.', { span: <span className="font-semibold text-slate-900">
                     {pending.user.firstName} {pending.user.lastName}
-                  </span>{' '}
-                  will get full access to the admin dashboard, including orders, products and customer data.
+                  </span> })}
                 </>
               ) : (
                 <>
-                  <span className="font-semibold text-slate-900">
+                  {tx('{span} will lose access to the admin dashboard and become a regular customer.', { span: <span className="font-semibold text-slate-900">
                     {pending.user.firstName} {pending.user.lastName}
-                  </span>{' '}
-                  will lose access to the admin dashboard and become a regular customer.
+                  </span> })}
                 </>
               )}
             </p>

@@ -4,12 +4,13 @@ import type { ReviewInput } from '@shop/shared';
 import { catalogApi, type ReviewSort } from '@/api/endpoints';
 import { qk } from '@/api/queryKeys';
 import { useReviews } from '@/features/catalog/hooks';
+import { t } from '@/lib/i18n';
 
 export const REVIEW_SORT_OPTIONS: { value: ReviewSort; label: string }[] = [
-  { value: 'newest', label: 'Newest' },
-  { value: 'highest', label: 'Highest rated' },
-  { value: 'lowest', label: 'Lowest rated' },
-  { value: 'helpful', label: 'Most helpful' },
+  { value: 'newest', label: t('Newest') },
+  { value: 'highest', label: t('Highest rated') },
+  { value: 'lowest', label: t('Lowest rated') },
+  { value: 'helpful', label: t('Most helpful') },
 ];
 
 /** Paginated, sortable reviews for a product. Changing the sort resets to the first page. */

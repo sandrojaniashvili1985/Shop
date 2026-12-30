@@ -39,7 +39,7 @@ export const validCheckout = (items: { productId: string; variantId?: string | n
     country: 'United States',
   },
   deliveryMethod: 'standard',
-  payment: { cardName: 'Jane Doe', cardNumber: '4242 4242 4242 4242', expiry: '12/39', cvc: '123' },
+  paymentMethod: 'COD',
   email: 'jane@example.com',
   couponCode: '',
   notes: '',

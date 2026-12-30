@@ -4,9 +4,11 @@ import { REFRESH_TOKEN_TTL_MS } from '../../lib/cookies';
 import { randomToken, sha256 } from '../../lib/crypto';
 import { AppError, badRequest, conflict, unauthorized } from '../../lib/errors';
 import { signAccessToken } from '../../lib/jwt';
+import { currentLocale } from '../../lib/lang';
 import { toUser } from '../../lib/mappers';
 import { hashPassword, verifyPassword } from '../../lib/password';
 import { prisma } from '../../lib/prisma';
+import { emailPasswordReset } from '../notifications/emails';
 
 const RESET_TOKEN_TTL_MS = 60 * 60 * 1000;
 
@@ -100,8 +102,8 @@ export async function forgotPassword(email: string) {
   });
   const resetUrl = `${env.CLIENT_ORIGIN}/reset-password?token=${encodeURIComponent(token)}`;
 
+  emailPasswordReset(user.email, resetUrl, currentLocale());
   if (isProduction) return { message: FORGOT_PASSWORD_MESSAGE };
-  if (env.NODE_ENV !== 'test') console.info(`[auth] Password reset link for ${email}: ${resetUrl}`);
   return { message: FORGOT_PASSWORD_MESSAGE, devResetUrl: resetUrl };
 }
 
@@ -124,12 +126,17 @@ export async function resetPassword(input: ResetPasswordInput) {
   return { message: 'Your password has been reset. You can now sign in.' };
 }
 
-export async function changePassword(userId: string, input: ChangePasswordInput) {
+/** Signs the user out everywhere else and returns a fresh session for the current device. */
+export async function changePassword(userId: string, input: ChangePasswordInput): Promise<Session> {
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user) throw unauthorized();
   if (!(await verifyPassword(input.currentPassword, user.passwordHash))) {
     throw badRequest('Current password is incorrect', { currentPassword: ['Current password is incorrect'] });
   }
-  await prisma.user.update({ where: { id: userId }, data: { passwordHash: await hashPassword(input.newPassword) } });
-  return { message: 'Your password has been updated.' };
+  const passwordHash = await hashPassword(input.newPassword);
+  await prisma.$transaction([
+    prisma.user.update({ where: { id: userId }, data: { passwordHash } }),
+    prisma.refreshToken.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: new Date() } }),
+  ]);
+  return issueSession(user);
 }

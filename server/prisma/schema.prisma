@@ -20,6 +20,19 @@ enum OrderStatus {
   CANCELLED
 }
 
+enum PaymentMethod {
+  CARD
+  INSTALLMENT
+  COD
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
 enum CouponType {
   PERCENT
   FIXED
@@ -92,18 +105,20 @@ model Address {
 }
 
 model Category {
-  id          String     @id @default(cuid())
-  name        String
-  slug        String     @unique
-  description String?
-  image       String?
-  sortOrder   Int        @default(0)
-  parentId    String?
-  parent      Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
-  children    Category[] @relation("CategoryTree")
-  products    Product[]
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  id            String     @id @default(cuid())
+  name          String
+  nameKa        String?
+  slug          String     @unique
+  description   String?
+  descriptionKa String?
+  image         String?
+  sortOrder     Int        @default(0)
+  parentId      String?
+  parent        Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children      Category[] @relation("CategoryTree")
+  products      Product[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
 
   @@index([parentId])
 }
@@ -118,27 +133,30 @@ model Brand {
 }
 
 model Product {
-  id               String   @id @default(cuid())
-  name             String
-  slug             String   @unique
-  shortDescription String?
-  description      String
-  price            Decimal  @db.Decimal(10, 2)
-  compareAtPrice   Decimal? @db.Decimal(10, 2)
-  stock            Int      @default(0)
-  specs            Json     @default("[]")
-  ratingAvg        Float    @default(0)
-  reviewCount      Int      @default(0)
-  soldCount        Int      @default(0)
-  viewCount        Int      @default(0)
-  isFeatured       Boolean  @default(false)
-  isActive         Boolean  @default(true)
-  categoryId       String
-  category         Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  brandId          String
-  brand            Brand    @relation(fields: [brandId], references: [id], onDelete: Restrict)
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  id                 String   @id @default(cuid())
+  name               String
+  nameKa             String?
+  slug               String   @unique
+  shortDescription   String?
+  shortDescriptionKa String?
+  description        String
+  descriptionKa      String?
+  price              Decimal  @db.Decimal(10, 2)
+  compareAtPrice     Decimal? @db.Decimal(10, 2)
+  stock              Int      @default(0)
+  specs              Json     @default("[]")
+  ratingAvg          Float    @default(0)
+  reviewCount        Int      @default(0)
+  soldCount          Int      @default(0)
+  viewCount          Int      @default(0)
+  isFeatured         Boolean  @default(false)
+  isActive           Boolean  @default(true)
+  categoryId         String
+  category           Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brandId            String
+  brand              Brand    @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 
   images        ProductImage[]
   variants      ProductVariant[]
@@ -235,31 +253,42 @@ model WishlistItem {
 }
 
 model Order {
-  id              String      @id @default(cuid())
-  orderNumber     String      @unique
-  userId          String
-  user            User        @relation(fields: [userId], references: [id], onDelete: Restrict)
-  status          OrderStatus @default(PENDING)
-  email           String
-  subtotal        Decimal     @db.Decimal(10, 2)
-  discount        Decimal     @default(0) @db.Decimal(10, 2)
-  shipping        Decimal     @db.Decimal(10, 2)
-  tax             Decimal     @db.Decimal(10, 2)
-  total           Decimal     @db.Decimal(10, 2)
-  couponId        String?
-  coupon          Coupon?     @relation(fields: [couponId], references: [id], onDelete: SetNull)
-  couponCode      String?
-  deliveryMethod  String
-  paymentLast4    String
-  paymentBrand    String
-  notes           String?
-  shippingAddress Json
-  items           OrderItem[]
-  createdAt       DateTime    @default(now())
-  updatedAt       DateTime    @updatedAt
+  id                String        @id @default(cuid())
+  orderNumber       String        @unique
+  /// Null for guest orders.
+  userId            String?
+  user              User?         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  locale            String        @default("ka")
+  status            OrderStatus   @default(PENDING)
+  email             String
+  subtotal          Decimal       @db.Decimal(10, 2)
+  discount          Decimal       @default(0) @db.Decimal(10, 2)
+  shipping          Decimal       @db.Decimal(10, 2)
+  tax               Decimal       @db.Decimal(10, 2)
+  total             Decimal       @db.Decimal(10, 2)
+  couponId          String?
+  coupon            Coupon?       @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  couponCode        String?
+  deliveryMethod    String
+  paymentMethod     PaymentMethod @default(CARD)
+  paymentStatus     PaymentStatus @default(PENDING)
+  paymentLast4      String?
+  paymentBrand      String?
+  installmentMonths Int?
+  /// The bank's own id for the payment.
+  bankOrderId       String?       @unique
+  paymentUrl        String?
+  paymentExpiresAt  DateTime?
+  paidAt            DateTime?
+  notes             String?
+  shippingAddress   Json
+  items             OrderItem[]
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
 
   @@index([userId])
   @@index([status])
+  @@index([paymentStatus, paymentExpiresAt])
   @@index([createdAt])
 }
 

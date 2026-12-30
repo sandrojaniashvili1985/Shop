@@ -1,203 +1,81 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowLeft, ArrowRight, CreditCard, FlaskConical, Lock } from 'lucide-react';
-import { Controller, useForm, useWatch } from 'react-hook-form';
-import { paymentSchema, type PaymentInput } from '@shop/shared';
-import { Button, Input } from '@/components/ui';
+import { ArrowLeft, ArrowRight, CreditCard } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router';
+import type { PaymentMethod } from '@shop/shared';
+import { Button, ErrorState, Skeleton } from '@/components/ui';
 import { FormAlert } from '@/features/auth/components';
-import { formatCardNumber, formatExpiry } from '@/lib/format';
-import { useAuthStore } from '@/stores/authStore';
-import { cardMaxDigits, detectCardBrand } from '../utils';
-import { CardBrandMark } from './CardBrandMark';
+import { PAYMENT_METHOD_META } from '@/features/payments/PaymentSummary';
+import { t } from '@/lib/i18n';
+import { usePaymentOptions } from '../useCheckout';
+import { OptionCard } from './OptionCard';
 import { StepActions, StepCard } from './StepCard';
 
-const TEST_CARDS = [
-  { label: 'Successful payment', number: '4242 4242 4242 4242' },
-  { label: 'Declined payment', number: '4000 0000 0000 0002' },
-];
-
-function futureExpiry() {
-  const d = new Date();
-  return `${String(d.getMonth() + 1).padStart(2, '0')}/${String((d.getFullYear() + 3) % 100).padStart(2, '0')}`;
-}
-
 interface PaymentStepProps {
-  initial: PaymentInput | null;
+  value: PaymentMethod | null;
   error?: string | null;
   onBack: () => void;
-  onComplete: (payment: PaymentInput) => void;
+  onComplete: (method: PaymentMethod) => void;
 }
 
-export function PaymentStep({ initial, error, onBack, onComplete }: PaymentStepProps) {
-  const user = useAuthStore((s) => s.user);
-  const {
-    register,
-    control,
-    handleSubmit,
-    getValues,
-    setValue,
-    formState: { errors },
-  } = useForm({
-    resolver: zodResolver(paymentSchema),
-    defaultValues: initial ?? { cardName: '', cardNumber: '', expiry: '', cvc: '' },
-  });
-  const [cardNumber, cardName, expiry] = useWatch({ control, name: ['cardNumber', 'cardName', 'expiry'] });
-  const brand = detectCardBrand(cardNumber ?? '');
-  const cvcLength = brand === 'Amex' ? 4 : 3;
+export function PaymentStep({ value, error, onBack, onComplete }: PaymentStepProps) {
+  const options = usePaymentOptions();
+  const [picked, setPicked] = useState<PaymentMethod | null>(value);
+  const methods = options.data?.methods ?? [];
+  const method = picked && methods.includes(picked) ? picked : (methods[0] ?? null);
 
-  const fillTestCard = (number: string) => {
-    const opts = { shouldValidate: true, shouldDirty: true };
-    setValue('cardNumber', number, opts);
-    setValue('expiry', futureExpiry(), opts);
-    setValue('cvc', '123', opts);
-    if (!getValues('cardName') && user) setValue('cardName', `${user.firstName} ${user.lastName}`, opts);
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (method) onComplete(method);
   };
 
-  // Keep the formatted values (not the parsed digits) so the form can be re-populated when editing.
-  const onSubmit = handleSubmit(() => onComplete(getValues()));
-
-  const digits = (cardNumber ?? '').replace(/\D/g, '');
-  const masked = (digits.padEnd(16, '•').match(/.{1,4}/g) ?? []).join(' ');
-
   return (
-    <StepCard title="Payment" description="All transactions are secure and encrypted." icon={<CreditCard className="size-5" />}>
-      <form onSubmit={onSubmit} noValidate>
+    <StepCard title={t('Payment')} description={t('Choose how you’d like to pay.')} icon={<CreditCard className="size-5" />}>
+      <form onSubmit={onSubmit}>
         {error && (
-          <FormAlert title="Payment failed" className="mb-6">
-            {error} Please check your details or try a different card.
+          <FormAlert title={t('Payment failed')} className="mb-6">
+            {error}
           </FormAlert>
         )}
-
-        <div className="grid gap-8 lg:grid-cols-[1fr_260px] xl:grid-cols-[1fr_300px]">
-          <div className="space-y-4">
-            <Controller
-              control={control}
-              name="cardNumber"
-              render={({ field }) => (
-                <Input
-                  id="card-number"
-                  label="Card number"
-                  required
-                  inputMode="numeric"
-                  autoComplete="cc-number"
-                  placeholder="1234 5678 9012 3456"
-                  leftIcon={<CreditCard className="size-4" />}
-                  rightSlot={<CardBrandMark brand={brand} className="mr-1.5" />}
-                  hint={brand ? `${brand} detected` : undefined}
-                  error={errors.cardNumber?.message}
-                  name={field.name}
-                  ref={field.ref}
-                  value={field.value ?? ''}
-                  onBlur={field.onBlur}
-                  onChange={(e) => {
-                    const raw = e.target.value.replace(/\D/g, '');
-                    field.onChange(formatCardNumber(raw.slice(0, cardMaxDigits(detectCardBrand(raw)))));
-                  }}
-                />
-              )}
-            />
-            <Input
-              id="card-name"
-              label="Name on card"
-              required
-              autoComplete="cc-name"
-              placeholder="Jane Appleseed"
-              error={errors.cardName?.message}
-              {...register('cardName')}
-            />
-            <div className="grid grid-cols-2 gap-4">
-              <Controller
-                control={control}
-                name="expiry"
-                render={({ field }) => (
-                  <Input
-                    id="card-expiry"
-                    label="Expiry (MM/YY)"
-                    required
-                    inputMode="numeric"
-                    autoComplete="cc-exp"
-                    placeholder="MM/YY"
-                    maxLength={5}
-                    error={errors.expiry?.message}
-                    name={field.name}
-                    ref={field.ref}
-                    value={field.value ?? ''}
-                    onBlur={field.onBlur}
-                    onChange={(e) => field.onChange(formatExpiry(e.target.value))}
-                  />
-                )}
-              />
-              <Controller
-                control={control}
-                name="cvc"
-                render={({ field }) => (
-                  <Input
-                    id="card-cvc"
-                    label="CVC"
-                    required
-                    inputMode="numeric"
-                    autoComplete="cc-csc"
-                    placeholder={brand === 'Amex' ? '1234' : '123'}
-                    maxLength={cvcLength}
-                    leftIcon={<Lock className="size-4" />}
-                    error={errors.cvc?.message}
-                    name={field.name}
-                    ref={field.ref}
-                    value={field.value ?? ''}
-                    onBlur={field.onBlur}
-                    onChange={(e) => field.onChange(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                  />
-                )}
-              />
-            </div>
+        {options.isPending ? (
+          <div className="space-y-3" aria-busy>
+            <Skeleton className="h-20 rounded-2xl" />
+            <Skeleton className="h-20 rounded-2xl" />
           </div>
-
-          <div className="space-y-4">
-            <div
-              aria-hidden
-              className="relative aspect-[1.586] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-slate-800 via-slate-900 to-brand-900 p-5 text-white shadow-pop max-lg:max-w-xs"
-            >
-              <div className="absolute -right-10 -top-10 size-40 rounded-full bg-brand-500/30 blur-2xl" />
-              <div className="relative flex h-full flex-col justify-between">
-                <div className="flex items-center justify-between">
-                  <span className="h-7 w-10 rounded-md bg-gradient-to-br from-amber-200 to-amber-400" />
-                  <CardBrandMark brand={brand} />
-                </div>
-                <p className="font-mono text-base tracking-[0.12em] sm:text-lg">{masked}</p>
-                <div className="flex items-end justify-between gap-3 text-[11px] uppercase tracking-wider text-white/70">
-                  <span className="min-w-0 truncate">{cardName || 'Your name'}</span>
-                  <span className="shrink-0">{expiry || 'MM/YY'}</span>
-                </div>
-              </div>
-            </div>
+        ) : options.isError ? (
+          <ErrorState title={t('We couldn’t load the payment methods')} onRetry={() => void options.refetch()} />
+        ) : methods.length === 0 ? (
+          <FormAlert title={t('Ordering online is not available right now')}>
+            <Link to="/contact" className="underline">
+              {t('Contact us')}
+            </Link>
+          </FormAlert>
+        ) : (
+          <div role="radiogroup" aria-label={t('Payment method')} className="space-y-3">
+            {methods.map((id) => {
+              const { label, description, icon: Icon } = PAYMENT_METHOD_META[id];
+              return (
+                <OptionCard key={id} name="payment-method" value={id} checked={method === id} onChange={() => setPicked(id)}>
+                  <span className="flex items-start gap-3">
+                    <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600 sm:flex">
+                      <Icon className="size-5" aria-hidden />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-semibold text-slate-900">{label}</span>
+                      <span className="block text-sm text-slate-500">{description}</span>
+                    </span>
+                  </span>
+                </OptionCard>
+              );
+            })}
           </div>
-        </div>
-
-        <div className="mt-6 rounded-2xl border border-dashed border-amber-300 bg-amber-50/70 p-4">
-          <p className="flex items-center gap-2 text-sm font-semibold text-amber-900">
-            <FlaskConical className="size-4" aria-hidden /> This is a demo — no real payment is processed.
-          </p>
-          <p className="mt-1 text-xs text-amber-800">Use any future expiry date and any 3-digit CVC. Test cards:</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {TEST_CARDS.map((card) => (
-              <button
-                key={card.number}
-                type="button"
-                onClick={() => fillTestCard(card.number)}
-                className="rounded-lg border border-amber-200 bg-white px-3 py-1.5 text-left text-xs transition-colors hover:border-amber-400"
-              >
-                <span className="block font-mono font-semibold text-slate-900">{card.number}</span>
-                <span className="block text-slate-500">{card.label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
+        )}
 
         <StepActions>
           <Button variant="ghost" onClick={onBack} leftIcon={<ArrowLeft className="size-4" />}>
-            Back to delivery
+            {t('Back to delivery')}
           </Button>
-          <Button type="submit" size="lg" rightIcon={<ArrowRight className="size-4" />}>
-            Review order
+          <Button type="submit" size="lg" disabled={!method} rightIcon={<ArrowRight className="size-4" />}>
+            {t('Review order')}
           </Button>
         </StepActions>
       </form>

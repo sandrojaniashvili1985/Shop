@@ -1,4 +1,5 @@
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 import type { CardBrand } from '../utils';
 
 const styles: Record<CardBrand, string> = {
@@ -20,7 +21,7 @@ export function CardBrandMark({ brand, className }: { brand: string | null; clas
         known ? styles[known] : 'bg-slate-200 text-slate-600',
         className,
       )}
-      title={brand ?? 'Card'}
+      title={brand ?? t('Card')}
     >
       {known ? labels[known] : 'CARD'}
     </span>

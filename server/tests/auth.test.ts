@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { testOutbox } from '../src/lib/email';
 import { prisma, resetDb } from './helpers/db';
 import { createUser, DEFAULT_PASSWORD } from './helpers/factories';
 import { api, cookieValue, getApp } from './helpers/app';
@@ -99,6 +100,11 @@ describe('auth', () => {
     expect(unknown.body.devResetUrl).toBeUndefined();
     expect(known.body.devResetUrl).toMatch(/^http:\/\/localhost:5173\/reset-password\?token=/);
 
+    expect(testOutbox.filter((e) => e.to === 'nobody@example.com')).toHaveLength(0);
+    const email = testOutbox.find((e) => e.to === 'reset@example.com')!;
+    expect(email.subject).toBe('პაროლის აღდგენა');
+    expect(email.text).toContain(known.body.devResetUrl);
+
     const token = new URL(known.body.devResetUrl).searchParams.get('token')!;
     const reset = await api()
       .post('/api/auth/reset-password')
@@ -126,6 +132,20 @@ describe('auth', () => {
       .send({ currentPassword: 'Secret123', newPassword: 'Changed123', confirmPassword: 'Changed123' });
     expect(ok.status).toBe(200);
     expect((await api().post('/api/auth/login').send({ email: 'ada@example.com', password: 'Changed123' })).status).toBe(200);
+  });
+
+  it('signs out other devices when the password changes, but not this one', async () => {
+    const here = request.agent(getApp());
+    await here.post('/api/auth/register').send(registration);
+    const elsewhere = await api().post('/api/auth/login').send({ email: 'ada@example.com', password: 'Secret123' });
+    const stolen = cookieValue(elsewhere.headers['set-cookie'], 'refresh_token')!;
+
+    await here
+      .post('/api/auth/change-password')
+      .send({ currentPassword: 'Secret123', newPassword: 'Changed123', confirmPassword: 'Changed123' })
+      .expect(200);
+    expect((await here.post('/api/auth/refresh')).status).toBe(200);
+    expect((await api().post('/api/auth/refresh').set('Cookie', `refresh_token=${stolen}`)).status).toBe(401);
   });
 });
 
@@ -180,6 +200,7 @@ describe('misc', () => {
       .send({ name: 'Jo', email: 'jo@example.com', subject: 'Hello', message: 'I have a question about my order.' });
     expect(contact.status).toBe(201);
     expect(await prisma.contactMessage.count()).toBe(1);
+    expect(testOutbox.at(-1)).toMatchObject({ to: 'shop@example.com', replyTo: 'jo@example.com' });
 
     const missing = await api().get('/api/nope');
     expect(missing.status).toBe(404);

@@ -2,6 +2,7 @@ import { AlertTriangle, ChevronDown, ChevronLeft, ChevronRight, RefreshCw } from
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 import { Button } from './Button';
 
 /* ------------------------------ Pagination ------------------------------ */
@@ -22,8 +23,8 @@ export function Pagination({ page, pages, onChange, className }: { page: number;
   if (pages <= 1) return null;
   const cell = 'flex size-10 items-center justify-center rounded-xl text-sm font-semibold transition-colors';
   return (
-    <nav className={cn('flex items-center justify-center gap-1', className)} aria-label="Pagination">
-      <button className={cn(cell, 'text-slate-600 hover:bg-slate-100 disabled:opacity-40')} disabled={page <= 1} onClick={() => onChange(page - 1)} aria-label="Previous page">
+    <nav className={cn('flex items-center justify-center gap-1', className)} aria-label={t('Pagination')}>
+      <button className={cn(cell, 'text-slate-600 hover:bg-slate-100 disabled:opacity-40')} disabled={page <= 1} onClick={() => onChange(page - 1)} aria-label={t('Previous page')}>
         <ChevronLeft className="size-5" />
       </button>
       {pageRange(page, pages).map((p, i) =>
@@ -40,7 +41,7 @@ export function Pagination({ page, pages, onChange, className }: { page: number;
           </button>
         ),
       )}
-      <button className={cn(cell, 'text-slate-600 hover:bg-slate-100 disabled:opacity-40')} disabled={page >= pages} onClick={() => onChange(page + 1)} aria-label="Next page">
+      <button className={cn(cell, 'text-slate-600 hover:bg-slate-100 disabled:opacity-40')} disabled={page >= pages} onClick={() => onChange(page + 1)} aria-label={t('Next page')}>
         <ChevronRight className="size-5" />
       </button>
     </nav>
@@ -129,7 +130,7 @@ export function Accordion({ title, children, defaultOpen = false, className }: {
 
 export function Breadcrumbs({ items, className }: { items: { label: string; to?: string }[]; className?: string }) {
   return (
-    <nav aria-label="Breadcrumb" className={cn('text-sm', className)}>
+    <nav aria-label={t('Breadcrumb')} className={cn('text-sm', className)}>
       <ol className="flex flex-wrap items-center gap-1.5 text-slate-500">
         {items.map((item, i) => (
           <li key={i} className="flex items-center gap-1.5">
@@ -177,8 +178,8 @@ export function EmptyState({ title, description, image, icon, action, className 
 }
 
 export function ErrorState({
-  title = 'Something went wrong',
-  description = "We couldn't load this content. Please check your connection and try again.",
+  title = t('Something went wrong'),
+  description = t('We couldn’t load this content. Please check your connection and try again.'),
   onRetry,
   className,
 }: {
@@ -196,7 +197,7 @@ export function ErrorState({
       <p className="mt-1 max-w-md text-sm text-slate-600">{description}</p>
       {onRetry && (
         <Button variant="outline" size="sm" className="mt-5" leftIcon={<RefreshCw className="size-4" />} onClick={onRetry}>
-          Try again
+          {t('Try again')}
         </Button>
       )}
     </div>

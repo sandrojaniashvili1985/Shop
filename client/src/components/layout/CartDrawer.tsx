@@ -4,6 +4,7 @@ import { FREE_SHIPPING_THRESHOLD, MAX_CART_QUANTITY } from '@shop/shared';
 import { Button, ButtonLink, Drawer, EmptyState, ErrorState, QuantitySelector, Skeleton } from '@/components/ui';
 import { useCart, useCartActions } from '@/features/cart/hooks';
 import { formatPrice, variantLabel } from '@/lib/format';
+import { t, tx } from '@/lib/i18n';
 import { useUiStore } from '@/stores/uiStore';
 
 export function FreeShippingProgress({ subtotal }: { subtotal: number }) {
@@ -15,10 +16,10 @@ export function FreeShippingProgress({ subtotal }: { subtotal: number }) {
         <Truck className="size-4 text-brand-600" />
         {remaining > 0 ? (
           <span>
-            Add <strong>{formatPrice(remaining)}</strong> more for <strong>free shipping</strong>
+            {tx('Add {strong} more for {strong2}', { strong: <strong>{formatPrice(remaining)}</strong>, strong2: <strong>{t('free shipping')}</strong> })}
           </span>
         ) : (
-          <span className="font-semibold text-emerald-700">You’ve unlocked free standard shipping!</span>
+          <span className="font-semibold text-emerald-700">{t('You’ve unlocked free standard shipping!')}</span>
         )}
       </p>
       <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-200">
@@ -40,23 +41,23 @@ export function CartDrawer() {
       onClose={close}
       title={
         <span className="flex items-center gap-2">
-          Your cart <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">{count}</span>
+          {tx('Your cart {span}', { span: <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">{count}</span> })}
         </span>
       }
       footer={
         lines.length > 0 && (
           <div className="space-y-4">
             <div className="flex items-center justify-between text-base">
-              <span className="text-slate-600">Subtotal</span>
+              <span className="text-slate-600">{t('Subtotal')}</span>
               <span className="font-bold text-slate-900">{formatPrice(subtotal)}</span>
             </div>
-            <p className="text-xs text-slate-500">Shipping, taxes and discounts are calculated at checkout.</p>
+            <p className="text-xs text-slate-500">{t('Shipping, taxes and discounts are calculated at checkout.')}</p>
             <div className="grid grid-cols-2 gap-3">
               <ButtonLink to="/cart" variant="outline" onClick={close}>
-                View cart
+                {t('View cart')}
               </ButtonLink>
               <ButtonLink to="/checkout" onClick={close}>
-                Checkout
+                {t('Checkout')}
               </ButtonLink>
             </div>
           </div>
@@ -81,11 +82,11 @@ export function CartDrawer() {
       ) : lines.length === 0 ? (
         <EmptyState
           image="/images/banners/empty-cart.svg"
-          title="Your cart is empty"
-          description="Looks like you haven’t added anything yet. Discover something you’ll love."
+          title={t('Your cart is empty')}
+          description={t('Looks like you haven’t added anything yet. Discover something you’ll love.')}
           action={
             <Button onClick={close} leftIcon={<ShoppingBag className="size-4" />}>
-              Continue shopping
+              {t('Continue shopping')}
             </Button>
           }
         />
@@ -110,7 +111,7 @@ export function CartDrawer() {
                     {variantLabel(line.variant) && <p className="mt-0.5 text-xs text-slate-500">{variantLabel(line.variant)}</p>}
                     <div className="mt-2.5 flex items-center justify-between">
                       <QuantitySelector size="sm" value={line.quantity} max={max} onChange={(q) => updateQuantity({ lineId: line.id, quantity: q })} />
-                      <button onClick={() => remove(line.id)} className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label={`Remove ${line.product.name}`}>
+                      <button onClick={() => remove(line.id)} className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label={t('Remove {name}', { name: line.product.name })}>
                         <Trash2 className="size-4" />
                       </button>
                     </div>

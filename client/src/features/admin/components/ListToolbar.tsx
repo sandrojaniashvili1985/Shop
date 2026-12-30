@@ -2,6 +2,7 @@ import { Search, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useDebounce } from '@/hooks';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 
 export function ListToolbar({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn('mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center', className)}>{children}</div>;
@@ -11,8 +12,8 @@ export function ListToolbar({ children, className }: { children: ReactNode; clas
 export function SearchInput({
   value,
   onChange,
-  placeholder = 'Search…',
-  label = 'Search',
+  placeholder = t('Search…'),
+  label = t('Search'),
   className,
   delay = 350,
 }: {
@@ -67,7 +68,7 @@ export function SearchInput({
           type="button"
           onClick={clear}
           className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-          aria-label="Clear search"
+          aria-label={t('Clear search')}
         >
           <X className="size-4" />
         </button>

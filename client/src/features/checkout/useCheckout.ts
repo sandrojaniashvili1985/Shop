@@ -1,22 +1,20 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import type { CheckoutInput, PaymentInput } from '@shop/shared';
-import { ordersApi } from '@/api/endpoints';
+import type { CheckoutInput } from '@shop/shared';
+import { authApi, ordersApi, paymentsApi } from '@/api/endpoints';
 import { qk } from '@/api/queryKeys';
-import { storeCoupon } from '@/features/cart/useCoupon';
 import { useAuthStore } from '@/stores/authStore';
-import { STEP_IDS, clearDraft, createDraft, loadDraft, saveDraft, type CheckoutDraft, type CheckoutStepId } from './draft';
+import { STEP_IDS, createDraft, loadDraft, saveDraft, type CheckoutDraft, type CheckoutStepId } from './draft';
 
 /**
- * Checkout wizard state: the draft (persisted to sessionStorage), the in-memory payment details and
+ * Checkout wizard state: the draft (persisted to sessionStorage) and
  * the current step (kept in the `?step=` search param so browser back/forward moves between steps).
  */
 export function useCheckoutFlow() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.id ?? '';
   const [draft, setDraft] = useState<CheckoutDraft>(() => loadDraft(userId) ?? createDraft(userId, user?.email ?? ''));
-  const [payment, setPayment] = useState<PaymentInput | null>(null);
   const [params, setParams] = useSearchParams();
   const finishedRef = useRef(false);
 
@@ -29,7 +27,7 @@ export function useCheckoutFlow() {
   const completed: Record<CheckoutStepId, boolean> = {
     shipping: !!draft.address && !!draft.email,
     delivery: draft.deliveryConfirmed,
-    payment: !!payment,
+    payment: !!draft.paymentMethod,
     review: false,
   };
   const firstIncomplete = STEP_IDS.findIndex((id) => !completed[id]);
@@ -44,25 +42,28 @@ export function useCheckoutFlow() {
 
   const goTo = useCallback((next: CheckoutStepId) => setParams({ step: next }), [setParams]);
 
+  /** Stops saving the draft; `completeCheckout` clears it. */
   const finish = useCallback(() => {
     finishedRef.current = true;
-    clearDraft();
-    storeCoupon(null);
   }, []);
 
-  return { draft, updateDraft, payment, setPayment, step, stepIndex, maxIndex, completed, goTo, finish };
+  return { draft, updateDraft, step, stepIndex, maxIndex, completed, goTo, finish };
 }
 
 export type CheckoutFlow = ReturnType<typeof useCheckoutFlow>;
 
+export const usePaymentOptions = () => useQuery({ queryKey: qk.paymentOptions, queryFn: paymentsApi.options, staleTime: 5 * 60_000 });
+
 export function usePlaceOrder() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: CheckoutInput) => ordersApi.create(input),
+    mutationFn: async (input: CheckoutInput) => {
+      // Renews an expired session first; otherwise the order would be placed as a guest's.
+      if (useAuthStore.getState().user) await authApi.me();
+      return ordersApi.create(input);
+    },
     onSuccess: (order) => {
-      queryClient.setQueryData(qk.order(order.id), order);
-      queryClient.setQueryData(qk.cart, []);
-      void queryClient.invalidateQueries({ queryKey: qk.cart });
+      if (!order.redirectUrl) queryClient.setQueryData(qk.order(order.id), order);
       void queryClient.invalidateQueries({ queryKey: ['orders'], predicate: (q) => q.queryKey[1] !== 'detail' });
       void queryClient.invalidateQueries({ queryKey: ['products'] });
     },

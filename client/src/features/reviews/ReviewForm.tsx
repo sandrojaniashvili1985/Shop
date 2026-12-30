@@ -5,6 +5,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { reviewSchema, type ReviewInput } from '@shop/shared';
 import { getErrorMessage, getErrorStatus, getFieldErrors } from '@/api/client';
 import { Button, Input, RatingInput, Textarea } from '@/components/ui';
+import { t, tx } from '@/lib/i18n';
 import { toast } from '@/stores/toastStore';
 import { useCreateReview } from './hooks';
 
@@ -26,7 +27,7 @@ export function ReviewForm({ slug, onDone, onCancel }: { slug: string; onDone: (
   const onSubmit = handleSubmit((values) =>
     create.mutate(values, {
       onSuccess: () => {
-        toast.success('Thanks for your review!', { description: 'It’s now live on the product page.' });
+        toast.success(t('Thanks for your review!'), { description: t('It’s now live on the product page.') });
         reset();
         onDone();
       },
@@ -53,10 +54,10 @@ export function ReviewForm({ slug, onDone, onCancel }: { slug: string; onDone: (
       <div role="status" className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
         <AlertCircle className="mt-0.5 size-5 shrink-0" />
         <div>
-          <p className="font-semibold">You’ve already reviewed this product</p>
-          <p className="mt-1">Each customer can leave one review per product. Thanks for sharing your thoughts!</p>
+          <p className="font-semibold">{t('You’ve already reviewed this product')}</p>
+          <p className="mt-1">{t('Each customer can leave one review per product. Thanks for sharing your thoughts!')}</p>
           <Button variant="link" size="sm" className="mt-2 text-amber-800" onClick={onCancel}>
-            Close
+            {t('Close')}
           </Button>
         </div>
       </div>
@@ -65,10 +66,10 @@ export function ReviewForm({ slug, onDone, onCancel }: { slug: string; onDone: (
 
   return (
     <form onSubmit={onSubmit} noValidate className="animate-fade-up space-y-5 rounded-2xl border border-slate-200 bg-slate-50/60 p-5 sm:p-6">
-      <h3 className="text-lg font-semibold text-slate-900">Write a review</h3>
+      <h3 className="text-lg font-semibold text-slate-900">{t('Write a review')}</h3>
       <div>
         <p className="mb-1.5 text-sm font-medium text-slate-700">
-          Your rating<span className="ml-0.5 text-rose-500">*</span>
+          {tx('Your rating{span}', { span: <span className="ml-0.5 text-rose-500">*</span> })}
         </p>
         <Controller
           control={control}
@@ -76,22 +77,22 @@ export function ReviewForm({ slug, onDone, onCancel }: { slug: string; onDone: (
           render={({ field }) => <RatingInput value={field.value} onChange={field.onChange} error={errors.rating?.message} />}
         />
       </div>
-      <Input label="Title" required placeholder="Sum it up in a few words" maxLength={100} error={errors.title?.message} {...register('title')} />
+      <Input label={t('Title')} required placeholder={t('Sum it up in a few words')} maxLength={100} error={errors.title?.message} {...register('title')} />
       <Textarea
-        label="Review"
+        label={t('Review')}
         required
         rows={5}
         maxLength={2000}
-        placeholder="What did you like or dislike? How did you use it?"
+        placeholder={t('What did you like or dislike? How did you use it?')}
         error={errors.comment?.message}
         {...register('comment')}
       />
       <div className="flex flex-wrap gap-3">
         <Button type="submit" loading={create.isPending}>
-          Submit review
+          {t('Submit review')}
         </Button>
         <Button variant="ghost" onClick={onCancel} disabled={create.isPending}>
-          Cancel
+          {t('Cancel')}
         </Button>
       </div>
     </form>

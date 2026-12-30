@@ -4,6 +4,7 @@ import { LOW_STOCK_THRESHOLD, MAX_CART_QUANTITY, type CartLine } from '@shop/sha
 import { ProductImage } from '@/components/product/ProductCard';
 import { Price, QuantitySelector, Skeleton } from '@/components/ui';
 import { formatPrice, variantLabel } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { lineStock } from '../lineStock';
 
 interface CartLineItemProps {
@@ -41,19 +42,19 @@ export function CartLineItem({ line, onQuantityChange, onRemove, onMoveToWishlis
             <Price price={product.price} compareAtPrice={product.compareAtPrice} size="sm" className="mt-2" />
           </div>
           <p className="hidden shrink-0 text-right text-base font-bold text-slate-900 tabular-nums sm:block">
-            <span className="sr-only">Line total: </span>
+            <span className="sr-only">{t('Line total:')} </span>
             {formatPrice(product.price * line.quantity)}
           </p>
         </div>
 
         {outOfStock ? (
           <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-rose-600">
-            <AlertTriangle className="size-3.5" aria-hidden /> This item is out of stock — remove it to continue
+            <AlertTriangle className="size-3.5" aria-hidden /> {t('This item is out of stock — remove it to continue')}
           </p>
         ) : (
           stock <= LOW_STOCK_THRESHOLD && (
             <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-amber-600">
-              <AlertTriangle className="size-3.5" aria-hidden /> Only {stock} left in stock — order soon
+              <AlertTriangle className="size-3.5" aria-hidden /> {t('Only {stock} left in stock — order soon', { stock })}
             </p>
           )
         )}
@@ -66,20 +67,20 @@ export function CartLineItem({ line, onQuantityChange, onRemove, onMoveToWishlis
               onClick={onMoveToWishlist}
               className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
             >
-              <Heart className="size-4" aria-hidden /> <span className="hidden sm:inline">Move to wishlist</span>
-              <span className="sr-only sm:hidden">Move {product.name} to wishlist</span>
+              <Heart className="size-4" aria-hidden /> <span className="hidden sm:inline">{t('Move to wishlist')}</span>
+              <span className="sr-only sm:hidden">{t('Move {name} to wishlist', { name: product.name })}</span>
             </button>
             <button
               type="button"
               onClick={onRemove}
               className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-rose-50 hover:text-rose-600"
-              aria-label={`Remove ${product.name} from cart`}
+              aria-label={t('Remove {name} from cart', { name: product.name })}
             >
-              <Trash2 className="size-4" aria-hidden /> <span className="hidden sm:inline">Remove</span>
+              <Trash2 className="size-4" aria-hidden /> <span className="hidden sm:inline">{t('Remove')}</span>
             </button>
           </div>
         </div>
-        <p className="mt-3 text-sm font-bold text-slate-900 sm:hidden">Total: {formatPrice(product.price * line.quantity)}</p>
+        <p className="mt-3 text-sm font-bold text-slate-900 sm:hidden">{t('Total: {quantity}', { quantity: formatPrice(product.price * line.quantity) })}</p>
       </div>
     </li>
   );

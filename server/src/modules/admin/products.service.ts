@@ -21,7 +21,7 @@ export async function listProducts(query: AdminProductListQuery) {
   const and: Prisma.ProductWhereInput[] = [];
   if (query.q) {
     const contains = { contains: query.q, mode: 'insensitive' as const };
-    and.push({ OR: [{ name: contains }, { slug: contains }, { variants: { some: { sku: contains } } }] });
+    and.push({ OR: [{ name: contains }, { nameKa: contains }, { slug: contains }, { variants: { some: { sku: contains } } }] });
   }
   if (query.category) {
     const tree = await loadCategoryTree();
@@ -126,6 +126,9 @@ function productFields(input: AdminProductInput, slug: string) {
     slug,
     shortDescription: input.shortDescription || null,
     description: input.description,
+    nameKa: input.nameKa || null,
+    shortDescriptionKa: input.shortDescriptionKa || null,
+    descriptionKa: input.descriptionKa || null,
     price: input.price,
     compareAtPrice: input.compareAtPrice ?? null,
     stock: input.variants.length ? input.variants.reduce((sum, v) => sum + v.stock, 0) : input.stock,

@@ -4,6 +4,7 @@ import type { ProductSummary } from '@shop/shared';
 import { catalogApi, wishlistApi } from '@/api/endpoints';
 import { getErrorMessage } from '@/api/client';
 import { qk } from '@/api/queryKeys';
+import { t } from '@/lib/i18n';
 import { selectIsAuthenticated, useAuthStore } from '@/stores/authStore';
 import { toast } from '@/stores/toastStore';
 import { useGuestWishlistStore } from '@/stores/wishlistStore';
@@ -68,8 +69,8 @@ export function useToggleWishlist() {
       return !wasSaved;
     },
     onSuccess: (added, product) => {
-      if (added) toast.success('Saved to wishlist', { description: product.name });
-      else toast.info('Removed from wishlist', { description: product.name });
+      if (added) toast.success(t('Saved to wishlist'), { description: product.name });
+      else toast.info(t('Removed from wishlist'), { description: product.name });
     },
     onError: (error) => toast.error(getErrorMessage(error)),
   });

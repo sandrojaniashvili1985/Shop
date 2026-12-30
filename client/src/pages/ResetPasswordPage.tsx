@@ -9,22 +9,23 @@ import { getErrorMessage, getErrorStatus, getFieldErrors } from '@/api/client';
 import { Button, ButtonLink } from '@/components/ui';
 import { AuthLayout, FormAlert, PasswordInput, PasswordStrengthMeter, applyServerErrors } from '@/features/auth/components';
 import { useDocumentTitle } from '@/hooks';
+import { t } from '@/lib/i18n';
 
 const backToLogin = (
   <Link to="/login" className="inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700 hover:underline">
-    <ArrowLeft className="size-4" /> Back to sign in
+    <ArrowLeft className="size-4" /> {t('Back to sign in')}
   </Link>
 );
 
 function InvalidToken({ message }: { message?: string }) {
   return (
-    <AuthLayout title="Reset link invalid" icon={<LinkIcon className="size-5.5" />} footer={backToLogin}>
+    <AuthLayout title={t('Reset link invalid')} icon={<LinkIcon className="size-5.5" />} footer={backToLogin}>
       <div className="space-y-6">
-        <FormAlert title="This link can’t be used">
-          {message ?? 'The password reset link is missing, invalid or has expired. Reset links are valid for 1 hour and can only be used once.'}
+        <FormAlert title={t('This link can’t be used')}>
+          {message ?? t('The password reset link is missing, invalid or has expired. Reset links are valid for 1 hour and can only be used once.')}
         </FormAlert>
         <ButtonLink to="/forgot-password" size="lg" fullWidth>
-          Request a new link
+          {t('Request a new link')}
         </ButtonLink>
       </div>
     </AuthLayout>
@@ -32,7 +33,7 @@ function InvalidToken({ message }: { message?: string }) {
 }
 
 export default function ResetPasswordPage() {
-  useDocumentTitle('Reset password');
+  useDocumentTitle(t('Reset password'));
   const [params] = useSearchParams();
   const token = params.get('token') ?? '';
   const mutation = useMutation({ mutationFn: (body: ResetPasswordInput) => authApi.resetPassword(body) });
@@ -59,14 +60,13 @@ export default function ResetPasswordPage() {
 
   if (mutation.isSuccess) {
     return (
-      <AuthLayout title="Password updated" icon={<CircleCheckBig className="size-5.5" />}>
+      <AuthLayout title={t('Password updated')} icon={<CircleCheckBig className="size-5.5" />}>
         <div className="space-y-6">
           <p className="text-slate-600">
-            {mutation.data.message || 'Your password has been reset.'} For your security, you’ve been signed out of all devices — sign in
-            with your new password to continue.
+            {t('Your password has been reset.')} {t('For your security, you’ve been signed out of all devices — sign in with your new password to continue.')}
           </p>
           <ButtonLink to="/login" size="lg" fullWidth>
-            Continue to sign in
+            {t('Continue to sign in')}
           </ButtonLink>
         </div>
       </AuthLayout>
@@ -75,8 +75,8 @@ export default function ResetPasswordPage() {
 
   return (
     <AuthLayout
-      title="Set a new password"
-      subtitle="Choose a strong password you haven’t used before."
+      title={t('Set a new password')}
+      subtitle={t('Choose a strong password you haven’t used before.')}
       icon={<LockKeyhole className="size-5.5" />}
       footer={backToLogin}
     >
@@ -86,23 +86,23 @@ export default function ResetPasswordPage() {
         <input type="hidden" {...register('token')} />
         <div className="space-y-2.5">
           <PasswordInput
-            label="New password"
+            label={t('New password')}
             autoComplete="new-password"
-            placeholder="Create a new password"
+            placeholder={t('Create a new password')}
             error={errors.password?.message}
             {...register('password')}
           />
           <PasswordStrengthMeter password={password} />
         </div>
         <PasswordInput
-          label="Confirm new password"
+          label={t('Confirm new password')}
           autoComplete="new-password"
-          placeholder="Repeat your new password"
+          placeholder={t('Repeat your new password')}
           error={errors.confirmPassword?.message}
           {...register('confirmPassword')}
         />
         <Button type="submit" size="lg" fullWidth loading={mutation.isPending}>
-          Reset password
+          {t('Reset password')}
         </Button>
       </form>
     </AuthLayout>

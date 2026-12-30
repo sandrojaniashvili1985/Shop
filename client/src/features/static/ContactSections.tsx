@@ -1,38 +1,39 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
-import { FREE_SHIPPING_THRESHOLD, MAX_CART_QUANTITY, RETURN_POLICY_DAYS } from '@shop/shared';
+import { FREE_SHIPPING_THRESHOLD, MAX_CART_QUANTITY, RETURN_POLICY_DAYS, STORE } from '@shop/shared';
 import { Accordion } from '@/components/ui';
 import { Reveal } from '@/features/home/Reveal';
 import { SUPPORT_EMAIL, SUPPORT_PHONE } from '@/lib/constants';
 import { formatPrice } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { STORE_ADDRESS, SUPPORT_HOURS } from './contactDetails';
 
 export function ContactInfoCards() {
   const cards = [
     {
       icon: Mail,
-      title: 'Email us',
+      title: t('Email us'),
       lines: [SUPPORT_EMAIL],
       href: `mailto:${SUPPORT_EMAIL}`,
-      note: 'Replies within 1 business day',
+      note: t('Replies within 1 business day'),
     },
     {
       icon: Phone,
-      title: 'Call us',
+      title: t('Call us'),
       lines: [SUPPORT_PHONE],
       href: `tel:${SUPPORT_PHONE.replace(/[^\d+]/g, '')}`,
-      note: 'Toll-free in the US',
+      note: t('Toll-free in the US'),
     },
     {
       icon: MapPin,
-      title: 'Visit us',
+      title: t('Visit us'),
       lines: [STORE_ADDRESS.line1, STORE_ADDRESS.line2],
       note: STORE_ADDRESS.country,
     },
     {
       icon: Clock,
-      title: 'Support hours',
+      title: t('Support hours'),
       lines: SUPPORT_HOURS.map((h) => `${h.days}: ${h.hours}`),
-      note: 'Closed on public holidays',
+      note: t('Closed on public holidays'),
     },
   ];
   return (
@@ -90,7 +91,7 @@ export function MapPanel() {
         </span>
       </div>
       <div className="absolute bottom-4 left-4 rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-card ring-1 ring-slate-200 backdrop-blur">
-        <p className="font-semibold text-slate-900">Lumen Market HQ</p>
+        <p className="font-semibold text-slate-900">{STORE.name}</p>
         <p className="text-xs text-slate-500">
           {STORE_ADDRESS.line1}, {STORE_ADDRESS.line2}
         </p>
@@ -101,28 +102,28 @@ export function MapPanel() {
 
 const FAQ = [
   {
-    q: 'How long does shipping take?',
-    a: `Standard delivery takes 3–5 business days, Express 1–2 business days, and Next-Day arrives the following business day when you order before 2pm. Standard shipping is free on orders over ${formatPrice(FREE_SHIPPING_THRESHOLD)}.`,
+    q: t('How long does shipping take?'),
+    a: t('Standard delivery takes 3–5 business days, Express 1–2 business days, and Next-Day arrives the following business day when you order before 2pm. Standard shipping is free on orders over {freeShippingThreshold}.', { freeShippingThreshold: formatPrice(FREE_SHIPPING_THRESHOLD) }),
   },
   {
-    q: 'What is your return policy?',
-    a: `You can return unused items in their original packaging within ${RETURN_POLICY_DAYS} days of delivery — return shipping is free. Refunds are processed to your original payment method within 5–7 business days.`,
+    q: t('What is your return policy?'),
+    a: t('You can return unused items in their original packaging within {returnPolicyDays} days of delivery — return shipping is free. Refunds are processed to your original payment method within 5–7 business days.', { returnPolicyDays: RETURN_POLICY_DAYS }),
   },
   {
-    q: 'Which payment methods do you accept?',
-    a: 'We accept Visa, Mastercard, American Express and Discover. All payments are processed over a secure, encrypted connection and we never store your full card number.',
+    q: t('Which payment methods do you accept?'),
+    a: t('Depending on what is available at checkout: bank card, Bank of Georgia instalments or cash on delivery. Card details are entered on the bank’s own secure page, so we never see your full card number.'),
   },
   {
-    q: 'How can I track my order?',
-    a: 'Once your order ships you’ll receive an email with tracking details. You can also follow every step from Account → Orders, including the estimated delivery date.',
+    q: t('How can I track my order?'),
+    a: t('We’ll email you when your order ships and when it’s delivered. You can also follow every step from Account → Orders, including the estimated delivery date.'),
   },
   {
-    q: 'Do your products come with a warranty?',
-    a: 'All electronics include the manufacturer’s warranty (typically 1–2 years). If anything arrives damaged or defective, contact us within 30 days and we’ll replace it free of charge.',
+    q: t('Do your products come with a warranty?'),
+    a: t('All electronics include the manufacturer’s warranty (typically 1–2 years). If anything arrives damaged or defective, contact us within 30 days and we’ll replace it free of charge.'),
   },
   {
-    q: 'Do I need an account to place an order?',
-    a: `You can browse, build a cart and save a wishlist as a guest; sign in at checkout and everything carries over. An account lets you track orders, save addresses and leave reviews. You can order up to ${MAX_CART_QUANTITY} units of each item.`,
+    q: t('Do I need an account to place an order?'),
+    a: t('No, you can order as a guest. An account lets you track orders, save addresses and leave reviews. You can order up to {maxCartQuantity} units of each item.', { maxCartQuantity: MAX_CART_QUANTITY }),
   },
 ];
 
@@ -130,11 +131,11 @@ export function FaqSection() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="scroll-mt-28">
       <Reveal className="mb-8 text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">FAQ</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">{t('FAQ')}</p>
         <h2 id="faq-title" className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
-          Frequently asked questions
+          {t('Frequently asked questions')}
         </h2>
-        <p className="mx-auto mt-2 max-w-xl text-slate-500">Quick answers to the questions we hear most often.</p>
+        <p className="mx-auto mt-2 max-w-xl text-slate-500">{t('Quick answers to the questions we hear most often.')}</p>
       </Reveal>
       <div className="mx-auto max-w-3xl rounded-3xl border border-slate-200 bg-white px-6 sm:px-8">
         {FAQ.map((item, i) => (

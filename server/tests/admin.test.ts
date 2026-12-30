@@ -1,7 +1,7 @@
 import { existsSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ORDER_STATUSES } from '@shop/shared';
+import { computeOrderTotals, ORDER_STATUSES } from '@shop/shared';
 import { prisma, resetDb } from './helpers/db';
 import { createAdmin, createProduct, createUser, seedCatalog } from './helpers/factories';
 import { api, loginAs, validCheckout } from './helpers/app';
@@ -231,7 +231,7 @@ describe('admin', () => {
     expect(stats.orders).toBe(1);
     expect(stats.ordersChange).toBe(100);
     expect(stats.customers).toBe(1);
-    expect(stats.revenue).toBeGreaterThan(100);
+    expect(stats.revenue).toBe(computeOrderTotals({ subtotal: 100 }).total);
     expect(stats.averageOrderValue).toBe(stats.revenue);
     expect(Object.keys(stats.ordersByStatus).sort()).toEqual([...ORDER_STATUSES].sort());
     expect(stats.ordersByStatus.PENDING).toBe(1);

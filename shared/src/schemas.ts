@@ -5,6 +5,7 @@ import {
   DELIVERY_METHOD_IDS,
   MAX_CART_QUANTITY,
   ORDER_STATUSES,
+  PAYMENT_METHODS,
   ROLES,
   SORT_VALUES,
 } from './constants';
@@ -80,8 +81,9 @@ export const addressSchema = z.object({
   line1: trimmed(3, 120, 'Address'),
   line2: z.string().trim().max(120).optional().or(z.literal('')),
   city: trimmed(2, 60, 'City'),
-  state: trimmed(2, 60, 'State / Region'),
-  postalCode: z.string().trim().regex(/^[A-Za-z0-9\s-]{3,10}$/, 'Enter a valid postal code'),
+  // Optional: most Georgian customers don't know their postal code.
+  state: z.string().trim().max(60),
+  postalCode: z.string().trim().regex(/^[A-Za-z0-9\s-]{3,10}$/, 'Enter a valid postal code').or(z.literal('')),
   country: trimmed(2, 60, 'Country'),
 });
 
@@ -137,46 +139,24 @@ export const wishlistMergeSchema = z.object({ productIds: z.array(z.string().min
 
 /* ---------------------------- Checkout --------------------------- */
 
-function luhnCheck(num: string) {
-  let sum = 0;
-  let shouldDouble = false;
-  for (let i = num.length - 1; i >= 0; i--) {
-    let digit = Number(num[i]);
-    if (shouldDouble) {
-      digit *= 2;
-      if (digit > 9) digit -= 9;
-    }
-    sum += digit;
-    shouldDouble = !shouldDouble;
-  }
-  return sum % 10 === 0;
-}
-
-export const paymentSchema = z.object({
-  cardName: trimmed(2, 100, 'Name on card'),
-  cardNumber: z
-    .string()
-    .transform((v) => v.replace(/\s+/g, ''))
-    .pipe(z.string().regex(/^\d{13,19}$/, 'Enter a valid card number').refine(luhnCheck, 'Card number is invalid')),
-  expiry: z
-    .string()
-    .regex(/^(0[1-9]|1[0-2])\/\d{2}$/, 'Use MM/YY format')
-    .refine((v) => {
-      const [mm, yy] = v.split('/').map(Number);
-      const expiryEnd = new Date(2000 + yy, mm, 1);
-      return expiryEnd > new Date();
-    }, 'Card has expired'),
-  cvc: z.string().regex(/^\d{3,4}$/, 'Enter a valid CVC'),
+/** What the bank's instalment calculator returns once the customer picks a plan. */
+export const installmentPlanSchema = z.object({
+  month: z.number().int().min(1).max(60),
+  discountCode: z.string().trim().min(1).max(100),
 });
 
 export const checkoutSchema = z.object({
   items: z.array(cartItemInputSchema).min(1, 'Your cart is empty').max(100),
   shippingAddress: addressSchema,
   deliveryMethod: z.enum(DELIVERY_METHOD_IDS),
-  payment: paymentSchema,
+  paymentMethod: z.enum(PAYMENT_METHODS),
+  installment: installmentPlanSchema.nullish(),
   couponCode: z.string().trim().toUpperCase().max(30).optional().or(z.literal('')),
   email: emailSchema,
   notes: z.string().trim().max(500).optional().or(z.literal('')),
+}).refine((d) => d.paymentMethod !== 'INSTALLMENT' || !!d.installment, {
+  path: ['installment'],
+  message: 'Choose an instalment plan',
 });
 
 export const couponValidateSchema = z.object({
@@ -209,6 +189,10 @@ export const adminProductSchema = z.object({
     .or(z.literal('')),
   shortDescription: z.string().trim().max(300).optional().or(z.literal('')),
   description: trimmed(10, 5000, 'Description'),
+  /** Georgian texts. When empty, the site shows the main text in both languages. */
+  nameKa: z.string().trim().max(150).optional().or(z.literal('')),
+  shortDescriptionKa: z.string().trim().max(300).optional().or(z.literal('')),
+  descriptionKa: z.string().trim().max(5000).optional().or(z.literal('')),
   price: z.number({ error: 'Price is required' }).positive('Price must be greater than 0'),
   compareAtPrice: optionalMoney,
   stock: z.number({ error: 'Stock is required' }).int().min(0),
@@ -237,6 +221,8 @@ export const adminProductSchema = z.object({
 
 export const adminCategorySchema = z.object({
   name: trimmed(2, 60, 'Name'),
+  nameKa: z.string().trim().max(60).optional().or(z.literal('')),
+  descriptionKa: z.string().trim().max(300).optional().or(z.literal('')),
   slug: z
     .string()
     .trim()
@@ -289,7 +275,7 @@ export type AddressInput = z.infer<typeof addressSchema>;
 export type SavedAddressInput = z.infer<typeof savedAddressSchema>;
 export type ReviewInput = z.infer<typeof reviewSchema>;
 export type CartItemInput = z.infer<typeof cartItemInputSchema>;
-export type PaymentInput = z.input<typeof paymentSchema>;
+export type InstallmentPlan = z.infer<typeof installmentPlanSchema>;
 export type CheckoutInput = z.input<typeof checkoutSchema>;
 export type ContactInput = z.infer<typeof contactSchema>;
 export type NewsletterInput = z.infer<typeof newsletterSchema>;

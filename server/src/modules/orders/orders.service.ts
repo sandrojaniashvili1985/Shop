@@ -1,28 +1,22 @@
 import type { OrderStatus, Prisma } from '@prisma/client';
 import { z } from 'zod';
-import { checkoutSchema, computeOrderTotals, roundMoney } from '@shop/shared';
+import { checkoutSchema, computeOrderTotals, roundMoney, type PlacedOrder } from '@shop/shared';
 import { randomAlnum } from '../../lib/crypto';
-import { AppError, badRequest, conflict, notFound, paymentDeclined } from '../../lib/errors';
+import { AppError, badRequest, conflict, notFound } from '../../lib/errors';
+import { currentLocale, localized } from '../../lib/lang';
 import { orderInclude, toMoney, toOrder, variantLabel } from '../../lib/mappers';
+import { isValidOrderToken, orderAccessToken } from '../../lib/orderAccess';
 import { paginate, paginated } from '../../lib/pagination';
 import { prisma, type Tx } from '../../lib/prisma';
 import { findApplicableCoupon } from '../coupons/coupons.service';
+import { emailAdminAboutOrder, emailOrderConfirmation, emailOrderStatus } from '../notifications/emails';
+import { paymentOptions, refreshPayment, startPayment } from '../payments/payments.service';
+import { decrementStock, restockItems } from './stock';
 
 export type CheckoutData = z.output<typeof checkoutSchema>;
 
 const TX_OPTIONS = { maxWait: 10_000, timeout: 20_000 };
 const CANCELLABLE: OrderStatus[] = ['PENDING', 'PROCESSING'];
-
-export function detectCardBrand(cardNumber: string) {
-  const n = cardNumber.replace(/\D/g, '');
-  if (n.startsWith('4')) return 'Visa';
-  const two = Number(n.slice(0, 2));
-  const four = Number(n.slice(0, 4));
-  if ((two >= 51 && two <= 55) || (four >= 2221 && four <= 2720)) return 'Mastercard';
-  if (two === 34 || two === 37) return 'Amex';
-  if (n.startsWith('6011') || n.startsWith('65')) return 'Discover';
-  return 'Card';
-}
 
 function orderNumberPrefix(date = new Date()) {
   const yy = String(date.getUTCFullYear() % 100).padStart(2, '0');
@@ -40,65 +34,15 @@ async function generateOrderNumber(tx: Tx) {
   throw new AppError(500, 'Could not generate an order number');
 }
 
-/** Keeps product.stock equal to the sum of its variants' stock (no-op for products without variants). */
-async function syncVariantStock(tx: Tx, productId: string) {
-  const agg = await tx.productVariant.aggregate({ where: { productId }, _sum: { stock: true }, _count: { _all: true } });
-  if (agg._count._all > 0) await tx.product.update({ where: { id: productId }, data: { stock: agg._sum.stock ?? 0 } });
-  return agg._count._all > 0;
-}
-
-type StockItem = { productId: string | null; variantId: string | null; quantity: number; name: string };
-
-/** Atomically decrements stock (and bumps soldCount); throws 409 if any line no longer has enough stock. */
-async function decrementStock(tx: Tx, items: StockItem[]) {
-  for (const item of items) {
-    if (!item.productId) continue;
-    const outOfStock = conflict(`Sorry, "${item.name}" no longer has enough stock`);
-    if (item.variantId) {
-      const { count } = await tx.productVariant.updateMany({
-        where: { id: item.variantId, productId: item.productId, stock: { gte: item.quantity } },
-        data: { stock: { decrement: item.quantity } },
-      });
-      if (count === 0) throw outOfStock;
-      await syncVariantStock(tx, item.productId);
-      await tx.product.update({ where: { id: item.productId }, data: { soldCount: { increment: item.quantity } } });
-    } else {
-      const { count } = await tx.product.updateMany({
-        where: { id: item.productId, stock: { gte: item.quantity } },
-        data: { stock: { decrement: item.quantity }, soldCount: { increment: item.quantity } },
-      });
-      if (count === 0) throw outOfStock;
-    }
-  }
-}
-
-/** Returns ordered quantities to stock and reverses soldCount. */
-export async function restockItems(tx: Tx, items: StockItem[]) {
-  for (const item of items) {
-    if (!item.productId) continue;
-    const product = await tx.product.findUnique({ where: { id: item.productId }, select: { soldCount: true } });
-    if (!product) continue;
-    if (item.variantId) {
-      await tx.productVariant.updateMany({
-        where: { id: item.variantId, productId: item.productId },
-        data: { stock: { increment: item.quantity } },
-      });
-    }
-    const hasVariants = await syncVariantStock(tx, item.productId);
-    await tx.product.update({
-      where: { id: item.productId },
-      data: {
-        ...(!hasVariants && { stock: { increment: item.quantity } }),
-        soldCount: Math.max(0, product.soldCount - item.quantity),
-      },
-    });
-  }
-}
-
 const orderItemsForStock = (items: { productId: string | null; variantId: string | null; quantity: number; name: string }[]) =>
   items.map((i) => ({ productId: i.productId, variantId: i.variantId, quantity: i.quantity, name: i.name }));
 
-export async function createOrder(userId: string, input: CheckoutData) {
+/** `userId` is null for guests. Online orders reserve their stock now and are confirmed once the bank reports the payment. */
+export async function createOrder(userId: string | null, input: CheckoutData): Promise<PlacedOrder> {
+  if (!paymentOptions().methods.includes(input.paymentMethod)) {
+    throw badRequest('This payment method is not available', { paymentMethod: ['This payment method is not available'] });
+  }
+  const online = input.paymentMethod !== 'COD';
   const combined = new Map<string, { productId: string; variantId: string | null; quantity: number }>();
   for (const item of input.items) {
     const key = `${item.productId}:${item.variantId ?? ''}`;
@@ -108,7 +52,7 @@ export async function createOrder(userId: string, input: CheckoutData) {
   }
   const lines = [...combined.values()];
 
-  return prisma.$transaction(async (tx) => {
+  let order = await prisma.$transaction(async (tx) => {
     const products = await tx.product.findMany({
       where: { id: { in: lines.map((l) => l.productId) } },
       include: { images: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], take: 1 }, variants: true },
@@ -127,7 +71,8 @@ export async function createOrder(userId: string, input: CheckoutData) {
         if (!variant) throw conflict(`The selected option for "${product.name}" is no longer available`);
       }
       const label = variantLabel(variant);
-      const displayName = label ? `${product.name} (${label})` : product.name;
+      const name = localized(product.name, product.nameKa);
+      const displayName = label ? `${name} (${label})` : name;
       const available = variant ? variant.stock : product.stock;
       if (available < line.quantity) {
         throw conflict(
@@ -141,7 +86,7 @@ export async function createOrder(userId: string, input: CheckoutData) {
         productId: product.id,
         variantId: variant?.id ?? null,
         productSlug: product.slug,
-        name: product.name,
+        name,
         displayName,
         image: product.images[0]?.url ?? '',
         variantLabel: label,
@@ -169,17 +114,13 @@ export async function createOrder(userId: string, input: CheckoutData) {
 
     const totals = computeOrderTotals({ subtotal, discount, deliveryMethod: input.deliveryMethod });
 
-    // Mock payment gateway: cards ending in 0002 are always declined.
-    const cardNumber = input.payment.cardNumber;
-    if (cardNumber.endsWith('0002')) throw paymentDeclined('Your card was declined');
-
     await decrementStock(
       tx,
       priced.map((i) => ({ productId: i.productId, variantId: i.variantId, quantity: i.quantity, name: i.displayName })),
     );
 
     const address = input.shippingAddress;
-    const order = await tx.order.create({
+    const created = await tx.order.create({
       data: {
         orderNumber: await generateOrderNumber(tx),
         userId,
@@ -192,8 +133,9 @@ export async function createOrder(userId: string, input: CheckoutData) {
         couponId,
         couponCode,
         deliveryMethod: input.deliveryMethod,
-        paymentLast4: cardNumber.slice(-4),
-        paymentBrand: detectCardBrand(cardNumber),
+        paymentMethod: input.paymentMethod,
+        installmentMonths: input.installment?.month ?? null,
+        locale: currentLocale(),
         notes: input.notes || null,
         shippingAddress: {
           fullName: address.fullName,
@@ -221,12 +163,23 @@ export async function createOrder(userId: string, input: CheckoutData) {
       include: orderInclude,
     });
 
-    await tx.cartItem.deleteMany({
-      where: { userId, OR: priced.map((i) => ({ productId: i.productId, variantId: i.variantId })) },
-    });
+    // An online order keeps the cart until it is paid, so a declined payment can simply be tried again.
+    if (userId && !online) {
+      await tx.cartItem.deleteMany({
+        where: { userId, OR: priced.map((i) => ({ productId: i.productId, variantId: i.variantId })) },
+      });
+    }
 
-    return toOrder(order);
+    return created;
   }, TX_OPTIONS);
+
+  if (online) {
+    order = await startPayment(order, input.paymentMethod === 'INSTALLMENT' ? (input.installment ?? null) : null);
+  } else {
+    emailOrderConfirmation(order);
+    emailAdminAboutOrder(order);
+  }
+  return { ...toOrder(order), redirectUrl: online ? order.paymentUrl : null, accessToken: orderAccessToken(order.id) };
 }
 
 export async function listOrders(userId: string, page: number, limit: number) {
@@ -243,18 +196,24 @@ export async function listOrders(userId: string, page: number, limit: number) {
   return paginated(records.map((o) => toOrder(o)), total, page, limit);
 }
 
-export async function getOrder(user: { id: string; role: string }, id: string) {
+/** Visible to its owner, to administrators, and to anyone holding the order's own link. */
+export async function getOrder(user: { id: string; role: string } | undefined, id: string, token?: unknown) {
   const order = await prisma.order.findUnique({ where: { id }, include: orderInclude });
-  if (!order || (order.userId !== user.id && user.role !== 'ADMIN')) throw notFound('Order not found');
-  return toOrder(order, { withCustomer: user.role === 'ADMIN' && order.userId !== user.id });
+  const isOwner = !!user && order?.userId === user.id;
+  const isAdmin = user?.role === 'ADMIN';
+  if (!order || !(isOwner || isAdmin || isValidOrderToken(id, token))) throw notFound('Order not found');
+  return toOrder(await refreshPayment(order), { withCustomer: isAdmin && !isOwner });
 }
 
 export async function cancelOrder(userId: string, id: string) {
   return prisma.$transaction(async (tx) => {
     const order = await tx.order.findFirst({ where: { id, userId }, include: { items: true } });
     if (!order) throw notFound('Order not found');
+    if (order.paymentStatus === 'PAID') {
+      throw badRequest('This order has already been paid. Please contact us to cancel it and get a refund.', undefined, 'ALREADY_PAID');
+    }
     const { count } = await tx.order.updateMany({
-      where: { id, status: { in: CANCELLABLE } },
+      where: { id, status: { in: CANCELLABLE }, paymentStatus: { not: 'PAID' } },
       data: { status: 'CANCELLED' },
     });
     if (count === 0) throw badRequest('Only pending or processing orders can be cancelled', undefined, 'NOT_CANCELLABLE');
@@ -265,17 +224,28 @@ export async function cancelOrder(userId: string, id: string) {
 
 /** Admin status change. Cancelling restocks; re-opening a cancelled order takes the stock again (409 if unavailable). */
 export async function updateOrderStatus(id: string, status: OrderStatus) {
-  return prisma.$transaction(async (tx) => {
+  let changed = false;
+  const updated = await prisma.$transaction(async (tx) => {
     const order = await tx.order.findUnique({ where: { id }, include: { items: true } });
     if (!order) throw notFound('Order not found');
     if (order.status !== status) {
-      const { count } = await tx.order.updateMany({ where: { id, status: order.status }, data: { status } });
+      const unpaidOnline = order.paymentMethod !== 'COD' && (order.paymentStatus === 'PENDING' || order.paymentStatus === 'FAILED');
+      if (unpaidOnline && status !== 'CANCELLED') throw badRequest('This order has not been paid yet', undefined, 'NOT_PAID');
+      changed = true;
+      // The courier collects the money on delivery.
+      const collected = order.paymentMethod === 'COD' && status === 'DELIVERED' && order.paymentStatus === 'PENDING';
+      const { count } = await tx.order.updateMany({
+        where: { id, status: order.status },
+        data: { status, ...(collected && { paymentStatus: 'PAID', paidAt: new Date() }) },
+      });
       if (count === 0) throw conflict('The order was modified concurrently, please retry');
       if (status === 'CANCELLED') await restockItems(tx, orderItemsForStock(order.items));
       else if (order.status === 'CANCELLED') await decrementStock(tx, orderItemsForStock(order.items));
     }
-    return toOrder(await tx.order.findUniqueOrThrow({ where: { id }, include: orderInclude }), { withCustomer: true });
+    return tx.order.findUniqueOrThrow({ where: { id }, include: orderInclude });
   }, TX_OPTIONS);
+  if (changed) emailOrderStatus(updated);
+  return toOrder(updated, { withCustomer: true });
 }
 
 export async function adminListOrders(params: {

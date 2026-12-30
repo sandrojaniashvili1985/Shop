@@ -3,6 +3,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { Button, Spinner } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { formatPrice } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import type { CouponState } from '../useCoupon';
 
 export function CouponForm({ state, className, hint = true }: { state: CouponState; className?: string; hint?: boolean }) {
@@ -27,7 +28,7 @@ export function CouponForm({ state, className, hint = true }: { state: CouponSta
           <div className="min-w-0">
             <p className="text-sm font-bold tracking-wide text-emerald-800">{state.code}</p>
             <p className="truncate text-xs text-emerald-700">
-              {state.coupon ? `${state.coupon.description} · −${formatPrice(state.coupon.discount)}` : 'Checking coupon…'}
+              {state.coupon ? `${state.coupon.description} · −${formatPrice(state.coupon.discount)}` : t('Checking coupon…')}
             </p>
           </div>
         </div>
@@ -35,7 +36,7 @@ export function CouponForm({ state, className, hint = true }: { state: CouponSta
           type="button"
           onClick={state.remove}
           className="rounded-lg p-1.5 text-emerald-700 transition-colors hover:bg-emerald-100 hover:text-emerald-900"
-          aria-label={`Remove coupon ${state.code}`}
+          aria-label={t('Remove coupon {code}', { code: state.code })}
         >
           <X className="size-4" />
         </button>
@@ -46,7 +47,7 @@ export function CouponForm({ state, className, hint = true }: { state: CouponSta
   return (
     <form onSubmit={onSubmit} className={className} noValidate>
       <label htmlFor={inputId} className="mb-1.5 block text-sm font-medium text-slate-700">
-        Promo code
+        {t('Promo code')}
       </label>
       <div className="flex gap-2">
         <div className="relative flex-1">
@@ -58,7 +59,7 @@ export function CouponForm({ state, className, hint = true }: { state: CouponSta
               setValue(e.target.value.toUpperCase());
               if (state.applyError) state.resetApplyError();
             }}
-            placeholder="Enter code"
+            placeholder={t('Enter code')}
             autoComplete="off"
             maxLength={30}
             aria-invalid={!!state.applyError || undefined}
@@ -72,7 +73,7 @@ export function CouponForm({ state, className, hint = true }: { state: CouponSta
           />
         </div>
         <Button type="submit" variant="dark" loading={state.isApplying} disabled={!value.trim()}>
-          Apply
+          {t('Apply')}
         </Button>
       </div>
       {state.applyError ? (
@@ -80,7 +81,7 @@ export function CouponForm({ state, className, hint = true }: { state: CouponSta
           {state.applyError}
         </p>
       ) : (
-        hint && <p className="mt-1.5 text-xs text-slate-500">Try WELCOME10 for 10% off your order.</p>
+        hint && <p className="mt-1.5 text-xs text-slate-500">{t('Try WELCOME10 for 10% off your order.')}</p>
       )}
     </form>
   );

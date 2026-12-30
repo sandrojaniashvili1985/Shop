@@ -1,6 +1,7 @@
 import type { Category as CategoryRecord } from '@prisma/client';
 import type { Category } from '@shop/shared';
 import { notFound } from '../../lib/errors';
+import { localized } from '../../lib/lang';
 import { toCategory } from '../../lib/mappers';
 import { prisma } from '../../lib/prisma';
 
@@ -82,6 +83,6 @@ export async function resolveCategory(slug: string, tree?: CategoryTree) {
   if (!record) throw notFound('Category not found');
   const counts = await activeProductCounts();
   const node = buildNode(t, counts, record);
-  const breadcrumbs = ancestors(t, record.id).map((c) => ({ name: c.name, slug: c.slug }));
+  const breadcrumbs = ancestors(t, record.id).map((c) => ({ name: localized(c.name, c.nameKa), slug: c.slug }));
   return { ...node, breadcrumbs };
 }

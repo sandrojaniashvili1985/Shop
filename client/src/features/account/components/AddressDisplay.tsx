@@ -21,7 +21,7 @@ export function AddressDisplay({ address, className, showPhone = true }: { addre
         {address.line2 ? `, ${address.line2}` : ''}
       </span>
       <span className="block">
-        {address.city}, {address.state} {address.postalCode}
+        {[address.city, address.state, address.postalCode].filter(Boolean).join(', ')}
       </span>
       <span className="block">{address.country}</span>
       {showPhone && address.phone && (

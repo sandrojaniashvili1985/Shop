@@ -4,9 +4,10 @@ import { Link, useNavigate } from 'react-router';
 import { ButtonLink, Skeleton } from '@/components/ui';
 import { useCategories } from '@/features/catalog/hooks';
 import { useDocumentTitle } from '@/hooks';
+import { t, tx } from '@/lib/i18n';
 
 export default function NotFoundPage() {
-  useDocumentTitle('Page not found');
+  useDocumentTitle(t('Page not found'));
   const navigate = useNavigate();
   const [term, setTerm] = useState('');
   const { data: categories, isPending } = useCategories();
@@ -22,16 +23,16 @@ export default function NotFoundPage() {
   return (
     <div className="container-page flex flex-col items-center py-16 text-center sm:py-24">
       <img src="/images/banners/not-found.svg" alt="" className="h-48 w-auto animate-scale-in sm:h-60" />
-      <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-brand-600">Error 404</p>
-      <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">This page has wandered off</h1>
+      <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-brand-600">{t('Error 404')}</p>
+      <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{t('This page has wandered off')}</h1>
       <p className="mt-3 max-w-md text-slate-500">
-        The page you’re looking for doesn’t exist or has been moved. Try a search, or pick up from one of these popular spots.
+        {t('The page you’re looking for doesn’t exist or has been moved. Try a search, or pick up from one of these popular spots.')}
       </p>
 
       <form onSubmit={onSubmit} role="search" className="mt-8 w-full max-w-md">
         <div className="flex gap-2 rounded-2xl bg-white p-1.5 ring-1 ring-slate-200 focus-within:ring-2 focus-within:ring-brand-500">
           <label htmlFor="nf-search" className="sr-only">
-            Search products
+            {t('Search products')}
           </label>
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
@@ -40,33 +41,32 @@ export default function NotFoundPage() {
               type="search"
               value={term}
               onChange={(e) => setTerm(e.target.value)}
-              placeholder="Search products, brands…"
+              placeholder={t('Search products, brands…')}
               className="h-11 w-full rounded-xl bg-transparent pl-9 pr-3 text-sm focus:outline-none"
             />
           </div>
           <button type="submit" className="h-11 shrink-0 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white hover:bg-brand-600">
-            Search
+            {t('Search')}
           </button>
         </div>
         <p className="mt-2 text-xs text-slate-500">
-          Or{' '}
-          <Link to="/shop" className="font-medium text-brand-600 hover:underline">
-            browse the full shop
-          </Link>
+          {tx('Or {link}', { link: <Link to="/shop" className="font-medium text-brand-600 hover:underline">
+            {t('browse the full shop')}
+          </Link> })}
         </p>
       </form>
 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <ButtonLink to="/" variant="outline">
-          <Home className="size-4" /> Go home
+          <Home className="size-4" /> {t('Go home')}
         </ButtonLink>
         <ButtonLink to="/shop">
-          <ShoppingBag className="size-4" /> Continue shopping
+          <ShoppingBag className="size-4" /> {t('Continue shopping')}
         </ButtonLink>
       </div>
 
       <div className="mt-14 w-full max-w-3xl">
-        <p className="text-sm font-semibold text-slate-900">Popular categories</p>
+        <p className="text-sm font-semibold text-slate-900">{t('Popular categories')}</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           {isPending
             ? Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="h-9 w-24 rounded-full" />)

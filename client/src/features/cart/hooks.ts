@@ -4,6 +4,7 @@ import { roundMoney, type CartLine, type ProductSummary, type ProductVariant } f
 import { cartApi } from '@/api/endpoints';
 import { getErrorMessage } from '@/api/client';
 import { qk } from '@/api/queryKeys';
+import { t } from '@/lib/i18n';
 import { selectIsAuthenticated, useAuthStore } from '@/stores/authStore';
 import { guestLineId, useGuestCartStore } from '@/stores/cartStore';
 import { toast } from '@/stores/toastStore';
@@ -78,9 +79,9 @@ export function useCartActions() {
       return input;
     },
     onSuccess: ({ product, quantity }) => {
-      toast.success('Added to cart', {
+      toast.success(t('Added to cart'), {
         description: `${quantity} × ${product.name}`,
-        action: { label: 'View cart', onClick: openCart },
+        action: { label: t('View cart'), onClick: openCart },
       });
     },
     onError,

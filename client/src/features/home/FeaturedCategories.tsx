@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import type { Category } from '@shop/shared';
 import { Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 import { Reveal } from './Reveal';
 
 export function FeaturedCategoriesSkeleton() {
@@ -41,7 +42,7 @@ export function FeaturedCategories({ categories }: { categories: Category[] }) {
               <div className="relative flex items-end justify-between gap-2 p-4 text-white sm:p-5">
                 <div>
                   <h3 className="text-lg font-semibold leading-tight">{c.name}</h3>
-                  {c.productCount !== undefined && <p className="mt-0.5 text-xs text-white/75">{c.productCount} products</p>}
+                  {c.productCount !== undefined && <p className="mt-0.5 text-xs text-white/75">{t('{productCount} products', { productCount: c.productCount })}</p>}
                 </div>
                 <span className="flex size-9 shrink-0 translate-y-1 items-center justify-center rounded-full bg-white text-slate-900 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   <ArrowUpRight className="size-4" />
@@ -54,7 +55,7 @@ export function FeaturedCategories({ categories }: { categories: Category[] }) {
 
       {subcategories.length > 0 && (
         <Reveal delay={200} className="mt-8">
-          <p className="mb-3 text-sm font-semibold text-slate-900">Popular right now</p>
+          <p className="mb-3 text-sm font-semibold text-slate-900">{t('Popular right now')}</p>
           <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
             {subcategories.map((s) => (
               <Link

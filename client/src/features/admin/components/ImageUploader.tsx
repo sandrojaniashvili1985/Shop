@@ -2,6 +2,8 @@ import { ChevronLeft, ChevronRight, ImagePlus, Link2, Trash2, Upload, X } from '
 import { useEffect, useId, useRef, useState, type DragEvent } from 'react';
 import { Button, Spinner } from '@/components/ui';
 import { cn } from '@/lib/cn';
+import { pluralize } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { toast } from '@/stores/toastStore';
 import { useUploadImage } from '../hooks';
 
@@ -15,8 +17,8 @@ function isValidImageUrl(value: string) {
 function validateFiles(files: File[]) {
   const valid: File[] = [];
   for (const file of files) {
-    if (!ACCEPTED.includes(file.type)) toast.error(`“${file.name}” is not a supported image`, { description: 'Use JPG, PNG, WebP or GIF.' });
-    else if (file.size > MAX_BYTES) toast.error(`“${file.name}” is too large`, { description: 'Images must be 5 MB or smaller.' });
+    if (!ACCEPTED.includes(file.type)) toast.error(t('“{name}” is not a supported image', { name: file.name }), { description: t('Use JPG, PNG, WebP or GIF.') });
+    else if (file.size > MAX_BYTES) toast.error(t('“{name}” is too large', { name: file.name }), { description: t('Images must be 5 MB or smaller.') });
     else valid.push(file);
   }
   return valid;
@@ -38,7 +40,7 @@ function UrlAdder({ onAdd, disabled }: { onAdd: (url: string) => void; disabled?
     const value = url.trim();
     if (!value) return;
     if (!isValidImageUrl(value)) {
-      setError('Enter an absolute URL (https://…) or a path starting with /');
+      setError(t('Enter an absolute URL (https://…) or a path starting with /'));
       return;
     }
     onAdd(value);
@@ -48,7 +50,7 @@ function UrlAdder({ onAdd, disabled }: { onAdd: (url: string) => void; disabled?
   return (
     <div>
       <label htmlFor={id} className="sr-only">
-        Image URL
+        {t('Image URL')}
       </label>
       <div className="flex gap-2">
         <div className="relative flex-1">
@@ -69,13 +71,13 @@ function UrlAdder({ onAdd, disabled }: { onAdd: (url: string) => void; disabled?
                 add();
               }
             }}
-            placeholder="Paste image URL, e.g. /images/products/…"
+            placeholder={t('Paste image URL, e.g. /images/products/…')}
             aria-invalid={!!error || undefined}
             className="h-10 w-full rounded-xl border border-slate-300 bg-white pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 disabled:bg-slate-50"
           />
         </div>
         <Button variant="outline" size="sm" className="h-10" onClick={add} disabled={disabled || !url.trim()}>
-          Add
+          {t('Add')}
         </Button>
       </div>
       {error && <p className="mt-1 text-xs font-medium text-rose-600">{error}</p>}
@@ -138,7 +140,7 @@ export function ImageUploader({ value, onChange, max = 10, error }: ImageUploade
     if (!list?.length) return;
     let files = validateFiles(Array.from(list));
     if (files.length > remaining) {
-      toast.warning(`You can add ${remaining} more image${remaining === 1 ? '' : 's'}`, { description: `Products can have up to ${max} images.` });
+      toast.warning(t('You can add {count} more', { count: pluralize(remaining, 'image') }), { description: t('Products can have up to {max} images.', { max }) });
       files = files.slice(0, Math.max(0, remaining));
     }
     if (files.length) void start(files);
@@ -160,11 +162,11 @@ export function ImageUploader({ value, onChange, max = 10, error }: ImageUploade
 
   const addUrl = (url: string) => {
     if (remaining <= 0) {
-      toast.warning(`Products can have up to ${max} images`);
+      toast.warning(t('Products can have up to {max} images', { max }));
       return;
     }
     if (value.includes(url)) {
-      toast.info('This image is already added');
+      toast.info(t('This image is already added'));
       return;
     }
     onChange([...value, url]);
@@ -190,18 +192,18 @@ export function ImageUploader({ value, onChange, max = 10, error }: ImageUploade
           <ImagePlus className="size-5" aria-hidden />
         </span>
         <p className="text-sm font-medium text-slate-900">
-          Drag & drop images here, or{' '}
+          {t('Drag & drop images here, or')} 
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
             disabled={remaining <= 0}
             className="font-semibold text-brand-600 underline-offset-4 hover:underline disabled:text-slate-400"
           >
-            browse files
+            {t('browse files')}
           </button>
         </p>
         <p className="mt-1 text-xs text-slate-500">
-          JPG, PNG, WebP or GIF up to 5 MB · {value.length}/{max} images
+          {t('JPG, PNG, WebP or GIF up to 5 MB · {value}/{max} images', { value: value.length, max })}
         </p>
         <input
           ref={fileInput}
@@ -211,7 +213,7 @@ export function ImageUploader({ value, onChange, max = 10, error }: ImageUploade
           multiple
           className="sr-only"
           tabIndex={-1}
-          aria-label="Upload images"
+          aria-label={t('Upload images')}
           onChange={(e) => {
             handleFiles(e.target.files);
             e.target.value = '';
@@ -228,7 +230,7 @@ export function ImageUploader({ value, onChange, max = 10, error }: ImageUploade
       )}
 
       {(value.length > 0 || pending.length > 0) && (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5" aria-label="Product images">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5" aria-label={t('Product images')}>
           {value.map((url, i) => (
             <li
               key={`${url}-${i}`}
@@ -237,9 +239,9 @@ export function ImageUploader({ value, onChange, max = 10, error }: ImageUploade
                 i === 0 ? 'border-brand-300 ring-2 ring-brand-100' : 'border-slate-200',
               )}
             >
-              <img src={url} alt={`Product image ${i + 1}`} className="size-full object-cover" />
+              <img src={url} alt={t('Product image {i}', { i: i + 1 })} className="size-full object-cover" />
               {i === 0 && (
-                <span className="absolute left-2 top-2 rounded-full bg-slate-900/85 px-2 py-0.5 text-[11px] font-semibold text-white">Cover</span>
+                <span className="absolute left-2 top-2 rounded-full bg-slate-900/85 px-2 py-0.5 text-[11px] font-semibold text-white">{t('Cover')}</span>
               )}
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 bg-gradient-to-t from-slate-900/70 to-transparent p-1.5 pt-6 opacity-100 transition-opacity md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
                 <div className="flex gap-1">
@@ -248,7 +250,7 @@ export function ImageUploader({ value, onChange, max = 10, error }: ImageUploade
                     onClick={() => move(i, i - 1)}
                     disabled={i === 0}
                     className="rounded-lg bg-white/90 p-1.5 text-slate-700 hover:bg-white disabled:opacity-40"
-                    aria-label={`Move image ${i + 1} left`}
+                    aria-label={t('Move image {i} left', { i: i + 1 })}
                   >
                     <ChevronLeft className="size-4" />
                   </button>
@@ -257,7 +259,7 @@ export function ImageUploader({ value, onChange, max = 10, error }: ImageUploade
                     onClick={() => move(i, i + 1)}
                     disabled={i === value.length - 1}
                     className="rounded-lg bg-white/90 p-1.5 text-slate-700 hover:bg-white disabled:opacity-40"
-                    aria-label={`Move image ${i + 1} right`}
+                    aria-label={t('Move image {i} right', { i: i + 1 })}
                   >
                     <ChevronRight className="size-4" />
                   </button>
@@ -266,7 +268,7 @@ export function ImageUploader({ value, onChange, max = 10, error }: ImageUploade
                   type="button"
                   onClick={() => onChange(value.filter((_, idx) => idx !== i))}
                   className="rounded-lg bg-white/90 p-1.5 text-rose-600 hover:bg-white"
-                  aria-label={`Remove image ${i + 1}`}
+                  aria-label={t('Remove image {i}', { i: i + 1 })}
                 >
                   <Trash2 className="size-4" />
                 </button>
@@ -277,8 +279,8 @@ export function ImageUploader({ value, onChange, max = 10, error }: ImageUploade
             <li key={p.id} className="relative aspect-square overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
               <img src={p.preview} alt="" className="size-full object-cover opacity-40 blur-[1px]" />
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-brand-700">
-                <Spinner className="size-6" label={`Uploading ${p.name}`} />
-                <span className="text-xs font-semibold">{i === 0 ? 'Uploading…' : 'Queued'}</span>
+                <Spinner className="size-6" label={t('Uploading {name}', { name: p.name })} />
+                <span className="text-xs font-semibold">{i === 0 ? t('Uploading…') : t('Queued')}</span>
               </div>
             </li>
           ))}
@@ -306,7 +308,7 @@ export function SingleImageField({ value, onChange, label, error }: { value: str
           )}
           {uploading && (
             <div className="absolute inset-0 flex items-center justify-center bg-white/80 text-brand-600">
-              <Spinner className="size-5" label="Uploading image" />
+              <Spinner className="size-5" label={t('Uploading image')} />
             </div>
           )}
           {value && !uploading && (
@@ -314,7 +316,7 @@ export function SingleImageField({ value, onChange, label, error }: { value: str
               type="button"
               onClick={() => onChange('')}
               className="absolute right-1 top-1 rounded-md bg-white/90 p-0.5 text-slate-600 shadow-sm hover:text-rose-600"
-              aria-label="Remove image"
+              aria-label={t('Remove image')}
             >
               <X className="size-3.5" />
             </button>
@@ -328,7 +330,7 @@ export function SingleImageField({ value, onChange, label, error }: { value: str
             loading={uploading}
             onClick={() => fileInput.current?.click()}
           >
-            {uploading ? 'Uploading…' : 'Upload image'}
+            {uploading ? t('Uploading…') : t('Upload image')}
           </Button>
           <input
             ref={fileInput}
@@ -336,7 +338,7 @@ export function SingleImageField({ value, onChange, label, error }: { value: str
             accept={ACCEPTED.join(',')}
             className="sr-only"
             tabIndex={-1}
-            aria-label={`Upload ${label.toLowerCase()}`}
+            aria-label={t('Upload {label}', { label })}
             onChange={(e) => {
               const files = validateFiles(Array.from(e.target.files ?? [])).slice(0, 1);
               e.target.value = '';

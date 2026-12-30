@@ -12,10 +12,12 @@ import {
   userRoleUpdateSchema,
 } from '@shop/shared';
 import { badRequest } from '../../lib/errors';
+import { untranslatedMiddleware } from '../../lib/lang';
 import { authenticate, requireRole, userId } from '../../middleware/auth';
 import { imageUpload } from '../../middleware/upload';
 import { validate } from '../../middleware/validate';
 import * as orders from '../orders/orders.service';
+import { refundOrder } from '../payments/payments.service';
 import * as catalog from './catalog.service';
 import * as management from './management.service';
 import * as products from './products.service';
@@ -23,7 +25,7 @@ import { getStats } from './stats.service';
 
 export const adminRouter = Router();
 
-adminRouter.use(authenticate, requireRole('ADMIN'));
+adminRouter.use(authenticate, requireRole('ADMIN'), untranslatedMiddleware);
 
 const blankToUndefined = (v: unknown) => (v === '' ? undefined : v);
 const optionalEnum = <T extends readonly [string, ...string[]]>(values: T) =>
@@ -129,6 +131,10 @@ adminRouter.get('/orders/:id', async (req, res) => {
 
 adminRouter.patch('/orders/:id/status', validate({ body: orderStatusUpdateSchema }), async (req, res) => {
   res.json(await orders.updateOrderStatus(req.params.id, req.body.status));
+});
+
+adminRouter.post('/orders/:id/refund', async (req, res) => {
+  res.json(await refundOrder(req.params.id));
 });
 
 /* ------------------------------ Users ----------------------------- */

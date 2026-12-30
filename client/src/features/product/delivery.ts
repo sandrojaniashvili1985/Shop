@@ -1,6 +1,6 @@
 import { DELIVERY_METHODS } from '@shop/shared';
-
-const dayFormatter = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+import { formatDay } from '@/lib/format';
+import { t } from '@/lib/i18n';
 
 export function addBusinessDays(from: Date, days: number) {
   const date = new Date(from);
@@ -19,7 +19,7 @@ export function deliveryEstimates(from = new Date()) {
     const earliest = addBusinessDays(from, m.minDays);
     const latest = addBusinessDays(from, m.maxDays);
     const window =
-      m.minDays === m.maxDays ? dayFormatter.format(earliest) : `${dayFormatter.format(earliest)} – ${dayFormatter.format(latest)}`;
-    return { ...m, window };
+      m.minDays === m.maxDays ? formatDay(earliest) : `${formatDay(earliest)} – ${formatDay(latest)}`;
+    return { ...m, label: t(m.label), description: t(m.description), window };
   });
 }

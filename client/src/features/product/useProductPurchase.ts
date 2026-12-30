@@ -3,7 +3,14 @@ import { useNavigate } from 'react-router';
 import type { ProductDetail } from '@shop/shared';
 import { useCartActions } from '@/features/cart/hooks';
 import { useToggleWishlist } from '@/features/wishlist/hooks';
+import { t } from '@/lib/i18n';
 import { useVariantSelection } from './useVariantSelection';
+
+const MISSING_OPTION: Record<string, string> = {
+  color: t('Please select a color to continue.'),
+  size: t('Please select a size to continue.'),
+  'color+size': t('Please select a color and a size to continue.'),
+};
 
 /** All purchase-related state for the product page (variant, quantity, cart & wishlist actions). */
 export function useProductPurchase(product: ProductDetail) {
@@ -18,7 +25,7 @@ export function useProductPurchase(product: ProductDetail) {
   const quantity = Math.min(rawQuantity, selection.maxQuantity);
   const outOfStock = selection.stock <= 0;
   const selectionError =
-    attempted && !selection.isComplete ? `Please select a ${selection.missing.join(' and ')} to continue.` : null;
+    attempted && !selection.isComplete ? MISSING_OPTION[selection.missing.join('+')] : null;
 
   const submit = async (action: 'cart' | 'buy') => {
     setAttempted(true);

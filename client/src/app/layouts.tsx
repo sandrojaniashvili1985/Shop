@@ -7,6 +7,7 @@ import { MobileMenu } from '@/components/layout/MobileMenu';
 import { Navbar } from '@/components/layout/Navbar';
 import { Button, ButtonLink, PageLoader, Toaster } from '@/components/ui';
 import { useAuthBootstrap } from '@/features/auth/hooks';
+import { t } from '@/lib/i18n';
 import { useAuthStore } from '@/stores/authStore';
 
 export function AppShell() {
@@ -40,7 +41,7 @@ export function StoreLayout() {
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="sr-only z-[100] rounded-lg bg-white px-4 py-2 font-semibold focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:shadow-pop">
-        Skip to content
+        {t('Skip to content')}
       </a>
       <Navbar />
       <main id="main" className="flex-1">
@@ -56,6 +57,11 @@ export function StoreLayout() {
       <MobileMenu />
     </div>
   );
+}
+
+/** Open to guests, but only once we know whether the visitor is signed in. */
+export function AuthReady() {
+  return useAuthStore((s) => s.status) === 'loading' ? <PageLoader /> : <Outlet />;
 }
 
 export function RequireAuth({ admin = false }: { admin?: boolean }) {
@@ -86,20 +92,20 @@ export function RouteErrorBoundary() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
       <img src={is404 ? '/images/banners/not-found.svg' : '/images/banners/no-results.svg'} alt="" className="mb-8 h-48" />
-      <h1 className="text-3xl font-bold text-slate-900">{is404 ? 'Page not found' : 'Something went wrong'}</h1>
+      <h1 className="text-3xl font-bold text-slate-900">{is404 ? t('Page not found') : t('Something went wrong')}</h1>
       <p className="mt-3 max-w-md text-slate-500">
-        {is404 ? 'The page you’re looking for doesn’t exist or has been moved.' : 'An unexpected error occurred. Please refresh the page or head back home.'}
+        {is404 ? t('The page you’re looking for doesn’t exist or has been moved.') : t('An unexpected error occurred. Please refresh the page or head back home.')}
       </p>
       <div className="mt-8 flex gap-3">
         <Button variant="outline" leftIcon={<RefreshCw className="size-4" />} onClick={() => window.location.reload()}>
-          Reload
+          {t('Reload')}
         </Button>
         <ButtonLink to="/" reloadDocument>
-          <Home className="size-4" /> Go home
+          <Home className="size-4" /> {t('Go home')}
         </ButtonLink>
       </div>
       <Link to="/contact" reloadDocument className="mt-6 text-sm text-slate-500 underline-offset-4 hover:underline">
-        Contact support
+        {t('Contact support')}
       </Link>
     </div>
   );

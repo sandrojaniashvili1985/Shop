@@ -2,6 +2,7 @@ import { X } from 'lucide-react';
 import type { ProductFacets } from '@shop/shared';
 import { useBrands } from './hooks';
 import { formatPrice } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import type { ListingMode, ProductFiltersApi } from './useProductFilters';
 
 interface Chip {
@@ -25,32 +26,32 @@ export function ActiveFilters({ mode, api, facets }: { mode: ListingMode; api: P
       filters.minPrice !== undefined && filters.maxPrice !== undefined
         ? `${formatPrice(filters.minPrice)} – ${formatPrice(filters.maxPrice)}`
         : filters.minPrice !== undefined
-          ? `From ${formatPrice(filters.minPrice)}`
-          : `Up to ${formatPrice(filters.maxPrice!)}`;
+          ? t('From {minPrice}', { minPrice: formatPrice(filters.minPrice) })
+          : t('Up to {maxPrice}', { maxPrice: formatPrice(filters.maxPrice!) });
     chips.push({ key: 'price', label, onRemove: () => setFilters({ minPrice: undefined, maxPrice: undefined }) });
   }
-  if (filters.rating) chips.push({ key: 'rating', label: `${filters.rating}★ & up`, onRemove: () => setFilter('rating', undefined) });
-  if (filters.inStock) chips.push({ key: 'stock', label: 'In stock', onRemove: () => setFilter('inStock', false) });
-  if (filters.onSale && mode !== 'deals') chips.push({ key: 'sale', label: 'On sale', onRemove: () => setFilter('onSale', false) });
+  if (filters.rating) chips.push({ key: 'rating', label: t('{rating}★ & up', { rating: filters.rating }), onRemove: () => setFilter('rating', undefined) });
+  if (filters.inStock) chips.push({ key: 'stock', label: t('In stock'), onRemove: () => setFilter('inStock', false) });
+  if (filters.onSale && mode !== 'deals') chips.push({ key: 'sale', label: t('On sale'), onRemove: () => setFilter('onSale', false) });
 
   if (!chips.length) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-2" aria-label="Active filters">
+    <div className="flex flex-wrap items-center gap-2" aria-label={t('Active filters')}>
       {chips.map((chip) => (
         <button
           key={chip.key}
           type="button"
           onClick={chip.onRemove}
           className="group inline-flex animate-scale-in items-center gap-1.5 rounded-full border border-slate-200 bg-white py-1 pl-3 pr-2 text-xs font-medium text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50"
-          aria-label={`Remove filter: ${chip.label}`}
+          aria-label={t('Remove filter: {label}', { label: chip.label })}
         >
           {chip.label}
           <X className="size-3.5 text-slate-400 group-hover:text-slate-700" />
         </button>
       ))}
       <button type="button" onClick={clearAll} className="ml-1 text-xs font-semibold text-brand-600 hover:text-brand-700 hover:underline">
-        Clear all
+        {t('Clear all')}
       </button>
     </div>
   );

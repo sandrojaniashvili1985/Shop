@@ -4,6 +4,7 @@ import { savedAddressSchema, type Address } from '@shop/shared';
 import { getErrorMessage } from '@/api/client';
 import { Button, Checkbox, Input, Modal } from '@/components/ui';
 import { FormAlert, applyServerErrors } from '@/features/auth/components';
+import { t } from '@/lib/i18n';
 import { useAuthStore } from '@/stores/authStore';
 import { toast } from '@/stores/toastStore';
 import { useAddressMutations } from '../hooks';
@@ -24,8 +25,8 @@ export function AddressFormModal({ open, onClose, address, isFirst }: AddressFor
       open={open}
       onClose={onClose}
       size="lg"
-      title={address ? 'Edit address' : 'Add a new address'}
-      description={address ? 'Update the details of this saved address.' : 'Save an address for faster checkout.'}
+      title={address ? t('Edit address') : t('Add a new address')}
+      description={address ? t('Update the details of this saved address.') : t('Save an address for faster checkout.')}
     >
       {/* Keyed so the form re-initialises with the right defaults each time it opens. */}
       <AddressForm key={address?.id ?? 'new'} address={address} isFirst={isFirst} onDone={onClose} />
@@ -56,7 +57,7 @@ function AddressForm({ address, isFirst, onDone }: { address?: Address | null; i
     try {
       if (address) await update.mutateAsync({ id: address.id, body: values });
       else await create.mutateAsync(values);
-      toast.success(address ? 'Address updated' : 'Address saved');
+      toast.success(address ? t('Address updated') : t('Address saved'));
       onDone();
     } catch (error) {
       applyServerErrors(error, setError, [...ADDRESS_FIELD_NAMES, 'label', 'isDefault']);
@@ -69,25 +70,25 @@ function AddressForm({ address, isFirst, onDone }: { address?: Address | null; i
         {mutation.isError && <FormAlert>{getErrorMessage(mutation.error)}</FormAlert>}
         <Input
           id="saved-address-label"
-          label="Label (optional)"
-          placeholder="e.g. Home, Work"
+          label={t('Label (optional)')}
+          placeholder={t('e.g. Home, Work')}
           maxLength={30}
           error={errors.label?.message}
           {...register('label')}
         />
         <AddressFields idPrefix="saved-address" />
         <Checkbox
-          label="Set as default address"
-          description={isFirst ? 'Your first address is automatically your default.' : 'Used automatically at checkout.'}
+          label={t('Set as default address')}
+          description={isFirst ? t('Your first address is automatically your default.') : t('Used automatically at checkout.')}
           disabled={isFirst || address?.isDefault}
           {...register('isDefault')}
         />
         <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
           <Button variant="ghost" onClick={onDone}>
-            Cancel
+            {t('Cancel')}
           </Button>
           <Button type="submit" loading={mutation.isPending}>
-            {address ? 'Save changes' : 'Save address'}
+            {address ? t('Save changes') : t('Save address')}
           </Button>
         </div>
       </form>

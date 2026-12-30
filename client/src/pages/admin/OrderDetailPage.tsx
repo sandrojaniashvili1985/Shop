@@ -1,16 +1,19 @@
 import { AlertTriangle, Check, CreditCard, ExternalLink, Mail, MapPin, ShoppingBag, StickyNote, Truck, User } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { DELIVERY_METHODS, ORDER_STATUSES, type Order, type OrderStatus } from '@shop/shared';
+import { ORDER_STATUSES, type Order, type OrderStatus } from '@shop/shared';
 import { getErrorStatus } from '@/api/client';
 import { Button, ButtonLink, ConfirmDialog, EmptyState, ErrorState, Select, Skeleton } from '@/components/ui';
 import { AdminCard, InitialsAvatar, KeyValue, PageHeader, Thumb } from '@/features/admin/components/AdminUI';
 import { ORDER_STATUS_META, OrderStatusBadge } from '@/features/admin/components/StatusBadge';
-import { useAdminOrder, useUpdateOrderStatus } from '@/features/admin/hooks';
+import { useAdminOrder, useRefundOrder, useUpdateOrderStatus } from '@/features/admin/hooks';
 import { customerName, initials } from '@/features/admin/utils';
+import { PaymentMethodText, PaymentStatusBadge } from '@/features/payments/PaymentSummary';
+import { getDeliveryMethod } from '@/features/checkout/utils';
 import { useDocumentTitle } from '@/hooks';
 import { cn } from '@/lib/cn';
 import { formatDate, formatDateTime, formatPrice, pluralize } from '@/lib/format';
+import { t } from '@/lib/i18n';
 
 const FLOW: OrderStatus[] = ['PENDING', 'PROCESSING', 'SHIPPED', 'DELIVERED'];
 
@@ -18,21 +21,20 @@ function StatusTimeline({ order }: { order: Order }) {
   const cancelled = order.status === 'CANCELLED';
   const steps: { status: OrderStatus; label: string; date?: string; note?: string }[] = cancelled
     ? [
-        { status: 'PENDING', label: 'Order placed', date: formatDateTime(order.createdAt) },
-        { status: 'CANCELLED', label: 'Cancelled', date: formatDateTime(order.updatedAt), note: 'Items were returned to stock.' },
+        { status: 'PENDING', label: t('Order placed'), date: formatDateTime(order.createdAt) },
+        { status: 'CANCELLED', label: t('Cancelled'), date: formatDateTime(order.updatedAt), note: t('Items were returned to stock.') },
       ]
     : FLOW.map((status) => ({
         status,
-        label: status === 'PENDING' ? 'Order placed' : ORDER_STATUS_META[status].label,
+        label: status === 'PENDING' ? t('Order placed') : ORDER_STATUS_META[status].label,
         date:
           status === 'PENDING'
             ? formatDateTime(order.createdAt)
             : status === order.status
               ? formatDateTime(order.updatedAt)
               : undefined,
-        note:
-          status === 'DELIVERED' && order.status !== 'DELIVERED'
-            ? `Estimated by ${formatDate(order.estimatedDelivery)}`
+        note: status === 'DELIVERED' && order.status !== 'DELIVERED'
+            ? t('Estimated by {estimatedDelivery}', { estimatedDelivery: formatDate(order.estimatedDelivery) })
             : ORDER_STATUS_META[status].description,
       }));
   const currentIndex = cancelled ? 1 : FLOW.indexOf(order.status);
@@ -63,7 +65,7 @@ function StatusTimeline({ order }: { order: Order }) {
             <div className="min-w-0 pt-1">
               <p className={cn('text-sm font-semibold', done ? 'text-slate-900' : 'text-slate-400')}>
                 {step.label}
-                {current && <span className="sr-only"> (current status)</span>}
+                {current && <span className="sr-only"> {t('(current status)')}</span>}
               </p>
               {step.date && <p className="text-xs text-slate-500">{step.date}</p>}
               {step.note && <p className={cn('mt-0.5 text-xs', done ? 'text-slate-500' : 'text-slate-400')}>{step.note}</p>}
@@ -85,10 +87,10 @@ function StatusChanger({ order }: { order: Order }) {
   const submit = () => update.mutate({ id: order.id, status: next }, { onSuccess: () => setConfirmCancel(false) });
 
   return (
-    <AdminCard title="Update status">
+    <AdminCard title={t('Update status')}>
       <div className="space-y-3">
         <Select
-          label="Order status"
+          label={t('Order status')}
           value={next}
           onChange={(e) => setNext(e.target.value as OrderStatus)}
           options={ORDER_STATUSES.map((s) => ({ value: s, label: ORDER_STATUS_META[s].label }))}
@@ -96,7 +98,7 @@ function StatusChanger({ order }: { order: Order }) {
         {cancelling && (
           <p className="flex gap-2 rounded-xl bg-amber-50 px-3 py-2.5 text-xs text-amber-800 ring-1 ring-inset ring-amber-200">
             <AlertTriangle className="size-4 shrink-0" aria-hidden />
-            Cancelling restocks all items in this order. The customer will see the order as cancelled.
+            {t('Cancelling restocks all items in this order. The customer will see the order as cancelled.')}
           </p>
         )}
         <Button
@@ -106,7 +108,7 @@ function StatusChanger({ order }: { order: Order }) {
           loading={update.isPending && !confirmCancel}
           onClick={() => (cancelling ? setConfirmCancel(true) : submit())}
         >
-          {cancelling ? 'Cancel order' : 'Update status'}
+          {cancelling ? t('Cancel order') : t('Update status')}
         </Button>
       </div>
       <ConfirmDialog
@@ -114,17 +116,44 @@ function StatusChanger({ order }: { order: Order }) {
         onClose={() => setConfirmCancel(false)}
         onConfirm={submit}
         loading={update.isPending}
-        title={`Cancel order ${order.orderNumber}?`}
-        confirmLabel="Cancel order"
-        message="All items will be returned to stock and the order will be marked as cancelled. This can’t be undone automatically."
+        title={t('Cancel order {orderNumber}?', { orderNumber: order.orderNumber })}
+        confirmLabel={t('Cancel order')}
+        message={t('All items will be returned to stock and the order will be marked as cancelled. This can’t be undone automatically.')}
       />
     </AdminCard>
   );
 }
 
+/** Card payments only: instalments are refunded through the bank. */
+function RefundButton({ order }: { order: Order }) {
+  const refund = useRefundOrder();
+  const [confirm, setConfirm] = useState(false);
+  if (order.paymentStatus !== 'PAID') return null;
+  if (order.paymentMethod === 'INSTALLMENT') {
+    return <p className="mt-4 text-xs text-slate-500">{t('To refund an instalment purchase, contact Bank of Georgia.')}</p>;
+  }
+  if (order.paymentMethod !== 'CARD') return null;
+  return (
+    <>
+      <Button variant="outline" fullWidth className="mt-4" onClick={() => setConfirm(true)}>
+        {t('Refund payment')}
+      </Button>
+      <ConfirmDialog
+        open={confirm}
+        onClose={() => setConfirm(false)}
+        onConfirm={() => refund.mutate(order.id, { onSuccess: () => setConfirm(false) })}
+        loading={refund.isPending}
+        title={t('Refund {total}?', { total: formatPrice(order.total) })}
+        confirmLabel={t('Refund payment')}
+        message={t('The full amount will be returned to the customer’s card. The order’s status does not change. This can’t be undone.')}
+      />
+    </>
+  );
+}
+
 function DetailSkeleton() {
   return (
-    <div aria-busy="true" aria-label="Loading order">
+    <div aria-busy="true" aria-label={t('Loading order')}>
       <Skeleton className="mb-3 h-4 w-20 rounded" />
       <Skeleton className="mb-8 h-8 w-64 rounded-lg" />
       <div className="grid gap-6 lg:grid-cols-3">
@@ -145,7 +174,7 @@ function DetailSkeleton() {
 export default function OrderDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { data: order, isLoading, error, refetch } = useAdminOrder(id);
-  useDocumentTitle(order ? `Order ${order.orderNumber} · Admin` : 'Order · Admin');
+  useDocumentTitle(order ? t('Order {orderNumber} · Admin', { orderNumber: order.orderNumber }) : t('Order · Admin'));
 
   if (isLoading) return <DetailSkeleton />;
   if (!order) {
@@ -153,15 +182,15 @@ export default function OrderDetailPage() {
       return (
         <EmptyState
           icon={<ShoppingBag className="size-7" />}
-          title="Order not found"
-          description="This order doesn’t exist or may have been removed."
-          action={<ButtonLink to="/admin/orders">Back to orders</ButtonLink>}
+          title={t('Order not found')}
+          description={t('This order doesn’t exist or may have been removed.')}
+          action={<ButtonLink to="/admin/orders">{t('Back to orders')}</ButtonLink>}
         />
       );
-    return <ErrorState title="Couldn’t load order" onRetry={() => refetch()} />;
+    return <ErrorState title={t('Couldn’t load order')} onRetry={() => refetch()} />;
   }
 
-  const delivery = DELIVERY_METHODS.find((d) => d.id === order.deliveryMethod);
+  const delivery = getDeliveryMethod(order.deliveryMethod);
   const itemCount = order.items.reduce((s, i) => s + i.quantity, 0);
   const address = order.shippingAddress;
   const name = customerName(order);
@@ -169,15 +198,15 @@ export default function OrderDetailPage() {
   return (
     <>
       <PageHeader
-        back={{ to: '/admin/orders', label: 'Orders' }}
-        title={`Order ${order.orderNumber}`}
+        back={{ to: '/admin/orders', label: t('Orders') }}
+        title={t('Order {orderNumber}', { orderNumber: order.orderNumber })}
         meta={<OrderStatusBadge status={order.status} />}
-        description={`Placed ${formatDateTime(order.createdAt)} · ${pluralize(itemCount, 'item')} · ${formatPrice(order.total)}`}
+        description={t('Placed {createdAt} · {count} · {total}', { createdAt: formatDateTime(order.createdAt), count: pluralize(itemCount, 'item'), total: formatPrice(order.total) })}
       />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          <AdminCard title="Items" description={pluralize(itemCount, 'item')} bodyClassName="p-0 sm:p-0">
+          <AdminCard title={t('Items')} description={pluralize(itemCount, 'item')} bodyClassName="p-0 sm:p-0">
             <ul className="divide-y divide-slate-100">
               {order.items.map((item) => (
                 <li key={item.id} className="flex items-center gap-4 px-5 py-4 sm:px-6">
@@ -200,24 +229,24 @@ export default function OrderDetailPage() {
               ))}
             </ul>
             <dl className="space-y-0.5 border-t border-slate-100 bg-slate-50/60 px-5 py-4 sm:px-6">
-              <KeyValue label="Subtotal">{formatPrice(order.subtotal)}</KeyValue>
+              <KeyValue label={t('Subtotal')}>{formatPrice(order.subtotal)}</KeyValue>
               {order.discount > 0 && (
-                <KeyValue label={order.couponCode ? `Discount (${order.couponCode})` : 'Discount'}>
+                <KeyValue label={order.couponCode ? t('Discount ({couponCode})', { couponCode: order.couponCode }) : t('Discount')}>
                   <span className="text-emerald-600">−{formatPrice(order.discount)}</span>
                 </KeyValue>
               )}
-              <KeyValue label={`Shipping · ${delivery?.label ?? order.deliveryMethod}`}>
-                {order.shipping === 0 ? <span className="text-emerald-600">Free</span> : formatPrice(order.shipping)}
+              <KeyValue label={t('Shipping · {deliveryMethod}', { deliveryMethod: delivery.label })}>
+                {order.shipping === 0 ? <span className="text-emerald-600">{t('Free')}</span> : formatPrice(order.shipping)}
               </KeyValue>
-              <KeyValue label="Tax">{formatPrice(order.tax)}</KeyValue>
+              {order.tax > 0 && <KeyValue label={t('Tax')}>{formatPrice(order.tax)}</KeyValue>}
               <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-3">
-                <dt className="text-sm font-semibold text-slate-900">Total</dt>
+                <dt className="text-sm font-semibold text-slate-900">{t('Total')}</dt>
                 <dd className="text-lg font-bold tabular-nums text-slate-900">{formatPrice(order.total)}</dd>
               </div>
             </dl>
           </AdminCard>
 
-          <AdminCard title="Timeline">
+          <AdminCard title={t('Timeline')}>
             <StatusTimeline order={order} />
           </AdminCard>
         </div>
@@ -225,7 +254,7 @@ export default function OrderDetailPage() {
         <div className="space-y-6">
           <StatusChanger key={`${order.id}-${order.status}`} order={order} />
 
-          <AdminCard title={<span className="flex items-center gap-2"><User className="size-4 text-slate-400" aria-hidden /> Customer</span>}>
+          <AdminCard title={<span className="flex items-center gap-2"><User className="size-4 text-slate-400" aria-hidden /> {t('Customer')}</span>}>
             <div className="flex items-center gap-3">
               <InitialsAvatar text={initials(order.customer?.firstName ?? name.split(' ')[0], order.customer?.lastName ?? name.split(' ')[1])} seed={order.customer?.id ?? order.email} />
               <div className="min-w-0">
@@ -240,12 +269,12 @@ export default function OrderDetailPage() {
                 to={`/admin/users?q=${encodeURIComponent(order.customer.email)}`}
                 className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-slate-900"
               >
-                View customer <ExternalLink className="size-3.5" aria-hidden />
+                {t('View customer')} <ExternalLink className="size-3.5" aria-hidden />
               </Link>
             )}
           </AdminCard>
 
-          <AdminCard title={<span className="flex items-center gap-2"><MapPin className="size-4 text-slate-400" aria-hidden /> Shipping address</span>}>
+          <AdminCard title={<span className="flex items-center gap-2"><MapPin className="size-4 text-slate-400" aria-hidden /> {t('Shipping address')}</span>}>
             <address className="text-sm not-italic leading-relaxed text-slate-700">
               <span className="font-semibold text-slate-900">{address.fullName}</span>
               <br />
@@ -257,7 +286,7 @@ export default function OrderDetailPage() {
                 </>
               )}
               <br />
-              {address.city}, {address.state} {address.postalCode}
+              {[address.city, address.state, address.postalCode].filter(Boolean).join(', ')}
               <br />
               {address.country}
               <br />
@@ -265,24 +294,28 @@ export default function OrderDetailPage() {
             </address>
           </AdminCard>
 
-          <AdminCard title={<span className="flex items-center gap-2"><CreditCard className="size-4 text-slate-400" aria-hidden /> Payment & delivery</span>}>
+          <AdminCard title={<span className="flex items-center gap-2"><CreditCard className="size-4 text-slate-400" aria-hidden /> {t('Payment & delivery')}</span>}>
             <dl>
-              <KeyValue label="Card">
-                {order.paymentBrand} •••• {order.paymentLast4}
+              <KeyValue label={t('Payment method')}>
+                <PaymentMethodText order={order} />
               </KeyValue>
-              <KeyValue label="Amount">{formatPrice(order.total)}</KeyValue>
-              <KeyValue label="Delivery">{delivery?.label ?? order.deliveryMethod}</KeyValue>
-              <KeyValue label={<span className="inline-flex items-center gap-1"><Truck className="size-3.5" aria-hidden /> Est. delivery</span>}>
+              <KeyValue label={t('Payment status')}>
+                <PaymentStatusBadge status={order.paymentStatus} />
+              </KeyValue>
+              <KeyValue label={t('Amount')}>{formatPrice(order.total)}</KeyValue>
+              <KeyValue label={t('Delivery')}>{delivery.label}</KeyValue>
+              <KeyValue label={<span className="inline-flex items-center gap-1"><Truck className="size-3.5" aria-hidden /> {t('Est. delivery')}</span>}>
                 {formatDate(order.estimatedDelivery)}
               </KeyValue>
             </dl>
+            <RefundButton order={order} />
           </AdminCard>
 
-          <AdminCard title={<span className="flex items-center gap-2"><StickyNote className="size-4 text-slate-400" aria-hidden /> Notes</span>}>
+          <AdminCard title={<span className="flex items-center gap-2"><StickyNote className="size-4 text-slate-400" aria-hidden /> {t('Notes')}</span>}>
             {order.notes ? (
               <p className="whitespace-pre-line text-sm text-slate-700">{order.notes}</p>
             ) : (
-              <p className="text-sm text-slate-400">No notes from the customer.</p>
+              <p className="text-sm text-slate-400">{t('No notes from the customer.')}</p>
             )}
           </AdminCard>
         </div>

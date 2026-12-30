@@ -1,12 +1,17 @@
 import type { Coupon } from '@prisma/client';
 import { computeCouponDiscount, type CouponResult } from '@shop/shared';
 import { badRequest, notFound } from '../../lib/errors';
+import { currentLocale } from '../../lib/lang';
 import { toMoney, toMoneyOrNull } from '../../lib/mappers';
 import { prisma, type Tx } from '../../lib/prisma';
 
-const fmt = (n: number) => `$${n.toFixed(2)}`;
+const fmt = (n: number) => `${n.toFixed(2)} ₾`;
 
 export function couponDescription(c: { type: Coupon['type']; value: number; minSubtotal: number | null }) {
+  if (currentLocale() === 'ka') {
+    const discount = c.type === 'PERCENT' ? `${c.value}% ფასდაკლება` : `${fmt(c.value)} ფასდაკლება`;
+    return c.minSubtotal ? `${discount}, თუ შეკვეთა მინიმუმ ${fmt(c.minSubtotal)}-ია` : discount;
+  }
   const base = c.type === 'PERCENT' ? `${c.value}% off your order` : `${fmt(c.value)} off your order`;
   return c.minSubtotal ? `${base} of ${fmt(c.minSubtotal)} or more` : base;
 }

@@ -1,17 +1,18 @@
-import type { AddressInput, DeliveryMethodId } from '@shop/shared';
+import type { AddressInput, DeliveryMethodId, PaymentMethod } from '@shop/shared';
 import { STORAGE_KEYS } from '@/lib/constants';
+import { t } from '@/lib/i18n';
 
 export const CHECKOUT_STEPS = [
-  { id: 'shipping', label: 'Shipping', description: 'Contact & address' },
-  { id: 'delivery', label: 'Delivery', description: 'Shipping speed' },
-  { id: 'payment', label: 'Payment', description: 'Card details' },
-  { id: 'review', label: 'Review', description: 'Confirm & pay' },
+  { id: 'shipping', label: t('Shipping'), description: t('Contact & address') },
+  { id: 'delivery', label: t('Delivery'), description: t('Shipping speed') },
+  { id: 'payment', label: t('Payment'), description: t('How you’ll pay') },
+  { id: 'review', label: t('Review'), description: t('Confirm & pay') },
 ] as const;
 
 export type CheckoutStepId = (typeof CHECKOUT_STEPS)[number]['id'];
 export const STEP_IDS = CHECKOUT_STEPS.map((s) => s.id) as CheckoutStepId[];
 
-/** Checkout progress persisted in sessionStorage. Never contains payment data. */
+/** Checkout progress persisted in sessionStorage. */
 export interface CheckoutDraft {
   userId: string;
   email: string;
@@ -19,6 +20,7 @@ export interface CheckoutDraft {
   addressId: string | null;
   deliveryMethod: DeliveryMethodId;
   deliveryConfirmed: boolean;
+  paymentMethod: PaymentMethod | null;
   notes: string;
 }
 
@@ -29,6 +31,7 @@ export const createDraft = (userId: string, email: string): CheckoutDraft => ({
   addressId: null,
   deliveryMethod: 'standard',
   deliveryConfirmed: false,
+  paymentMethod: null,
   notes: '',
 });
 

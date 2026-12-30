@@ -7,6 +7,7 @@ import type {
   SearchSuggestions,
 } from '@shop/shared';
 import { notFound } from '../../lib/errors';
+import { localized } from '../../lib/lang';
 import {
   newArrivalCutoff,
   productDetailInclude,
@@ -30,9 +31,11 @@ function textSearchWhere(q: string): Prisma.ProductWhereInput {
   return {
     OR: [
       { name: contains },
+      { nameKa: contains },
       { shortDescription: contains },
+      { shortDescriptionKa: contains },
       { brand: { name: contains } },
-      { category: { name: contains } },
+      { category: { OR: [{ name: contains }, { nameKa: contains }] } },
     ],
   };
 }
@@ -138,14 +141,14 @@ export async function suggest(rawQuery: string | undefined): Promise<SearchSugge
 
   const [products, categories, brands] = await Promise.all([
     prisma.product.findMany({
-      where: { isActive: true, OR: [{ name: contains }, { brand: { name: contains } }] },
+      where: { isActive: true, OR: [{ name: contains }, { nameKa: contains }, { brand: { name: contains } }] },
       include: { images: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], take: 1 }, brand: { select: { name: true } } },
       orderBy: [{ soldCount: 'desc' }, { id: 'asc' }],
       take: 6,
     }),
     prisma.category.findMany({
-      where: { name: contains },
-      include: { parent: { select: { name: true } } },
+      where: { OR: [{ name: contains }, { nameKa: contains }] },
+      include: { parent: { select: { name: true, nameKa: true } } },
       orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
       take: 4,
     }),
@@ -156,12 +159,17 @@ export async function suggest(rawQuery: string | undefined): Promise<SearchSugge
     products: products.map((p) => ({
       id: p.id,
       slug: p.slug,
-      name: p.name,
+      name: localized(p.name, p.nameKa),
       image: p.images[0]?.url ?? '',
       price: toMoney(p.price),
       brand: p.brand.name,
     })),
-    categories: categories.map((c) => ({ id: c.id, slug: c.slug, name: c.name, parentName: c.parent?.name ?? null })),
+    categories: categories.map((c) => ({
+      id: c.id,
+      slug: c.slug,
+      name: localized(c.name, c.nameKa),
+      parentName: c.parent ? localized(c.parent.name, c.parent.nameKa) : null,
+    })),
     brands: brands.map((b) => ({ id: b.id, slug: b.slug, name: b.name })),
   };
 }
@@ -195,7 +203,7 @@ export async function ratingBreakdown(productId: string) {
 
 export async function productDetailExtras(product: { id: string; categoryId: string }) {
   const [tree, breakdown] = await Promise.all([loadCategoryTree(), ratingBreakdown(product.id)]);
-  const breadcrumbs = ancestors(tree, product.categoryId).map((c) => ({ id: c.id, name: c.name, slug: c.slug }));
+  const breadcrumbs = ancestors(tree, product.categoryId).map((c) => ({ id: c.id, name: localized(c.name, c.nameKa), slug: c.slug }));
   return { breadcrumbs, ratingBreakdown: breakdown };
 }
 

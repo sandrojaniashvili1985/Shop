@@ -161,7 +161,7 @@ describe('coupons', () => {
 
     const tooLow = await api().post('/api/coupons/validate').send({ code: 'SAVE10', subtotal: 20 });
     expect(tooLow.status).toBe(400);
-    expect(tooLow.body.message).toContain('$50.00');
+    expect(tooLow.body.message).toContain('50.00 ₾');
 
     expect((await api().post('/api/coupons/validate').send({ code: 'FIVE', subtotal: 3 })).body.discount).toBe(3);
     expect((await api().post('/api/coupons/validate').send({ code: 'OLD', subtotal: 100 })).status).toBe(404);

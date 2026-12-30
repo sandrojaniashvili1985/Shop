@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { formatCompact, formatPrice, pluralize } from '@/lib/format';
+import { dateFormat, formatCompact, formatNumber, formatPrice, pluralize } from '@/lib/format';
+import { t } from '@/lib/i18n';
 
 export interface SalesPoint {
   date: string;
@@ -10,8 +11,8 @@ export interface SalesPoint {
 const MARGIN = { top: 16, right: 12, bottom: 30, left: 52 };
 const ORDERS_BAND = 0.32;
 
-const dayFormatter = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-const longDayFormatter = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const formatChartDay = dateFormat({ month: 'short', day: 'numeric', timeZone: 'UTC' });
+const formatLongDay = dateFormat({ weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 function parseDay(date: string) {
   return new Date(date.length === 10 ? `${date}T00:00:00Z` : date);
@@ -132,7 +133,7 @@ export function SalesChart({ data, height = 300 }: { data: SalesPoint[]; height?
           height={height}
           role="img"
           tabIndex={0}
-          aria-label={`Sales chart: ${formatPrice(totalRevenue)} revenue from ${pluralize(totalOrders, 'order')} over ${pluralize(n, 'day')}. Use arrow keys to inspect days.`}
+          aria-label={t('Sales chart: {totalRevenue} revenue from {count} over {count2}. Use arrow keys to inspect days.', { totalRevenue: formatPrice(totalRevenue), count: pluralize(totalOrders, 'order'), count2: pluralize(n, 'day') })}
           onKeyDown={onKeyDown}
           onFocus={() => setActive((a) => a ?? (n ? n - 1 : null))}
           onBlur={() => setActive(null)}
@@ -149,7 +150,7 @@ export function SalesChart({ data, height = 300 }: { data: SalesPoint[]; height?
             <g key={tick}>
               <line x1={MARGIN.left} x2={MARGIN.left + plotW} y1={y(tick)} y2={y(tick)} stroke="#e2e8f0" strokeDasharray={tick === 0 ? undefined : '3 4'} />
               <text x={MARGIN.left - 10} y={y(tick)} textAnchor="end" dominantBaseline="middle" className="fill-slate-400 text-[11px] tabular-nums">
-                ${formatCompact(tick)}
+                {formatCompact(tick)} ₾
               </text>
             </g>
           ))}
@@ -176,7 +177,7 @@ export function SalesChart({ data, height = 300 }: { data: SalesPoint[]; height?
           {data.map((d, i) =>
             i % labelEvery === 0 ? (
               <text key={`lbl-${d.date}`} x={x(i)} y={baseline + 18} textAnchor="middle" className="fill-slate-400 text-[11px]">
-                {dayFormatter.format(parseDay(d.date))}
+                {formatChartDay(parseDay(d.date))}
               </text>
             ) : null,
           )}
@@ -203,12 +204,12 @@ export function SalesChart({ data, height = 300 }: { data: SalesPoint[]; height?
 
       {totalRevenue === 0 && totalOrders === 0 && width > 0 && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center pb-8 pl-12">
-          <p className="rounded-full bg-white/90 px-3 py-1 text-sm text-slate-500 ring-1 ring-slate-200">No sales in this period yet</p>
+          <p className="rounded-full bg-white/90 px-3 py-1 text-sm text-slate-500 ring-1 ring-slate-200">{t('No sales in this period yet')}</p>
         </div>
       )}
 
       <div aria-live="polite" className="sr-only">
-        {point && `${longDayFormatter.format(parseDay(point.date))}: ${formatPrice(point.revenue)} revenue, ${pluralize(point.orders, 'order')}`}
+        {point && t('{date}: {revenue} revenue, {count}', { date: formatLongDay(parseDay(point.date)), revenue: formatPrice(point.revenue), count: pluralize(point.orders, 'order') })}
       </div>
 
       {point && (
@@ -217,18 +218,18 @@ export function SalesChart({ data, height = 300 }: { data: SalesPoint[]; height?
           style={{ left: tooltipLeft, transform: `translateX(${tooltipShift})` }}
           aria-hidden
         >
-          <p className="font-medium text-slate-300">{longDayFormatter.format(parseDay(point.date))}</p>
+          <p className="font-medium text-slate-300">{formatLongDay(parseDay(point.date))}</p>
           <div className="mt-1.5 flex items-center justify-between gap-4">
             <span className="flex items-center gap-1.5 text-slate-300">
-              <span className="size-2 rounded-full bg-brand-400" /> Revenue
+              <span className="size-2 rounded-full bg-brand-400" /> {t('Revenue')}
             </span>
             <span className="font-semibold tabular-nums">{formatPrice(point.revenue)}</span>
           </div>
           <div className="mt-1 flex items-center justify-between gap-4">
             <span className="flex items-center gap-1.5 text-slate-300">
-              <span className="size-2 rounded-full bg-sky-300" /> Orders
+              <span className="size-2 rounded-full bg-sky-300" /> {t('Orders')}
             </span>
-            <span className="font-semibold tabular-nums">{point.orders.toLocaleString()}</span>
+            <span className="font-semibold tabular-nums">{formatNumber(point.orders)}</span>
           </div>
         </div>
       )}
@@ -240,10 +241,10 @@ export function ChartLegend() {
   return (
     <div className="flex items-center gap-4 text-xs font-medium text-slate-500">
       <span className="flex items-center gap-1.5">
-        <span className="h-0.5 w-4 rounded-full bg-brand-600" aria-hidden /> Revenue
+        <span className="h-0.5 w-4 rounded-full bg-brand-600" aria-hidden /> {t('Revenue')}
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="size-2.5 rounded-sm bg-sky-200" aria-hidden /> Orders
+        <span className="size-2.5 rounded-sm bg-sky-200" aria-hidden /> {t('Orders')}
       </span>
     </div>
   );

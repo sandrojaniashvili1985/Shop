@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { SectionHeader } from '@/components/ui';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 import { Reveal } from './Reveal';
 
 interface HomeSectionProps {
@@ -26,7 +27,7 @@ export function HomeSection({ id, eyebrow, title, description, viewAll, classNam
           action={
             viewAll && (
               <Link to={viewAll.to} className="group inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-brand-700">
-                {viewAll.label ?? 'View all'}
+                {viewAll.label ?? t('View all')}
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             )

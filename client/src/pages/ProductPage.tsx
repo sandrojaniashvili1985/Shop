@@ -12,6 +12,7 @@ import { RecentlyViewed, RelatedProducts } from '@/features/product/RelatedSecti
 import { StickyAddToCart } from '@/features/product/StickyAddToCart';
 import { useProductPurchase } from '@/features/product/useProductPurchase';
 import { useDocumentTitle } from '@/hooks';
+import { t } from '@/lib/i18n';
 
 function ProductView({ product }: { product: ProductDetail }) {
   const location = useLocation();
@@ -32,7 +33,7 @@ function ProductView({ product }: { product: ProductDetail }) {
   const showReviews = () => setTabs((t) => ({ tab: 'reviews', key: t.key + 1, scroll: true }));
 
   const crumbs = [
-    { label: 'Home', to: '/' },
+    { label: t('Home'), to: '/' },
     ...product.breadcrumbs.map((b) => ({ label: b.name, to: `/category/${b.slug}` })),
     { label: product.name },
   ];
@@ -50,7 +51,7 @@ function ProductView({ product }: { product: ProductDetail }) {
         </div>
       </div>
 
-      <section aria-label="Product details" className="mt-16 sm:mt-20">
+      <section aria-label={t('Product details')} className="mt-16 sm:mt-20">
         <ProductDetailsTabs product={product} activeTab={tabs.tab} tabsKey={tabs.key} />
       </section>
 
@@ -66,7 +67,7 @@ export default function ProductPage() {
   const { slug } = useParams();
   const { data: product, isPending, isError, error, refetch } = useProduct(slug);
   const notFound = isError && getErrorStatus(error) === 404;
-  useDocumentTitle(product?.name ?? (notFound ? 'Product not found' : undefined));
+  useDocumentTitle(product?.name ?? (notFound ? t('Product not found') : undefined));
 
   if (isPending) return <ProductPageSkeleton />;
 
@@ -74,7 +75,7 @@ export default function ProductPage() {
     if (!notFound && isError) {
       return (
         <div className="container-page py-16">
-          <ErrorState title="We couldn’t load this product" onRetry={() => void refetch()} />
+          <ErrorState title={t('We couldn’t load this product')} onRetry={() => void refetch()} />
         </div>
       );
     }
@@ -83,13 +84,13 @@ export default function ProductPage() {
         <EmptyState
           className="py-24"
           image="/images/banners/not-found.svg"
-          title="Product not found"
-          description="This product may have been discontinued or the link is incorrect. Explore similar items in our shop."
+          title={t('Product not found')}
+          description={t('This product may have been discontinued or the link is incorrect. Explore similar items in our shop.')}
           action={
             <>
-              <ButtonLink to="/shop">Continue shopping</ButtonLink>
+              <ButtonLink to="/shop">{t('Continue shopping')}</ButtonLink>
               <ButtonLink to="/" variant="outline">
-                Back to home
+                {t('Back to home')}
               </ButtonLink>
             </>
           }

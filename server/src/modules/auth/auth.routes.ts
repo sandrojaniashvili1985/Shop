@@ -55,6 +55,8 @@ authRouter.post('/reset-password', passwordResetLimiter, validate({ body: resetP
   res.json(await auth.resetPassword(req.body));
 });
 
-authRouter.post('/change-password', authenticate, validate({ body: changePasswordSchema }), async (req, res) => {
-  res.json(await auth.changePassword(userId(req), req.body));
+authRouter.post('/change-password', authenticate, authLimiter, validate({ body: changePasswordSchema }), async (req, res) => {
+  const session = await auth.changePassword(userId(req), req.body);
+  setAuthCookies(res, session.accessToken, session.refreshToken);
+  res.json({ message: 'Your password has been updated.' });
 });

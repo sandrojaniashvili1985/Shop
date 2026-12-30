@@ -2,6 +2,7 @@ import { Star } from 'lucide-react';
 import type { ProductDetail } from '@shop/shared';
 import { Rating } from '@/components/ui';
 import { pluralize } from '@/lib/format';
+import { t } from '@/lib/i18n';
 
 export function RatingBreakdown({ average, count, breakdown }: { average: number; count: number; breakdown: ProductDetail['ratingBreakdown'] }) {
   const total = Object.values(breakdown).reduce((a, b) => a + b, 0) || count;
@@ -11,7 +12,7 @@ export function RatingBreakdown({ average, count, breakdown }: { average: number
         <span className="text-5xl font-bold tracking-tight text-slate-900">{average.toFixed(1)}</span>
         <div className="pb-1.5">
           <Rating value={average} size="md" />
-          <p className="mt-1 text-sm text-slate-500">Based on {pluralize(count, 'review')}</p>
+          <p className="mt-1 text-sm text-slate-500">{t('Based on {count}', { count: pluralize(count, 'review') })}</p>
         </div>
       </div>
       <ul className="mt-6 space-y-2.5">
@@ -27,7 +28,7 @@ export function RatingBreakdown({ average, count, breakdown }: { average: number
               <div
                 className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100"
                 role="progressbar"
-                aria-label={`${star} star reviews`}
+                aria-label={t('{star} star reviews', { star })}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={pct}

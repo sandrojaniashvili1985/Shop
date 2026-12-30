@@ -2,6 +2,8 @@ import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
+import { formatNumber } from '@/lib/format';
+import { t } from '@/lib/i18n';
 
 interface StatCardProps {
   label: string;
@@ -43,8 +45,8 @@ export function StatCard({ label, value, icon, change, hint, accent = 'brand' }:
             )}
           >
             <Icon className="size-3.5" aria-hidden />
-            <span className="sr-only">{direction === 'up' ? 'Up' : direction === 'down' ? 'Down' : 'No change'}</span>
-            {Math.abs(change!).toLocaleString(undefined, { maximumFractionDigits: 1 })}%
+            <span className="sr-only">{direction === 'up' ? t('Up') : direction === 'down' ? t('Down') : t('No change')}</span>
+            {formatNumber(Math.abs(change!))}%
           </span>
         )}
         {hint && <span className="text-slate-500">{hint}</span>}

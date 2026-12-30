@@ -1,12 +1,13 @@
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 
 const LEVELS = [
-  { label: 'Too weak', bar: 'bg-rose-500', text: 'text-rose-600' },
-  { label: 'Weak', bar: 'bg-orange-500', text: 'text-orange-600' },
-  { label: 'Fair', bar: 'bg-amber-500', text: 'text-amber-600' },
-  { label: 'Good', bar: 'bg-lime-500', text: 'text-lime-700' },
-  { label: 'Strong', bar: 'bg-emerald-500', text: 'text-emerald-600' },
+  { label: t('Too weak'), bar: 'bg-rose-500', text: 'text-rose-600' },
+  { label: t('Weak'), bar: 'bg-orange-500', text: 'text-orange-600' },
+  { label: t('Fair'), bar: 'bg-amber-500', text: 'text-amber-600' },
+  { label: t('Good'), bar: 'bg-lime-500', text: 'text-lime-700' },
+  { label: t('Strong'), bar: 'bg-emerald-500', text: 'text-emerald-600' },
 ];
 
 function passwordScore(password: string) {
@@ -25,9 +26,9 @@ export function PasswordStrengthMeter({ password, className }: { password: strin
   const score = passwordScore(password);
   const level = LEVELS[score];
   const rules = [
-    { ok: password.length >= 8, label: '8+ characters' },
-    { ok: /[A-Za-z]/.test(password), label: 'A letter' },
-    { ok: /\d/.test(password), label: 'A number' },
+    { ok: password.length >= 8, label: t('8+ characters') },
+    { ok: /[A-Za-z]/.test(password), label: t('A letter') },
+    { ok: /\d/.test(password), label: t('A number') },
   ];
   return (
     <div className={cn('space-y-2', className)} aria-live="polite">
@@ -47,7 +48,7 @@ export function PasswordStrengthMeter({ password, className }: { password: strin
           <li key={r.label} className={cn('flex items-center gap-1 transition-colors', r.ok ? 'text-emerald-600' : 'text-slate-400')}>
             <Check className="size-3.5" aria-hidden />
             {r.label}
-            <span className="sr-only">{r.ok ? '(met)' : '(not met)'}</span>
+            <span className="sr-only">{r.ok ? t('(met)') : t('(not met)')}</span>
           </li>
         ))}
       </ul>

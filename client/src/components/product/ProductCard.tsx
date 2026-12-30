@@ -6,6 +6,7 @@ import { Badge, Price, Rating, Skeleton } from '@/components/ui';
 import { useCartActions } from '@/features/cart/hooks';
 import { useToggleWishlist } from '@/features/wishlist/hooks';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 
 const FALLBACK = '/images/banners/no-results.svg';
 
@@ -65,14 +66,14 @@ export function ProductCard({ product, className, eager }: { product: ProductSum
 
         <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {product.discountPercent > 0 && <Badge tone="sale">−{product.discountPercent}%</Badge>}
-          {product.isNew && <Badge tone="dark">New</Badge>}
-          {outOfStock && <Badge className="bg-white/90 text-slate-700 ring-1 ring-slate-200">Sold out</Badge>}
+          {product.isNew && <Badge tone="dark">{t('New')}</Badge>}
+          {outOfStock && <Badge className="bg-white/90 text-slate-700 ring-1 ring-slate-200">{t('Sold out')}</Badge>}
         </div>
 
         <button
           onClick={() => toggle(product)}
           aria-pressed={saved}
-          aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+          aria-label={saved ? t('Remove {name} from wishlist', { name: product.name }) : t('Save {name} to wishlist', { name: product.name })}
           className={cn(
             'absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-white/90 shadow-sm ring-1 ring-slate-200/70 backdrop-blur transition-all hover:scale-110',
             saved ? 'text-rose-500' : 'text-slate-600 hover:text-rose-500',
@@ -88,12 +89,12 @@ export function ProductCard({ product, className, eager }: { product: ProductSum
             className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900/95 text-sm font-semibold text-white shadow-lg backdrop-blur transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
           >
             <ShoppingBag className="size-4" />
-            {outOfStock ? 'Sold out' : product.hasVariants ? 'Choose options' : 'Add to cart'}
+            {outOfStock ? t('Sold out') : product.hasVariants ? t('Choose options') : t('Add to cart')}
           </button>
           <Link
             to={href}
             className="flex size-10 items-center justify-center rounded-xl bg-white/95 text-slate-700 shadow-lg ring-1 ring-slate-200 hover:text-slate-900"
-            aria-label={`View ${product.name}`}
+            aria-label={t('View {name}', { name: product.name })}
           >
             <Eye className="size-4" />
           </Link>
@@ -114,7 +115,7 @@ export function ProductCard({ product, className, eager }: { product: ProductSum
             onClick={onAdd}
             disabled={outOfStock || isAdding}
             className="flex size-9 items-center justify-center rounded-full bg-slate-900 text-white disabled:bg-slate-300 lg:hidden"
-            aria-label={product.hasVariants ? `Choose options for ${product.name}` : `Add ${product.name} to cart`}
+            aria-label={product.hasVariants ? t('Choose options for {name}', { name: product.name }) : t('Add {name} to cart', { name: product.name })}
           >
             <ShoppingBag className="size-4" />
           </button>

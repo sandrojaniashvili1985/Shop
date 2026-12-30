@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router';
-import { AppShell, GuestOnly, RequireAuth, RouteErrorBoundary, StoreLayout } from './layouts';
+import { AppShell, AuthReady, GuestOnly, RequireAuth, RouteErrorBoundary, StoreLayout } from './layouts';
 
 const HomePage = lazy(() => import('@/pages/HomePage'));
 const ListingPage = lazy(() => import('@/pages/ListingPage'));
@@ -67,10 +67,15 @@ export const router = createBrowserRouter([
             ],
           },
           {
-            element: <RequireAuth />,
+            element: <AuthReady />,
             children: [
               { path: 'checkout', element: <CheckoutPage /> },
               { path: 'order/success/:id', element: <OrderSuccessPage /> },
+            ],
+          },
+          {
+            element: <RequireAuth />,
+            children: [
               {
                 path: 'account',
                 element: <AccountLayout />,

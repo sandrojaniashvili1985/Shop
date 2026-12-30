@@ -7,6 +7,7 @@ import { newsletterSchema, type NewsletterInput } from '@shop/shared';
 import { getErrorMessage } from '@/api/client';
 import { miscApi } from '@/api/endpoints';
 import { cn } from '@/lib/cn';
+import { t, translateMessage } from '@/lib/i18n';
 import { toast } from '@/stores/toastStore';
 
 export function NewsletterForm({ dark, className }: { dark?: boolean; className?: string }) {
@@ -15,7 +16,7 @@ export function NewsletterForm({ dark, className }: { dark?: boolean; className?
   const mutation = useMutation({
     mutationFn: (v: NewsletterInput) => miscApi.subscribe(v.email),
     onSuccess: (res) => {
-      setDone(res.message);
+      setDone(translateMessage(res.message));
       reset();
     },
     onError: (e) => toast.error(getErrorMessage(e)),
@@ -34,14 +35,14 @@ export function NewsletterForm({ dark, className }: { dark?: boolean; className?
     <form onSubmit={handleSubmit((v) => mutation.mutate(v))} className={className} noValidate>
       <div className={cn('flex gap-2 rounded-2xl p-1.5', dark ? 'bg-white/10 ring-1 ring-white/15' : 'bg-white ring-1 ring-slate-200')}>
         <label htmlFor={dark ? 'nl-dark' : 'nl'} className="sr-only">
-          Email address
+          {t('Email address')}
         </label>
         <div className="relative flex-1">
           <Mail className={cn('pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2', dark ? 'text-slate-400' : 'text-slate-400')} />
           <input
             id={dark ? 'nl-dark' : 'nl'}
             type="email"
-            placeholder="Enter your email"
+            placeholder={t('Enter your email')}
             autoComplete="email"
             aria-invalid={!!error}
             {...register('email')}
@@ -53,7 +54,7 @@ export function NewsletterForm({ dark, className }: { dark?: boolean; className?
           disabled={mutation.isPending}
           className={cn('h-11 shrink-0 rounded-xl px-5 text-sm font-semibold transition-colors disabled:opacity-60', dark ? 'bg-white text-slate-900 hover:bg-brand-50' : 'bg-slate-900 text-white hover:bg-brand-600')}
         >
-          {mutation.isPending ? 'Subscribing…' : 'Subscribe'}
+          {mutation.isPending ? t('Subscribing…') : t('Subscribe')}
         </button>
       </div>
       {error && <p className={cn('mt-2 text-xs font-medium', dark ? 'text-rose-300' : 'text-rose-600')}>{error}</p>}

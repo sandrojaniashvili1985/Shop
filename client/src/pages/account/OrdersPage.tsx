@@ -6,9 +6,10 @@ import { useOrders } from '@/features/account/hooks';
 import { useDocumentTitle } from '@/hooks';
 import { cn } from '@/lib/cn';
 import { pluralize } from '@/lib/format';
+import { t } from '@/lib/i18n';
 
 export default function OrdersPage() {
-  useDocumentTitle('My orders');
+  useDocumentTitle(t('My orders'));
   const [params, setParams] = useSearchParams();
   const page = Math.max(1, Number(params.get('page')) || 1);
   const { data, isPending, isError, refetch, isPlaceholderData } = useOrders(page);
@@ -21,8 +22,8 @@ export default function OrdersPage() {
   return (
     <div>
       <AccountPageHeader
-        title="Orders"
-        description={data && data.total > 0 ? `You’ve placed ${pluralize(data.total, 'order')} with us.` : 'Track, review and manage your purchases.'}
+        title={t('Orders')}
+        description={data && data.total > 0 ? t('You’ve placed {count} with us.', { count: pluralize(data.total, 'order') }) : t('Track, review and manage your purchases.')}
       />
       {isPending ? (
         <div className="space-y-4">
@@ -31,16 +32,16 @@ export default function OrdersPage() {
           ))}
         </div>
       ) : isError ? (
-        <ErrorState title="We couldn’t load your orders" onRetry={() => void refetch()} />
+        <ErrorState title={t('We couldn’t load your orders')} onRetry={() => void refetch()} />
       ) : data.items.length === 0 ? (
         <EmptyState
           className="rounded-2xl border border-dashed border-slate-200"
           image="/images/banners/empty-cart.svg"
-          title="No orders yet"
-          description="Once you place an order, you’ll be able to track it here."
+          title={t('No orders yet')}
+          description={t('Once you place an order, you’ll be able to track it here.')}
           action={
             <ButtonLink to="/shop" size="lg">
-              <Package className="size-4" /> Start shopping
+              <Package className="size-4" /> {t('Start shopping')}
             </ButtonLink>
           }
         />

@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { ProductSummary } from '@shop/shared';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 import { ProductCard, ProductCardSkeleton } from './ProductCard';
 
 /** Horizontally scrollable, snap-aligned row with arrow controls on desktop. */
@@ -28,7 +29,7 @@ export function Carousel({ children, className, itemClassName, ariaLabel }: { ch
 
   return (
     <div className={cn('relative', className)} role="region" aria-roledescription="carousel" aria-label={ariaLabel}>
-      <button className={cn(arrow, '-left-5')} onClick={() => scroll(-1)} disabled={edges.start} aria-label="Scroll left">
+      <button className={cn(arrow, '-left-5')} onClick={() => scroll(-1)} disabled={edges.start} aria-label={t('Scroll left')}>
         <ChevronLeft className="size-5" />
       </button>
       <div ref={ref} onScroll={update} className="scrollbar-none -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 sm:gap-6">
@@ -38,7 +39,7 @@ export function Carousel({ children, className, itemClassName, ariaLabel }: { ch
           </div>
         ))}
       </div>
-      <button className={cn(arrow, '-right-5')} onClick={() => scroll(1)} disabled={edges.end} aria-label="Scroll right">
+      <button className={cn(arrow, '-right-5')} onClick={() => scroll(1)} disabled={edges.end} aria-label={t('Scroll right')}>
         <ChevronRight className="size-5" />
       </button>
     </div>

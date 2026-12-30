@@ -5,6 +5,7 @@ import { AccountPageHeader, AddressDisplay, OrderCard, OrderCardSkeleton } from 
 import { useAddresses, useOrders } from '@/features/account/hooks';
 import { useWishlistIds } from '@/features/wishlist/hooks';
 import { useDocumentTitle } from '@/hooks';
+import { t } from '@/lib/i18n';
 
 function StatCard({ icon: Icon, label, value, to, loading }: { icon: LucideIcon; label: string; value: number; to: string; loading?: boolean }) {
   return (
@@ -24,16 +25,16 @@ function StatCard({ icon: Icon, label, value, to, loading }: { icon: LucideIcon;
 }
 
 const QUICK_LINKS = [
-  { to: '/account/orders', icon: Package, title: 'Track orders', text: 'View status & order history' },
-  { to: '/account/addresses', icon: MapPin, title: 'Addresses', text: 'Manage shipping addresses' },
-  { to: '/account/profile', icon: UserRound, title: 'Profile', text: 'Update your personal details' },
-  { to: '/account/security', icon: ShieldCheck, title: 'Security', text: 'Change your password' },
-  { to: '/wishlist', icon: Heart, title: 'Wishlist', text: 'Items you’ve saved for later' },
-  { to: '/shop', icon: ShoppingBag, title: 'Keep shopping', text: 'Discover new arrivals' },
+  { to: '/account/orders', icon: Package, title: t('Track orders'), text: t('View status & order history') },
+  { to: '/account/addresses', icon: MapPin, title: t('Addresses'), text: t('Manage shipping addresses') },
+  { to: '/account/profile', icon: UserRound, title: t('Profile'), text: t('Update your personal details') },
+  { to: '/account/security', icon: ShieldCheck, title: t('Security'), text: t('Change your password') },
+  { to: '/wishlist', icon: Heart, title: t('Wishlist'), text: t('Items you’ve saved for later') },
+  { to: '/shop', icon: ShoppingBag, title: t('Keep shopping'), text: t('Discover new arrivals') },
 ];
 
 export default function AccountOverviewPage() {
-  useDocumentTitle('My account');
+  useDocumentTitle(t('My account'));
   const orders = useOrders(1);
   const addresses = useAddresses();
   const wishlistIds = useWishlistIds();
@@ -42,20 +43,20 @@ export default function AccountOverviewPage() {
 
   return (
     <div className="space-y-10">
-      <section aria-label="Account statistics" className="grid gap-4 sm:grid-cols-3">
-        <StatCard icon={Package} label="Total orders" value={orders.data?.total ?? 0} to="/account/orders" loading={orders.isPending} />
-        <StatCard icon={Heart} label="Wishlist items" value={wishlistIds.size} to="/wishlist" />
-        <StatCard icon={MapPin} label="Saved addresses" value={addresses.data?.length ?? 0} to="/account/addresses" loading={addresses.isPending} />
+      <section aria-label={t('Account statistics')} className="grid gap-4 sm:grid-cols-3">
+        <StatCard icon={Package} label={t('Total orders')} value={orders.data?.total ?? 0} to="/account/orders" loading={orders.isPending} />
+        <StatCard icon={Heart} label={t('Wishlist items')} value={wishlistIds.size} to="/wishlist" />
+        <StatCard icon={MapPin} label={t('Saved addresses')} value={addresses.data?.length ?? 0} to="/account/addresses" loading={addresses.isPending} />
       </section>
 
       <section>
         <AccountPageHeader
-          title="Recent orders"
-          description="Your latest purchases at a glance."
+          title={t('Recent orders')}
+          description={t('Your latest purchases at a glance.')}
           action={
             recent.length > 0 && (
               <Link to="/account/orders" className="flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">
-                View all <ArrowRight className="size-4" />
+                {t('View all')} <ArrowRight className="size-4" />
               </Link>
             )
           }
@@ -66,14 +67,14 @@ export default function AccountOverviewPage() {
             <OrderCardSkeleton />
           </div>
         ) : orders.isError ? (
-          <ErrorState title="We couldn’t load your orders" onRetry={() => void orders.refetch()} />
+          <ErrorState title={t('We couldn’t load your orders')} onRetry={() => void orders.refetch()} />
         ) : recent.length === 0 ? (
           <EmptyState
             className="rounded-2xl border border-dashed border-slate-200 py-12"
             icon={<Package className="size-7" />}
-            title="No orders yet"
-            description="When you place an order, it will show up here."
-            action={<ButtonLink to="/shop">Start shopping</ButtonLink>}
+            title={t('No orders yet')}
+            description={t('When you place an order, it will show up here.')}
+            action={<ButtonLink to="/shop">{t('Start shopping')}</ButtonLink>}
           />
         ) : (
           <div className="space-y-4">
@@ -86,7 +87,7 @@ export default function AccountOverviewPage() {
 
       <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
         <section>
-          <AccountPageHeader title="Quick links" />
+          <AccountPageHeader title={t('Quick links')} />
           <ul className="grid gap-3 sm:grid-cols-2">
             {QUICK_LINKS.map(({ to, icon: Icon, title, text }) => (
               <li key={to}>
@@ -106,7 +107,7 @@ export default function AccountOverviewPage() {
           </ul>
         </section>
         <section>
-          <AccountPageHeader title="Default address" />
+          <AccountPageHeader title={t('Default address')} />
           <div className="rounded-2xl border border-slate-200 p-5">
             {addresses.isPending ? (
               <div className="space-y-2" aria-hidden>
@@ -118,18 +119,18 @@ export default function AccountOverviewPage() {
               <>
                 <div className="mb-2 flex items-center gap-2">
                   {defaultAddress.label && <span className="text-sm font-semibold text-slate-900">{defaultAddress.label}</span>}
-                  <Badge tone="brand">Default</Badge>
+                  <Badge tone="brand">{t('Default')}</Badge>
                 </div>
                 <AddressDisplay address={defaultAddress} />
                 <Link to="/account/addresses" className="mt-4 inline-flex text-sm font-semibold text-brand-600 hover:underline">
-                  Manage addresses
+                  {t('Manage addresses')}
                 </Link>
               </>
             ) : (
               <div className="text-sm text-slate-500">
-                <p>You haven’t saved an address yet.</p>
+                <p>{t('You haven’t saved an address yet.')}</p>
                 <Link to="/account/addresses" className="mt-3 inline-flex font-semibold text-brand-600 hover:underline">
-                  Add an address
+                  {t('Add an address')}
                 </Link>
               </div>
             )}

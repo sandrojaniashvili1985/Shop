@@ -5,13 +5,16 @@ All request/response bodies are JSON. Shared Zod schemas & DTO types live in [`s
 
 **Errors** always use the shape `ApiError`: `{ "message": string, "code"?: string, "details"?: { [field]: string[] } }`
 with status codes 400 (validation, `code: "VALIDATION_ERROR"` + `details`), 401 (unauthenticated), 403 (forbidden),
-404, 409 (conflict), 402 (payment declined), 429 (rate limited), 500.
+404, 409 (conflict), 429 (rate limited), 500, 502 (`PAYMENT_UNAVAILABLE`).
 
 **Auth** uses httpOnly cookies: `access_token` (JWT, 15 min, path `/`) and `refresh_token` (opaque random token,
 stored hashed in DB, 7 days, path `/api/auth`, rotated on every refresh). Cookies are `SameSite=Lax`, `Secure` in production.
 On `401` the client calls `POST /auth/refresh` once and retries.
 
-Money values are numbers (dollars, 2 decimals). Dates are ISO strings.
+Money values are numbers (Georgian lari, 2 decimals). Dates are ISO strings.
+
+`Accept-Language: ka` returns Georgian product and category texts where they exist. Error messages are in English; the
+client translates them.
 
 ## Auth — `/api/auth`
 | Method | Path | Body | Response |
@@ -23,7 +26,7 @@ Money values are numbers (dollars, 2 decimals). Dates are ISO strings.
 | GET | `/me` | – | `{ user: User }` |
 | POST | `/forgot-password` | `ForgotPasswordInput` | `{ message, devResetUrl? }` — same message whether or not the email exists; in non-production the reset URL (`${CLIENT_ORIGIN}/reset-password?token=…`) is logged and returned as `devResetUrl` |
 | POST | `/reset-password` | `ResetPasswordInput` | `{ message }` — token valid 1h, single use, revokes all refresh tokens |
-| POST | `/change-password` 🔒 | `ChangePasswordInput` | `{ message }` |
+| POST | `/change-password` 🔒 | `ChangePasswordInput` | `{ message }`; signs out every other device |
 
 Login/register/forgot/reset are rate limited.
 
@@ -93,13 +96,22 @@ Products with variants require `variantId` (400 otherwise).
 `POST /api/coupons/validate` `{ code, subtotal }` → `CouponResult` — 404 unknown/inactive/expired,
 400 when `subtotal < minSubtotal` (message mentions the minimum).
 
-## Orders — `/api/orders` 🔒
+## Payments — `/api/payments`
 | Method | Path | Notes |
 |---|---|---|
-| POST | `/` | `CheckoutInput` → `201 Order`. Server re-prices every item from DB, validates stock (409 with message naming the product), validates coupon, computes totals with shared `computeOrderTotals`, stores a snapshot of items/address, decrements product & variant stock, increments `soldCount`, clears the user's server cart — all in one transaction. Mock payment: card numbers ending in `0002` are declined (`402`). Stores only last 4 digits + brand (Visa/Mastercard/Amex/Discover/Card). `orderNumber` like `SH-240115-AB12`. |
-| GET | `/?page&limit` | `Paginated<Order>` (newest first, own orders) |
-| GET | `/:id` | `Order` (own only; admins any) |
-| POST | `/:id/cancel` | `Order` — only PENDING/PROCESSING; restocks items |
+| GET | `/options` | `PaymentOptions`: the methods that are switched on (`CARD`, `INSTALLMENT`, `COD`) and the client id for the bank's calculator |
+| POST | `/bog/callback` | Called by Bank of Georgia. The signature is checked against the bank's public key, then the payment's state is read from the bank's receipt |
+
+An order becomes `PAID` only from the bank's receipt, never from the redirect back to the site. Unpaid online orders
+are closed automatically and their stock is returned.
+
+## Orders — `/api/orders`
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/` | `CheckoutInput` → `201 PlacedOrder`. Works for guests too. The server re-prices every item, validates stock (409 naming the product) and the coupon, and reserves stock in one transaction. For `CARD` and `INSTALLMENT` the answer contains the address of the bank's page; 502 when the bank is unavailable |
+| GET | `/?page&limit` 🔒 | `Paginated<Order>` (newest first, own orders) |
+| GET | `/:id?token` | `Order`. Own orders, any order for admins, or a guest's order with the token from their link; 401 without either |
+| POST | `/:id/cancel` 🔒 | `Order` — only PENDING/PROCESSING and not paid online; restocks items |
 
 `estimatedDelivery` = createdAt + delivery method `maxDays` days (ISO string).
 
@@ -121,7 +133,7 @@ Products with variants require `variantId` (400 otherwise).
 ## Admin — `/api/admin` 🔒 ADMIN only
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/stats?range=7\|30\|90` | `AdminStats` (changes = % vs previous period; excludes CANCELLED orders from revenue) |
+| GET | `/stats?range=7\|30\|90` | `AdminStats` (changes = % vs previous period; excludes cancelled and unpaid online orders from revenue) |
 | GET | `/products?page&limit&q&category&status` | `Paginated<AdminProductRow>`; status = `active` \| `inactive` \| `lowstock` \| `outofstock` |
 | GET | `/products/:id` | `AdminProductDetail` |
 | POST | `/products` | `AdminProductInput` → `201 AdminProductDetail` (slug auto from name if empty, unique-ified; SKUs auto-generated; stock = sum of variants when variants exist) |
@@ -134,6 +146,7 @@ Products with variants require `variantId` (400 otherwise).
 | GET | `/orders?page&limit&status&q` | `Paginated<Order>` with `customer`; q matches orderNumber/email |
 | GET | `/orders/:id` | `Order` with `customer` |
 | PATCH | `/orders/:id/status` | `{ status }` → `Order` (cancelling restocks) |
+| POST | `/orders/:id/refund` | Full refund of an order paid online by card → `Order`; becomes `REFUNDED` when the bank confirms |
 | GET | `/users?page&limit&q` | `Paginated<AdminUserRow>` |
 | PATCH | `/users/:id/role` | `{ role }` → `AdminUserRow` (400 when changing own role) |
 | GET | `/reviews?page&limit&status=all\|pending\|approved` | `Paginated<AdminReviewRow>` |

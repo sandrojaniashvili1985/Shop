@@ -1,4 +1,4 @@
-import type { CouponType, DeliveryMethodId, OrderStatus, Role } from './constants';
+import type { CouponType, DeliveryMethodId, OrderStatus, PaymentMethod, PaymentStatus, Role } from './constants';
 
 export interface ApiError {
   message: string;
@@ -48,6 +48,9 @@ export interface Category {
   name: string;
   slug: string;
   description: string | null;
+  /** Georgian texts; sent to the admin panel only. */
+  nameKa?: string | null;
+  descriptionKa?: string | null;
   image: string | null;
   parentId: string | null;
   sortOrder: number;
@@ -184,6 +187,7 @@ export interface CouponResult {
 export interface OrderItem {
   id: string;
   productId: string | null;
+  variantId: string | null;
   productSlug: string;
   name: string;
   image: string;
@@ -205,8 +209,14 @@ export interface Order {
   total: number;
   couponCode: string | null;
   deliveryMethod: DeliveryMethodId;
-  paymentLast4: string;
-  paymentBrand: string;
+  paymentMethod: PaymentMethod;
+  paymentStatus: PaymentStatus;
+  /** Known only after a card payment, when the bank reports the masked card. */
+  paymentLast4: string | null;
+  paymentBrand: string | null;
+  installmentMonths: number | null;
+  /** The bank's page, while an online payment can still be completed. */
+  paymentUrl: string | null;
   notes: string | null;
   shippingAddress: Omit<Address, 'id' | 'isDefault' | 'label'>;
   items: OrderItem[];
@@ -214,6 +224,20 @@ export interface Order {
   createdAt: string;
   updatedAt: string;
   customer?: { id: string; email: string; firstName: string; lastName: string };
+}
+
+/** Response of `POST /orders`. */
+export interface PlacedOrder extends Order {
+  /** Send the customer here to pay (null for cash on delivery). */
+  redirectUrl: string | null;
+  /** Lets a guest open the order without an account. */
+  accessToken: string;
+}
+
+export interface PaymentOptions {
+  methods: PaymentMethod[];
+  /** Public client id for the bank's instalment calculator, when instalments are on. */
+  installmentClientId: string | null;
 }
 
 /* ------------------------------ Admin ----------------------------- */
@@ -250,6 +274,9 @@ export interface AdminProductRow {
 }
 
 export interface AdminProductDetail extends ProductDetail {
+  nameKa: string | null;
+  shortDescriptionKa: string | null;
+  descriptionKa: string | null;
   categoryId: string;
   brandId: string;
 }

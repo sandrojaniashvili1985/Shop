@@ -1,3 +1,4 @@
+import type { Prisma } from '@prisma/client';
 import type { AdminBrandInput, AdminCategoryInput, Brand, Category } from '@shop/shared';
 import { badRequest, conflict, notFound } from '../../lib/errors';
 import { toBrand, toCategory } from '../../lib/mappers';
@@ -8,10 +9,16 @@ import { descendantIds, loadCategoryTree } from '../categories/categories.servic
 
 /* --------------------------- Categories --------------------------- */
 
+const adminCategory = (c: Prisma.CategoryGetPayload<{ include: { _count: { select: { products: true } } } }>): Category => ({
+  ...toCategory(c, { productCount: c._count.products, children: [] }),
+  nameKa: c.nameKa,
+  descriptionKa: c.descriptionKa,
+});
+
 async function categoryWithCount(id: string): Promise<Category> {
   const c = await prisma.category.findUnique({ where: { id }, include: { _count: { select: { products: true } } } });
   if (!c) throw notFound('Category not found');
-  return toCategory(c, { productCount: c._count.products, children: [] });
+  return adminCategory(c);
 }
 
 export async function listCategories(): Promise<Category[]> {
@@ -19,7 +26,7 @@ export async function listCategories(): Promise<Category[]> {
     include: { _count: { select: { products: true } } },
     orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
   });
-  return records.map((c) => toCategory(c, { productCount: c._count.products, children: [] }));
+  return records.map(adminCategory);
 }
 
 async function categorySlug(input: AdminCategoryInput, currentId?: string) {
@@ -40,6 +47,8 @@ const categoryFields = (input: AdminCategoryInput, slug: string) => ({
   name: input.name,
   slug,
   description: input.description || null,
+  nameKa: input.nameKa || null,
+  descriptionKa: input.descriptionKa || null,
   image: input.image || null,
   parentId: input.parentId || null,
   sortOrder: input.sortOrder,

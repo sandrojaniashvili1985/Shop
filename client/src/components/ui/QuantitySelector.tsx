@@ -1,5 +1,6 @@
 import { Minus, Plus } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 
 interface QuantitySelectorProps {
   value: number;
@@ -20,9 +21,9 @@ export function QuantitySelector({ value, onChange, min = 1, max, size = 'md', d
     <div
       className={cn('inline-flex items-center overflow-hidden rounded-xl border border-slate-300 bg-white', className)}
       role="group"
-      aria-label="Quantity"
+      aria-label={t('Quantity')}
     >
-      <button type="button" className={btn} onClick={() => onChange(value - 1)} disabled={disabled || value <= min} aria-label="Decrease quantity">
+      <button type="button" className={btn} onClick={() => onChange(value - 1)} disabled={disabled || value <= min} aria-label={t('Decrease quantity')}>
         <Minus className="size-4" />
       </button>
       <input
@@ -32,7 +33,7 @@ export function QuantitySelector({ value, onChange, min = 1, max, size = 'md', d
         min={min}
         max={max}
         disabled={disabled}
-        aria-label="Quantity"
+        aria-label={t('Quantity')}
         onChange={(e) => {
           const next = Number(e.target.value);
           if (Number.isFinite(next)) onChange(Math.max(min, Math.min(max, Math.round(next))));
@@ -42,7 +43,7 @@ export function QuantitySelector({ value, onChange, min = 1, max, size = 'md', d
           size === 'sm' ? 'h-8' : 'h-11 w-12',
         )}
       />
-      <button type="button" className={btn} onClick={() => onChange(value + 1)} disabled={disabled || value >= max} aria-label="Increase quantity">
+      <button type="button" className={btn} onClick={() => onChange(value + 1)} disabled={disabled || value >= max} aria-label={t('Increase quantity')}>
         <Plus className="size-4" />
       </button>
     </div>

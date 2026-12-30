@@ -1,5 +1,6 @@
 import { cn } from '@/lib/cn';
 import { formatPrice } from '@/lib/format';
+import { t } from '@/lib/i18n';
 
 interface PriceProps {
   price: number;
@@ -22,17 +23,17 @@ export function Price({ price, compareAtPrice, size = 'md', className, showSavin
   return (
     <div className={cn('flex flex-wrap items-baseline gap-x-2 gap-y-0.5', className)}>
       <span className={cn('font-bold tracking-tight', main, onSale ? 'text-sale' : 'text-slate-900')}>
-        <span className="sr-only">{onSale ? 'Sale price' : 'Price'}: </span>
+        <span className="sr-only">{onSale ? t('Sale price') : t('Price')}: </span>
         {formatPrice(price)}
       </span>
       {onSale && (
         <span className={cn('text-slate-400 line-through', sub)}>
-          <span className="sr-only">Original price: </span>
+          <span className="sr-only">{t('Original price:')} </span>
           {formatPrice(compareAtPrice)}
         </span>
       )}
       {onSale && showSavings && (
-        <span className="text-sm font-semibold text-emerald-600">You save {formatPrice(compareAtPrice - price)}</span>
+        <span className="text-sm font-semibold text-emerald-600">{t('You save {price}', { price: formatPrice(compareAtPrice - price) })}</span>
       )}
     </div>
   );

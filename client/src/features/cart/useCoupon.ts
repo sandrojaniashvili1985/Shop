@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CouponResult } from '@shop/shared';
 import { ordersApi } from '@/api/endpoints';
 import { getErrorMessage, getErrorStatus } from '@/api/client';
+import { t } from '@/lib/i18n';
 import { toast } from '@/stores/toastStore';
 
 /** sessionStorage key holding the applied coupon code, shared by the cart and checkout pages. */
@@ -55,7 +56,7 @@ export function useCoupon(subtotal: number) {
     const status = getErrorStatus(validation.error);
     if ((status === 400 || status === 404) && droppedRef.current !== code) {
       droppedRef.current = code;
-      toast.warning(`Coupon ${code} was removed`, { description: getErrorMessage(validation.error) });
+      toast.warning(t('Coupon {code} was removed', { code }), { description: getErrorMessage(validation.error) });
       setCode(null);
     }
   }, [code, validation.isError, validation.error, setCode]);
@@ -66,7 +67,7 @@ export function useCoupon(subtotal: number) {
       queryClient.setQueryData(couponKey(result.code, subtotal), result);
       droppedRef.current = null;
       setCode(result.code);
-      toast.success(`Coupon ${result.code} applied`, { description: result.description });
+      toast.success(t('Coupon {code} applied', { code: result.code }), { description: result.description });
     },
   });
 
@@ -86,7 +87,7 @@ export function useCoupon(subtotal: number) {
     isValidating: !!code && validation.isFetching,
     apply: apply.mutate,
     isApplying: apply.isPending,
-    applyError: apply.isError ? getErrorMessage(apply.error, 'This coupon code is invalid') : null,
+    applyError: apply.isError ? getErrorMessage(apply.error, t('This coupon code is invalid')) : null,
     resetApplyError: resetApply,
     remove,
   };

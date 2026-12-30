@@ -1,6 +1,7 @@
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 
-export function Spinner({ className, label = 'Loading' }: { className?: string; label?: string }) {
+export function Spinner({ className, label = t('Loading') }: { className?: string; label?: string }) {
   return (
     <svg className={cn('size-5 animate-spin', className)} viewBox="0 0 24 24" fill="none" role="status" aria-label={label}>
       <circle className="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />

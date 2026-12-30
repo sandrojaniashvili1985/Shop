@@ -4,15 +4,16 @@ import { Breadcrumbs } from '@/components/ui';
 import { useLogout } from '@/features/auth/hooks';
 import { cn } from '@/lib/cn';
 import { formatDate } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { useAuthStore } from '@/stores/authStore';
 import { toast } from '@/stores/toastStore';
 
 const NAV: { to: string; label: string; icon: LucideIcon; end?: boolean }[] = [
-  { to: '/account', label: 'Overview', icon: House, end: true },
-  { to: '/account/orders', label: 'Orders', icon: Package },
-  { to: '/account/addresses', label: 'Addresses', icon: MapPin },
-  { to: '/account/profile', label: 'Profile', icon: UserRound },
-  { to: '/account/security', label: 'Security', icon: ShieldCheck },
+  { to: '/account', label: t('Overview'), icon: House, end: true },
+  { to: '/account/orders', label: t('Orders'), icon: Package },
+  { to: '/account/addresses', label: t('Addresses'), icon: MapPin },
+  { to: '/account/profile', label: t('Profile'), icon: UserRound },
+  { to: '/account/security', label: t('Security'), icon: ShieldCheck },
 ];
 
 function initials(firstName?: string, lastName?: string) {
@@ -29,7 +30,7 @@ export default function AccountLayout() {
     void logout
       .mutateAsync()
       .catch(() => undefined)
-      .finally(() => toast.info('You’ve been signed out', { description: 'See you again soon!' }));
+      .finally(() => toast.info(t('You’ve been signed out'), { description: t('See you again soon!') }));
   };
 
   const itemClass = ({ isActive }: { isActive: boolean }) =>
@@ -40,7 +41,7 @@ export default function AccountLayout() {
 
   return (
     <div className="container-page py-8 sm:py-12">
-      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'My account' }]} />
+      <Breadcrumbs items={[{ label: t('Home'), to: '/' }, { label: t('My account') }]} />
 
       <header className="mt-5 flex flex-wrap items-center gap-4 sm:gap-5">
         <span
@@ -54,16 +55,16 @@ export default function AccountLayout() {
           )}
         </span>
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Hi, {user?.firstName ?? 'there'}</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{user ? t('Hi, {firstName}', { firstName: user.firstName }) : t('Hi there')}</h1>
           <p className="truncate text-sm text-slate-500">
             {user?.email}
-            {user?.createdAt && <span className="hidden sm:inline"> · Member since {formatDate(user.createdAt)}</span>}
+            {user?.createdAt && <span className="hidden sm:inline"> {t('· Member since {createdAt}', { createdAt: formatDate(user.createdAt) })}</span>}
           </p>
         </div>
       </header>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[240px_1fr] xl:gap-12">
-        <nav aria-label="Account" className="lg:sticky lg:top-24 lg:self-start">
+        <nav aria-label={t('Account')} className="lg:sticky lg:top-24 lg:self-start">
           <ul className="scrollbar-none -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 lg:flex-col lg:overflow-visible lg:rounded-2xl lg:border lg:border-slate-200 lg:p-2">
             {NAV.map(({ to, label, icon: Icon, end }) => (
               <li key={to}>
@@ -81,7 +82,7 @@ export default function AccountLayout() {
                 className="flex w-full shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-rose-50 hover:text-rose-600"
               >
                 <LogOut className="size-4.5" aria-hidden />
-                Sign out
+                {t('Sign out')}
               </button>
             </li>
           </ul>

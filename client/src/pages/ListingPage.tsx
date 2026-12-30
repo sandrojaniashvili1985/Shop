@@ -12,6 +12,8 @@ import { ListingToolbar } from '@/features/catalog/ListingToolbar';
 import { useListingData, useListingViewMode, type ListingViewMode } from '@/features/catalog/useListingData';
 import { useProductFilters, type ListingMode } from '@/features/catalog/useProductFilters';
 import { useDocumentTitle, useMediaQuery } from '@/hooks';
+import { formatNumber, pluralize } from '@/lib/format';
+import { t, tx } from '@/lib/i18n';
 
 function findParent(tree: Category[] | undefined, slug: string, parent?: Category): Category | undefined {
   for (const c of tree ?? []) {
@@ -23,11 +25,11 @@ function findParent(tree: Category[] | undefined, slug: string, parent?: Categor
 }
 
 const MODE_TITLES: Record<ListingMode, string> = {
-  shop: 'Shop',
-  category: 'Category',
-  deals: 'Deals',
-  new: 'New Arrivals',
-  search: 'Search',
+  shop: t('Shop'),
+  category: t('Category'),
+  deals: t('Deals'),
+  new: t('New Arrivals'),
+  search: t('Search'),
 };
 
 export default function ListingPage({ mode }: { mode: 'shop' | 'category' | 'deals' | 'new' | 'search' }) {
@@ -50,7 +52,7 @@ export default function ListingPage({ mode }: { mode: 'shop' | 'category' | 'dea
     mode === 'category'
       ? category?.name
       : (mode === 'search' || mode === 'shop') && filters.q
-        ? `Results for “${filters.q}”`
+        ? t('Results for “{q}”', { q: filters.q })
         : MODE_TITLES[mode];
   useDocumentTitle(title);
 
@@ -81,13 +83,13 @@ export default function ListingPage({ mode }: { mode: 'shop' | 'category' | 'dea
         <EmptyState
           className="py-24"
           image="/images/banners/not-found.svg"
-          title="We couldn’t find that category"
-          description="It may have been renamed or removed. Browse the full catalog or pick another category."
+          title={t('We couldn’t find that category')}
+          description={t('It may have been renamed or removed. Browse the full catalog or pick another category.')}
           action={
             <>
-              <ButtonLink to="/shop">Shop all products</ButtonLink>
+              <ButtonLink to="/shop">{t('Shop all products')}</ButtonLink>
               <ButtonLink to="/" variant="outline">
-                Back to home
+                {t('Back to home')}
               </ButtonLink>
             </>
           }
@@ -99,17 +101,15 @@ export default function ListingPage({ mode }: { mode: 'shop' | 'category' | 'dea
   let countLabel: ReactNode;
   if (data.isLoading) countLabel = <Skeleton className="h-4 w-48" />;
   else if (data.isError) countLabel = null;
-  else if (data.total === 0) countLabel = 'No products';
+  else if (data.total === 0) countLabel = t('No products found');
   else {
     const start = viewMode === 'pagination' ? (data.page - 1) * data.limit + 1 : 1;
     const end = viewMode === 'pagination' ? Math.min(data.page * data.limit, data.total) : data.products.length;
     countLabel = (
       <>
-        Showing{' '}
-        <strong className="font-semibold text-slate-900">
-          {start.toLocaleString()}–{end.toLocaleString()}
-        </strong>{' '}
-        of <strong className="font-semibold text-slate-900">{data.total.toLocaleString()}</strong> products
+        {tx('Showing {strong} of {strong2} products', { strong: <strong className="font-semibold text-slate-900">
+          {formatNumber(start)}–{formatNumber(end)}
+        </strong>, strong2: <strong className="font-semibold text-slate-900">{formatNumber(data.total)}</strong> })}
       </>
     );
   }
@@ -134,13 +134,13 @@ export default function ListingPage({ mode }: { mode: 'shop' | 'category' | 'dea
         )}
 
         <div className="grid gap-10 lg:grid-cols-[264px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]">
-          <aside className="hidden lg:block" aria-label="Product filters">
+          <aside className="hidden lg:block" aria-label={t('Product filters')}>
             <div className="scrollbar-none sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 pr-2">
               <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-base font-semibold text-slate-900">Filters</h2>
+                <h2 className="text-base font-semibold text-slate-900">{t('Filters')}</h2>
                 {activeCount > 0 && (
                   <button type="button" onClick={clearAll} className="text-xs font-semibold text-brand-600 hover:underline">
-                    Clear all ({activeCount})
+                    {t('Clear all ({activeCount})', { activeCount })}
                   </button>
                 )}
               </div>
@@ -148,7 +148,7 @@ export default function ListingPage({ mode }: { mode: 'shop' | 'category' | 'dea
             </div>
           </aside>
 
-          <section aria-label="Products" className="min-w-0">
+          <section aria-label={t('Products')} className="min-w-0">
             <ListingToolbar api={api} viewMode={viewMode} onViewModeChange={changeViewMode} onOpenFilters={() => setDrawerOpen(true)} />
             <div className="mt-4 empty:hidden">
               <ActiveFilters mode={mode} api={api} facets={data.facets} />
@@ -172,14 +172,14 @@ export default function ListingPage({ mode }: { mode: 'shop' | 'category' | 'dea
         open={drawerOpen && !isDesktop}
         onClose={() => setDrawerOpen(false)}
         side="left"
-        title="Filters"
+        title={t('Filters')}
         footer={
           <div className="flex gap-3">
             <Button variant="outline" onClick={clearAll} disabled={activeCount === 0}>
-              Clear all
+              {t('Clear all')}
             </Button>
             <Button fullWidth onClick={() => setDrawerOpen(false)} loading={data.isLoading || data.isRefreshing}>
-              {data.isLoading || data.isRefreshing ? 'Updating…' : `Show ${data.total.toLocaleString()} result${data.total === 1 ? '' : 's'}`}
+              {data.isLoading || data.isRefreshing ? t('Updating…') : t('Show {count}', { count: pluralize(data.total, 'result') })}
             </Button>
           </div>
         }

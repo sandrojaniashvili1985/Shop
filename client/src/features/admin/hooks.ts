@@ -13,6 +13,7 @@ import type {
 import { adminApi, type AdminListParams } from '@/api/endpoints';
 import { getErrorMessage } from '@/api/client';
 import { qk } from '@/api/queryKeys';
+import { t } from '@/lib/i18n';
 import { toast } from '@/stores/toastStore';
 
 export const ADMIN_PAGE_SIZE = 20;
@@ -107,7 +108,7 @@ export function useSaveProduct() {
   const queryClient = useQueryClient();
   return useAdminMutation<AdminProductDetail, { id?: string; body: AdminProductInput }>({
     mutationFn: ({ id, body }) => (id ? adminApi.updateProduct(id, body) : adminApi.createProduct(body)),
-    success: (_, { id }) => (id ? 'Product saved' : 'Product created'),
+    success: (_, { id }) => (id ? t('Product saved') : t('Product created')),
     invalidate: CATALOG_KEYS,
     toastError: false,
     onSuccess: (product) => queryClient.setQueryData(qk.admin.product(product.id), product),
@@ -117,14 +118,14 @@ export function useSaveProduct() {
 export const useDeleteProduct = () =>
   useAdminMutation<unknown, { id: string; name: string }>({
     mutationFn: ({ id }) => adminApi.deleteProduct(id),
-    success: (_, { name }) => `“${name}” deleted`,
+    success: (_, { name }) => t('“{value}” deleted', { value: name }),
     invalidate: CATALOG_KEYS,
   });
 
 export const useUploadImage = () =>
   useMutation({
     mutationFn: (file: File) => adminApi.upload(file),
-    onError: (error) => toast.error(getErrorMessage(error, 'Upload failed')),
+    onError: (error) => toast.error(getErrorMessage(error, t('Upload failed'))),
   });
 
 /* ------------------------------- Categories ------------------------------- */
@@ -135,7 +136,7 @@ export const useSaveCategory = () =>
   useAdminMutation({
     mutationFn: ({ id, body }: { id?: string; body: AdminCategoryInput }) =>
       id ? adminApi.updateCategory(id, body) : adminApi.createCategory(body),
-    success: (_, { id }) => (id ? 'Category updated' : 'Category created'),
+    success: (_, { id }) => (id ? t('Category updated') : t('Category created')),
     invalidate: CATALOG_KEYS,
     toastError: false,
   });
@@ -143,7 +144,7 @@ export const useSaveCategory = () =>
 export const useDeleteCategory = () =>
   useAdminMutation({
     mutationFn: ({ id }: { id: string; name: string }) => adminApi.deleteCategory(id),
-    success: (_, { name }) => `“${name}” deleted`,
+    success: (_, { name }) => t('“{value}” deleted', { value: name }),
     invalidate: CATALOG_KEYS,
   });
 
@@ -155,7 +156,7 @@ export const useSaveBrand = () =>
   useAdminMutation({
     mutationFn: ({ id, body }: { id?: string; body: AdminBrandInput }) =>
       id ? adminApi.updateBrand(id, body) : adminApi.createBrand(body),
-    success: (_, { id }) => (id ? 'Brand updated' : 'Brand created'),
+    success: (_, { id }) => (id ? t('Brand updated') : t('Brand created')),
     invalidate: CATALOG_KEYS,
     toastError: false,
   });
@@ -163,7 +164,7 @@ export const useSaveBrand = () =>
 export const useDeleteBrand = () =>
   useAdminMutation({
     mutationFn: ({ id }: { id: string; name: string }) => adminApi.deleteBrand(id),
-    success: (_, { name }) => `“${name}” deleted`,
+    success: (_, { name }) => t('“{value}” deleted', { value: name }),
     invalidate: CATALOG_KEYS,
   });
 
@@ -179,9 +180,19 @@ export function useUpdateOrderStatus() {
   const queryClient = useQueryClient();
   return useAdminMutation({
     mutationFn: ({ id, status }: { id: string; status: OrderStatus }) => adminApi.updateOrderStatus(id, status),
-    success: (order) => `Order ${order.orderNumber} updated`,
+    success: (order) => t('Order {orderNumber} updated', { orderNumber: order.orderNumber }),
     // Cancelling restocks products, and customers see their own order caches.
     invalidate: [['orders'], ['products'], qk.home],
+    onSuccess: (order) => queryClient.setQueryData(qk.admin.order(order.id), order),
+  });
+}
+
+export function useRefundOrder() {
+  const queryClient = useQueryClient();
+  return useAdminMutation({
+    mutationFn: (id: string) => adminApi.refundOrder(id),
+    success: (order) =>
+      order.paymentStatus === 'REFUNDED' ? t('Payment refunded') : t('Refund requested. The status changes once the bank confirms it.'),
     onSuccess: (order) => queryClient.setQueryData(qk.admin.order(order.id), order),
   });
 }
@@ -194,7 +205,8 @@ export const useAdminUsers = (params: AdminListParams) =>
 export const useUpdateUserRole = () =>
   useAdminMutation({
     mutationFn: ({ id, role }: { id: string; role: Role }) => adminApi.updateUserRole(id, role),
-    success: (user) => `${user.firstName} ${user.lastName} is now ${user.role === 'ADMIN' ? 'an admin' : 'a customer'}`,
+    success: (user) =>
+      user.role === 'ADMIN' ? t('{firstName} {lastName} is now an admin', { firstName: user.firstName, lastName: user.lastName }) : t('{firstName} {lastName} is now a customer', { firstName: user.firstName, lastName: user.lastName }),
   });
 
 /* --------------------------------- Reviews --------------------------------- */
@@ -205,14 +217,14 @@ export const useAdminReviews = (params: AdminListParams) =>
 export const useModerateReview = () =>
   useAdminMutation({
     mutationFn: ({ id, isApproved }: { id: string; isApproved: boolean }) => adminApi.moderateReview(id, isApproved),
-    success: (review) => (review.isApproved ? 'Review approved' : 'Review hidden'),
+    success: (review) => (review.isApproved ? t('Review approved') : t('Review hidden')),
     invalidate: [['products'], qk.home],
   });
 
 export const useDeleteReview = () =>
   useAdminMutation({
     mutationFn: (id: string) => adminApi.deleteReview(id),
-    success: 'Review deleted',
+    success: t('Review deleted'),
     invalidate: [['products'], qk.home],
   });
 
@@ -224,14 +236,14 @@ export const useSaveCoupon = () =>
   useAdminMutation({
     mutationFn: ({ id, body }: { id?: string; body: AdminCouponInput }) =>
       id ? adminApi.updateCoupon(id, body) : adminApi.createCoupon(body),
-    success: (coupon, { id }) => `${coupon.code} ${id ? 'updated' : 'created'}`,
+    success: (coupon, { id }) => (id ? t('{code} updated', { code: coupon.code }) : t('{code} created', { code: coupon.code })),
     toastError: false,
   });
 
 export const useDeleteCoupon = () =>
   useAdminMutation({
     mutationFn: ({ id }: { id: string; code: string }) => adminApi.deleteCoupon(id),
-    success: (_, { code }) => `${code} deleted`,
+    success: (_, { code }) => t('{code} deleted', { code }),
   });
 
 /* --------------------------------- Messages --------------------------------- */

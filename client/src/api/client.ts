@@ -1,10 +1,11 @@
 import axios, { AxiosError, type AxiosRequestConfig } from 'axios';
 import type { ApiError } from '@shop/shared';
+import { locale, t, translateMessage } from '@/lib/i18n';
 
 export const api = axios.create({
   baseURL: '/api',
   withCredentials: true,
-  headers: { 'Content-Type': 'application/json' },
+  headers: { 'Content-Type': 'application/json', 'Accept-Language': locale },
   timeout: 20_000,
 });
 
@@ -48,12 +49,13 @@ api.interceptors.response.use(
   },
 );
 
-export function getErrorMessage(error: unknown, fallback = 'Something went wrong. Please try again.') {
+export function getErrorMessage(error: unknown, fallback = t('Something went wrong. Please try again.')) {
   if (axios.isAxiosError<ApiError>(error)) {
-    if (!error.response) return 'Network error — please check your connection.';
-    return error.response.data?.message ?? fallback;
+    if (!error.response) return t('Network error — please check your connection.');
+    const message = error.response.data?.message;
+    return message ? translateMessage(message) : fallback;
   }
-  if (error instanceof Error) return error.message;
+  if (error instanceof Error) return translateMessage(error.message);
   return fallback;
 }
 
@@ -62,5 +64,6 @@ export function getErrorStatus(error: unknown) {
 }
 
 export function getFieldErrors(error: unknown): Record<string, string[]> | undefined {
-  return axios.isAxiosError<ApiError>(error) ? error.response?.data?.details : undefined;
+  const details = axios.isAxiosError<ApiError>(error) ? error.response?.data?.details : undefined;
+  return details && Object.fromEntries(Object.entries(details).map(([field, messages]) => [field, messages.map(translateMessage)]));
 }

@@ -23,9 +23,10 @@ dashboard, backed by a real REST API and PostgreSQL.
   info. Also shows related products and recently viewed items.
 - **Cart & wishlist:** guests keep their cart and wishlist in the browser, and they are merged into the
   account when the guest signs in. Includes a slide-out mini cart, a free-shipping progress bar and coupons.
-- **Checkout:** four steps (shipping → delivery → payment → review) with saved addresses and a mock card payment
-  (card numbers are checked with Zod and the Luhn algorithm). The server recalculates every price and reserves
+- **Checkout:** four steps (shipping → delivery → payment → review), with or without an account. Payment by card or
+  instalments on Bank of Georgia's own page, or cash on delivery. The server recalculates every price and reserves
   stock in a single transaction.
+- **Languages:** Georgian (default) and English. Texts are in `client/src/locales/ka/`; a test fails when one is missing.
 - **Account:** overview, orders with a status timeline, order cancellation, "buy again", saved addresses,
   profile and password change.
 - **Auth:** register, login, logout, forgot/reset password (in development the reset link is printed to the
@@ -51,15 +52,17 @@ npm run db:seed                  # seeds ~100 products, users, reviews, orders, 
 npm run dev                      # API on :4000 + web app on http://localhost:5173
 ```
 
-### Demo accounts
+### Demo accounts (local development only)
+
+`npm run db:seed` **deletes everything** in the database first, and refuses to run on a remote one.
 
 | Role | Email | Password |
 |---|---|---|
 | Admin | `admin@shop.dev` | `Admin123!` |
 | Customer | `customer@shop.dev` | `Customer123!` |
 
-Coupons: `WELCOME10` (10% off), `SUMMER15` (15% off over $50), `SAVE20` ($20 off over $150).
-Test card: `4242 4242 4242 4242`, any future expiry, any CVC. Cards ending in `0002` are declined.
+Coupons: `WELCOME10` (10% off), `SUMMER15` (15% off over 50 ₾), `SAVE20` (20 ₾ off over 150 ₾).
+Card payment appears once `BOG_CLIENT_ID` and `BOG_CLIENT_SECRET` are set; without them only cash on delivery is offered.
 
 ## Scripts (repo root)
 
@@ -73,7 +76,8 @@ Test card: `4242 4242 4242 4242`, any future expiry, any CVC. Cards ending in `0
 | `npm run db:up` / `db:down` | Start or stop the Postgres container |
 | `npm run db:migrate` / `db:seed` / `db:reset` | Prisma migrate, seed, or full reset |
 
-In production, set `NODE_ENV=production`, run `npm run build`, then `npm start -w server`. The API then also serves
+For production see [docs/DEPLOY.md](docs/DEPLOY.md) (in Georgian). In short: set `NODE_ENV=production`, run `npm run build`, then
+`npm start -w server`, which also applies database migrations. The API then also serves
 `client/dist` (single-page-app fallback included).
 
 ### Notes for WSL users

@@ -4,6 +4,7 @@ import { FREE_SHIPPING_THRESHOLD, RETURN_POLICY_DAYS, type ProductDetail } from 
 import { Tabs } from '@/components/ui';
 import { ReviewsSection } from '@/features/reviews/ReviewsSection';
 import { formatPrice } from '@/lib/format';
+import { t, tx } from '@/lib/i18n';
 import { deliveryEstimates } from './delivery';
 
 export type ProductTabId = 'description' | 'specs' | 'reviews' | 'shipping';
@@ -25,11 +26,11 @@ function Description({ text }: { text: string }) {
 }
 
 function Specs({ specs }: { specs: ProductDetail['specs'] }) {
-  if (!specs.length) return <p className="text-sm text-slate-500">No specifications available for this product.</p>;
+  if (!specs.length) return <p className="text-sm text-slate-500">{t('No specifications available for this product.')}</p>;
   return (
     <div className="max-w-3xl overflow-hidden rounded-2xl border border-slate-200">
       <table className="w-full text-sm">
-        <caption className="sr-only">Product specifications</caption>
+        <caption className="sr-only">{t('Product specifications')}</caption>
         <tbody>
           {specs.map((s, i) => (
             <tr key={`${s.key}-${i}`} className="odd:bg-slate-50 even:bg-white">
@@ -51,7 +52,7 @@ function ShippingReturns() {
     <div className="grid max-w-4xl gap-8 md:grid-cols-2">
       <div>
         <h3 className="flex items-center gap-2 font-semibold text-slate-900">
-          <Truck className="size-5 text-brand-600" /> Shipping
+          <Truck className="size-5 text-brand-600" /> {t('Shipping')}
         </h3>
         <ul className="mt-4 divide-y divide-slate-100 rounded-2xl border border-slate-200">
           {methods.map((m) => (
@@ -59,7 +60,7 @@ function ShippingReturns() {
               <div>
                 <p className="font-medium text-slate-900">{m.label}</p>
                 <p className="text-xs text-slate-500">
-                  {m.description} · est. {m.window}
+                  {t('{description} · est. {window}', { description: m.description, window: m.window })}
                 </p>
               </div>
               <span className="font-semibold text-slate-700">{formatPrice(m.price)}</span>
@@ -67,22 +68,21 @@ function ShippingReturns() {
           ))}
         </ul>
         <p className="mt-3 text-sm text-slate-600">
-          Standard delivery is <strong>free</strong> on orders over {formatPrice(FREE_SHIPPING_THRESHOLD)}. Orders placed before 2pm on
-          business days ship the same day.
+          {tx('Standard delivery is {strong} on orders over {freeShippingThreshold}. Orders placed before 2pm on business days ship the same day.', { strong: <strong>{t('free')}</strong>, freeShippingThreshold: formatPrice(FREE_SHIPPING_THRESHOLD) })}
         </p>
       </div>
       <div>
         <h3 className="flex items-center gap-2 font-semibold text-slate-900">
-          <RotateCcw className="size-5 text-brand-600" /> Returns & exchanges
+          <RotateCcw className="size-5 text-brand-600" /> {t('Returns & exchanges')}
         </h3>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate-600 marker:text-slate-300">
-          <li>Free returns within {RETURN_POLICY_DAYS} days of delivery.</li>
-          <li>Items must be unused, with original tags and packaging.</li>
-          <li>Refunds are issued to your original payment method within 5–7 business days.</li>
-          <li>Exchanges for a different size or color are always free.</li>
+          <li>{t('Free returns within {returnPolicyDays} days of delivery.', { returnPolicyDays: RETURN_POLICY_DAYS })}</li>
+          <li>{t('Items must be unused, with original tags and packaging.')}</li>
+          <li>{t('Refunds are issued to your original payment method within 5–7 business days.')}</li>
+          <li>{t('Exchanges for a different size or color are always free.')}</li>
         </ul>
         <Link to="/about#returns" className="mt-4 inline-block text-sm font-semibold text-brand-600 hover:underline">
-          Read the full return policy
+          {t('Read the full return policy')}
         </Link>
       </div>
     </div>
@@ -95,19 +95,18 @@ export function ProductDetailsTabs({ product, activeTab, tabsKey }: { product: P
       key={tabsKey}
       defaultTab={activeTab}
       items={[
-        { id: 'description', label: 'Description', content: <Description text={product.description} /> },
-        { id: 'specs', label: 'Specifications', content: <Specs specs={product.specs} /> },
+        { id: 'description', label: t('Description'), content: <Description text={product.description} /> },
+        { id: 'specs', label: t('Specifications'), content: <Specs specs={product.specs} /> },
         {
           id: 'reviews',
           label: (
             <span className="flex items-center gap-2">
-              Reviews
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">{product.reviewCount}</span>
+              {tx('Reviews{span}', { span: <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">{product.reviewCount}</span> })}
             </span>
           ),
           content: <ReviewsSection product={product} />,
         },
-        { id: 'shipping', label: 'Shipping & Returns', content: <ShippingReturns /> },
+        { id: 'shipping', label: t('Shipping & Returns'), content: <ShippingReturns /> },
       ]}
     />
   );

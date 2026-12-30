@@ -9,6 +9,7 @@ import { badRequest, conflict, notFound } from '../../lib/errors';
 import { toAdminCoupon, toContactMessage, toMoney, toReview, toUser } from '../../lib/mappers';
 import { paginate, paginated } from '../../lib/pagination';
 import { prisma } from '../../lib/prisma';
+import { soldOrderWhere } from './stats.service';
 import { recalculateProductRating } from '../products/reviews.service';
 
 /* ------------------------------ Users ----------------------------- */
@@ -18,10 +19,11 @@ const userInclude = { _count: { select: { orders: true } } } satisfies Prisma.Us
 async function spentByUser(userIds: string[]) {
   const groups = await prisma.order.groupBy({
     by: ['userId'],
-    where: { userId: { in: userIds }, status: { not: 'CANCELLED' } },
+    where: { userId: { in: userIds }, ...soldOrderWhere },
     _sum: { total: true },
   });
-  return new Map(groups.map((g) => [g.userId, g._sum.total ? toMoney(g._sum.total) : 0]));
+  // Guest orders have no user and are never selected here.
+  return new Map(groups.map((g) => [g.userId ?? '', g._sum.total ? toMoney(g._sum.total) : 0]));
 }
 
 function toAdminUserRow(

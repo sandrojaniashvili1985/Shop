@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { computeCouponDiscount, computeOrderTotals, discountPercent, paymentSchema, productQuerySchema } from '@shop/shared';
-import { formatCardNumber, formatExpiry, variantLabel } from '@/lib/format';
+import { computeCouponDiscount, computeOrderTotals, discountPercent, productQuerySchema } from '@shop/shared';
+import { formatDate, formatDay, formatPrice, variantLabel } from '@/lib/format';
 
 describe('shared pricing', () => {
   it('applies free standard shipping above the threshold only', () => {
@@ -9,9 +9,9 @@ describe('shared pricing', () => {
     expect(computeOrderTotals({ subtotal: 300, deliveryMethod: 'express' }).shipping).toBe(14.99);
   });
 
-  it('taxes the discounted subtotal and rounds to cents', () => {
+  it('subtracts the discount and adds no tax on top of the price', () => {
     const totals = computeOrderTotals({ subtotal: 120, discount: 20, deliveryMethod: 'standard' });
-    expect(totals).toEqual({ subtotal: 120, discount: 20, shipping: 0, tax: 8, total: 108 });
+    expect(totals).toEqual({ subtotal: 120, discount: 20, shipping: 0, tax: 0, total: 100 });
   });
 
   it('respects coupon minimum subtotal and never discounts more than the subtotal', () => {
@@ -28,21 +28,6 @@ describe('shared pricing', () => {
   });
 });
 
-describe('payment validation', () => {
-  const valid = { cardName: 'Jamie Carter', cardNumber: '4242 4242 4242 4242', expiry: '12/39', cvc: '123' };
-
-  it('accepts a Luhn-valid card and strips spaces', () => {
-    const parsed = paymentSchema.parse(valid);
-    expect(parsed.cardNumber).toBe('4242424242424242');
-  });
-
-  it('rejects invalid card numbers and expired cards', () => {
-    expect(paymentSchema.safeParse({ ...valid, cardNumber: '4242 4242 4242 4241' }).success).toBe(false);
-    expect(paymentSchema.safeParse({ ...valid, expiry: '01/20' }).success).toBe(false);
-    expect(paymentSchema.safeParse({ ...valid, expiry: '13/30' }).success).toBe(false);
-  });
-});
-
 describe('product query parsing', () => {
   it('parses URL-style params with defaults', () => {
     const q = productQuerySchema.parse({ brands: 'a,b', inStock: 'true', minPrice: '10', page: '2' });
@@ -51,11 +36,11 @@ describe('product query parsing', () => {
 });
 
 describe('formatters', () => {
-  it('formats card numbers and expiry dates while typing', () => {
-    expect(formatCardNumber('4242424242424242')).toBe('4242 4242 4242 4242');
-    expect(formatCardNumber('42a42')).toBe('4242');
-    expect(formatExpiry('1229')).toBe('12/29');
-    expect(formatExpiry('1')).toBe('1');
+  // The default language is Georgian.
+  it('writes dates and prices for Georgian readers', () => {
+    expect(formatDate(new Date(2027, 0, 5))).toBe('5 იან 2027');
+    expect(formatDay(new Date(2027, 8, 5))).toBe('კვი 5 სექ');
+    expect(formatPrice(1234.5)).toBe('1,234.50\u00a0₾');
   });
 
   it('builds variant labels from color and size', () => {

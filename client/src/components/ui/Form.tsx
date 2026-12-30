@@ -1,6 +1,7 @@
 import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { AlertCircle, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { translateMessage } from '@/lib/i18n';
 
 const fieldBase =
   'w-full rounded-xl border bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-150 focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500';
@@ -31,7 +32,7 @@ export function FieldWrapper({ id, label, error, hint, required, className, chil
       {children}
       {error ? (
         <p id={`${id}-error`} role="alert" className="flex items-center gap-1 text-xs font-medium text-rose-600">
-          <AlertCircle className="size-3.5 shrink-0" /> {error}
+          <AlertCircle className="size-3.5 shrink-0" /> {translateMessage(error)}
         </p>
       ) : (
         hint && <p className="text-xs text-slate-500">{hint}</p>
@@ -167,7 +168,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
           {description && <span className="block text-xs text-slate-500">{description}</span>}
         </span>
       </label>
-      {error && <p className="mt-1 text-xs font-medium text-rose-600">{error}</p>}
+      {error && <p className="mt-1 text-xs font-medium text-rose-600">{translateMessage(error)}</p>}
     </div>
   );
 });

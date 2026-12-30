@@ -20,8 +20,11 @@ import { useToggleWishlist } from '@/features/wishlist/hooks';
 import { useClickOutside } from '@/hooks';
 import { cn } from '@/lib/cn';
 import { MAIN_NAV } from '@/lib/constants';
+import { formatPrice } from '@/lib/format';
+import { t, tx } from '@/lib/i18n';
 import { useAuthStore } from '@/stores/authStore';
 import { useUiStore } from '@/stores/uiStore';
+import { LanguageSwitch } from './LanguageSwitch';
 import { Logo } from './Logo';
 import { MegaMenu } from './MegaMenu';
 import { SearchAutocomplete } from './SearchAutocomplete';
@@ -31,17 +34,16 @@ function AnnouncementBar() {
   if (!visible) return null;
   return (
     <div className='relative bg-slate-900 text-white'>
-      <div className='container-page flex h-9 items-center justify-center gap-2 text-xs font-medium sm:text-sm'>
+      <div className='container-page flex min-h-9 items-center justify-center gap-2 py-1.5 text-xs font-medium max-sm:pr-10 sm:text-sm'>
         <Truck className='hidden size-4 text-brand-300 sm:block' />
         <span>
-          Free standard shipping on orders over ${FREE_SHIPPING_THRESHOLD} · Use
-          code <strong className='text-amber-300'>WELCOME10</strong> for 10% off
+          {tx('Free standard shipping on orders over {freeShippingThreshold} · Use code {strong} for 10% off', { freeShippingThreshold: formatPrice(FREE_SHIPPING_THRESHOLD), strong: <strong className='text-amber-300'>WELCOME10</strong> })}
         </span>
       </div>
       <button
         onClick={() => setVisible(false)}
         className='absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-white'
-        aria-label='Dismiss announcement'
+        aria-label={t('Dismiss announcement')}
       >
         <X className='size-4' />
       </button>
@@ -96,7 +98,7 @@ function AccountMenu() {
         className={cn(iconBtn, 'w-auto gap-2 px-3 max-sm:hidden')}
       >
         <UserCircle2 className='size-5.5' />
-        <span className='text-sm font-semibold max-lg:hidden'>Sign in</span>
+        <span className='text-sm font-semibold max-lg:hidden'>{t('Sign in')}</span>
       </Link>
     );
   }
@@ -132,17 +134,17 @@ function AccountMenu() {
           </div>
           <div className='pt-2'>
             <Link role='menuitem' to='/account' className={item}>
-              <User className='size-4' /> My account
+              <User className='size-4' /> {t('My account')}
             </Link>
             <Link role='menuitem' to='/account/orders' className={item}>
-              <Package className='size-4' /> Orders
+              <Package className='size-4' /> {t('Orders')}
             </Link>
             <Link role='menuitem' to='/wishlist' className={item}>
-              <Heart className='size-4' /> Wishlist
+              <Heart className='size-4' /> {t('Wishlist')}
             </Link>
             {user.role === 'ADMIN' && (
               <Link role='menuitem' to='/admin' className={item}>
-                <LayoutDashboard className='size-4' /> Admin dashboard
+                <LayoutDashboard className='size-4' /> {t('Admin dashboard')}
               </Link>
             )}
             <button
@@ -155,7 +157,7 @@ function AccountMenu() {
                 logout.mutate(undefined, { onSettled: () => navigate('/') })
               }
             >
-              <LogOut className='size-4' /> Sign out
+              <LogOut className='size-4' /> {t('Sign out')}
             </button>
           </div>
         </div>
@@ -196,7 +198,7 @@ export function Navbar() {
           <button
             className={cn(iconBtn, '-ml-2 lg:hidden')}
             onClick={() => setMobileMenu(true)}
-            aria-label='Open menu'
+            aria-label={t('Open menu')}
           >
             <Menu className='size-5.5' />
           </button>
@@ -206,16 +208,17 @@ export function Navbar() {
             <button
               className={cn(iconBtn, 'md:hidden')}
               onClick={() => setMobileSearch((s) => !s)}
-              aria-label='Search'
+              aria-label={t('Search')}
               aria-expanded={mobileSearch}
             >
               <Search className='size-5.5' />
             </button>
+            <LanguageSwitch className='mr-1 max-md:hidden' />
             <AccountMenu />
             <Link
               to='/wishlist'
               className={iconBtn}
-              aria-label={`Wishlist (${wishlistCount} items)`}
+              aria-label={t('Wishlist ({wishlistCount} items)', { wishlistCount })}
             >
               <Heart className='size-5.5' />
               <CountBadge count={wishlistCount} />
@@ -223,7 +226,7 @@ export function Navbar() {
             <button
               onClick={openCart}
               className={iconBtn}
-              aria-label={`Shopping cart (${cartCount} items)`}
+              aria-label={t('Shopping cart ({cartCount} items)', { cartCount })}
             >
               <ShoppingBag className='size-5.5' />
               <CountBadge count={cartCount} />
@@ -238,7 +241,7 @@ export function Navbar() {
         )}
 
         <nav
-          aria-label='Primary'
+          aria-label={t('Primary')}
           className='relative hidden border-t border-slate-100 lg:block'
         >
           <div className='container-page flex items-center gap-1'>

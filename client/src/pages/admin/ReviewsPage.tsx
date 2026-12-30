@@ -10,12 +10,13 @@ import { useAdminReviews, useDeleteReview, useListParams, useModerateReview } fr
 import { useDocumentTitle } from '@/hooks';
 import { cn } from '@/lib/cn';
 import { formatDate } from '@/lib/format';
+import { t, tx } from '@/lib/i18n';
 
 type StatusTab = 'all' | 'pending' | 'approved';
 const TABS: { value: StatusTab; label: string }[] = [
-  { value: 'all', label: 'All' },
-  { value: 'pending', label: 'Pending' },
-  { value: 'approved', label: 'Approved' },
+  { value: 'all', label: t('All') },
+  { value: 'pending', label: t('Pending') },
+  { value: 'approved', label: t('Approved') },
 ];
 
 function ReviewItem({
@@ -36,10 +37,10 @@ function ReviewItem({
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <Rating value={review.rating} size="sm" />
-          <Badge tone={review.isApproved ? 'success' : 'warning'}>{review.isApproved ? 'Approved' : 'Pending'}</Badge>
+          <Badge tone={review.isApproved ? 'success' : 'warning'}>{review.isApproved ? t('Approved') : t('Pending')}</Badge>
           {review.isVerifiedPurchase && (
             <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
-              <BadgeCheck className="size-3.5" aria-hidden /> Verified purchase
+              <BadgeCheck className="size-3.5" aria-hidden /> {t('Verified purchase')}
             </span>
           )}
         </div>
@@ -52,15 +53,14 @@ function ReviewItem({
             className="mt-1 text-xs font-semibold text-brand-600 hover:underline"
             aria-expanded={expanded}
           >
-            {expanded ? 'Show less' : 'Read more'}
+            {expanded ? t('Show less') : t('Read more')}
           </button>
         )}
         <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
           <span>
-            on{' '}
-            <Link to={`/admin/products/${review.product.id}`} className="font-medium text-slate-700 hover:text-brand-600">
+            {tx('on {link}', { link: <Link to={`/admin/products/${review.product.id}`} className="font-medium text-slate-700 hover:text-brand-600">
               {review.product.name}
-            </Link>
+            </Link> })}
           </span>
           <span aria-hidden>·</span>
           <a href={`mailto:${review.user.email}`} className="hover:text-brand-600">
@@ -71,7 +71,7 @@ function ReviewItem({
           {review.helpfulCount > 0 && (
             <>
               <span aria-hidden>·</span>
-              <span>{review.helpfulCount} found helpful</span>
+              <span>{t('{helpfulCount} found helpful', { helpfulCount: review.helpfulCount })}</span>
             </>
           )}
         </p>
@@ -79,11 +79,11 @@ function ReviewItem({
       <div className="flex shrink-0 gap-2 sm:flex-col sm:items-stretch">
         {review.isApproved ? (
           <Button variant="outline" size="sm" leftIcon={<EyeOff className="size-4" />} onClick={() => onModerate(false)} disabled={busy}>
-            Hide
+            {t('Hide')}
           </Button>
         ) : (
           <Button size="sm" leftIcon={<Eye className="size-4" />} onClick={() => onModerate(true)} disabled={busy}>
-            Approve
+            {t('Approve')}
           </Button>
         )}
         <Button
@@ -94,7 +94,7 @@ function ReviewItem({
           onClick={onDelete}
           disabled={busy}
         >
-          Delete
+          {t('Delete')}
         </Button>
       </div>
     </li>
@@ -102,7 +102,7 @@ function ReviewItem({
 }
 
 export default function ReviewsPage() {
-  useDocumentTitle('Reviews · Admin');
+  useDocumentTitle(t('Reviews · Admin'));
   const list = useListParams(['status'] as const);
   const status = (TABS.some((t) => t.value === list.filters.status) ? list.filters.status : 'all') as StatusTab;
   const { data, isLoading, isFetching, isPlaceholderData, error, refetch } = useAdminReviews({ ...list.params, status });
@@ -114,16 +114,16 @@ export default function ReviewsPage() {
 
   return (
     <>
-      <PageHeader title="Reviews" description="Moderate what customers see on product pages. Only approved reviews count towards ratings." />
+      <PageHeader title={t('Reviews')} description={t('Moderate what customers see on product pages. Only approved reviews count towards ratings.')} />
 
       <ListToolbar className="sm:justify-between">
         <SegmentedControl
-          label="Filter reviews by status"
+          label={t('Filter reviews by status')}
           value={status}
           onChange={(v) => list.setFilter('status', v === 'all' ? '' : v)}
           options={TABS.map((t) => ({ ...t, count: t.value === status ? data?.total : undefined }))}
         />
-        <SearchInput value={list.q} onChange={list.setQ} placeholder="Search reviews…" label="Search reviews" />
+        <SearchInput value={list.q} onChange={list.setQ} placeholder={t('Search reviews…')} label={t('Search reviews')} />
       </ListToolbar>
 
       {error && !data ? (
@@ -144,8 +144,8 @@ export default function ReviewsPage() {
           ) : data.items.length === 0 ? (
             <TableEmpty
               icon={<MessageSquare className="size-5" />}
-              title={status === 'pending' ? 'No reviews waiting for moderation' : 'No reviews found'}
-              description={status === 'pending' ? 'You’re all caught up.' : 'Customer reviews will appear here.'}
+              title={status === 'pending' ? t('No reviews waiting for moderation') : t('No reviews found')}
+              description={status === 'pending' ? t('You’re all caught up.') : t('Customer reviews will appear here.')}
             />
           ) : (
             <ul className={cn('divide-y divide-slate-100 transition-opacity', isFetching && isPlaceholderData && 'opacity-60')}>
@@ -161,7 +161,7 @@ export default function ReviewsPage() {
             </ul>
           )}
           {data && (
-            <TableFooter page={data.page} pages={data.pages} total={data.total} limit={data.limit} onPageChange={list.setPage} noun="reviews" />
+            <TableFooter page={data.page} pages={data.pages} total={data.total} limit={data.limit} onPageChange={list.setPage} />
           )}
         </div>
       )}
@@ -169,14 +169,13 @@ export default function ReviewsPage() {
       <ConfirmDialog
         open={!!toDelete}
         onClose={() => setToDelete(null)}
-        title="Delete review?"
-        confirmLabel="Delete review"
+        title={t('Delete review?')}
+        confirmLabel={t('Delete review')}
         loading={deleteReview.isPending}
         onConfirm={() => toDelete && deleteReview.mutate(toDelete.id, { onSuccess: () => setToDelete(null) })}
         message={
           <p>
-            The review <span className="font-semibold text-slate-900">“{toDelete?.title}”</span> by {toDelete?.user.email} will be permanently deleted
-            and the product rating recalculated.
+            {tx('The review {span} by {email} will be permanently deleted and the product rating recalculated.', { span: <span className="font-semibold text-slate-900">“{toDelete?.title}”</span>, email: toDelete?.user.email })}
           </p>
         }
       />

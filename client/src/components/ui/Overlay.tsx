@@ -3,6 +3,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useFocusTrap, useLockBodyScroll } from '@/hooks';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 
 function useEscape(open: boolean, onClose: () => void) {
   useEffect(() => {
@@ -51,7 +52,7 @@ export function Modal({ open, onClose, title, description, children, footer, cla
               {title && <h2 className="text-lg font-semibold text-slate-900">{title}</h2>}
               {description && <p className="mt-0.5 text-sm text-slate-500">{description}</p>}
             </div>
-            <button onClick={onClose} className="-mr-2 rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Close dialog">
+            <button onClick={onClose} className="-mr-2 rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label={t('Close dialog')}>
               <X className="size-5" />
             </button>
           </div>
@@ -77,7 +78,7 @@ export function Drawer({ open, onClose, title, children, footer, className, side
         ref={ref}
         role="dialog"
         aria-modal="true"
-        aria-label={typeof title === 'string' ? title : 'Panel'}
+        aria-label={typeof title === 'string' ? title : t('Panel')}
         tabIndex={-1}
         className={cn(
           'absolute inset-y-0 flex w-full max-w-md flex-col bg-white shadow-pop',
@@ -87,7 +88,7 @@ export function Drawer({ open, onClose, title, children, footer, className, side
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-100 px-5">
           <div className="text-lg font-semibold text-slate-900">{title}</div>
-          <button onClick={onClose} className="-mr-2 rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900" aria-label="Close panel">
+          <button onClick={onClose} className="-mr-2 rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900" aria-label={t('Close panel')}>
             <X className="size-5" />
           </button>
         </div>
@@ -110,7 +111,7 @@ interface ConfirmProps {
   danger?: boolean;
 }
 
-export function ConfirmDialog({ open, onClose, onConfirm, title, message, confirmLabel = 'Confirm', loading, danger = true }: ConfirmProps) {
+export function ConfirmDialog({ open, onClose, onConfirm, title, message, confirmLabel = t('Confirm'), loading, danger = true }: ConfirmProps) {
   return (
     <Modal
       open={open}
@@ -120,7 +121,7 @@ export function ConfirmDialog({ open, onClose, onConfirm, title, message, confir
       footer={
         <>
           <button className="h-10 rounded-xl px-4 text-sm font-semibold text-slate-700 hover:bg-slate-100" onClick={onClose}>
-            Cancel
+            {t('Cancel')}
           </button>
           <button
             className={cn(
@@ -130,7 +131,7 @@ export function ConfirmDialog({ open, onClose, onConfirm, title, message, confir
             onClick={onConfirm}
             disabled={loading}
           >
-            {loading ? 'Please wait…' : confirmLabel}
+            {loading ? t('Please wait…') : confirmLabel}
           </button>
         </>
       }

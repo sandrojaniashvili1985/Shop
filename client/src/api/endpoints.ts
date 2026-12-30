@@ -25,6 +25,8 @@ import type {
   Order,
   OrderStatus,
   Paginated,
+  PaymentOptions,
+  PlacedOrder,
   ProductDetail,
   ProductListResponse,
   ProductQueryInput,
@@ -107,10 +109,14 @@ export const wishlistApi = {
 export const ordersApi = {
   validateCoupon: (code: string, subtotal: number) =>
     data(api.post<CouponResult>('/coupons/validate', { code, subtotal })),
-  create: (body: CheckoutInput) => data(api.post<Order>('/orders', body)),
+  create: (body: CheckoutInput) => data(api.post<PlacedOrder>('/orders', body, { timeout: 60_000 })),
   list: (page = 1, limit = 10) => data(api.get<Paginated<Order>>('/orders', { params: { page, limit } })),
-  get: (id: string) => data(api.get<Order>(`/orders/${id}`)),
+  get: (id: string, token?: string | null) => data(api.get<Order>(`/orders/${id}`, { params: token ? { token } : undefined })),
   cancel: (id: string) => data(api.post<Order>(`/orders/${id}/cancel`)),
+};
+
+export const paymentsApi = {
+  options: () => data(api.get<PaymentOptions>('/payments/options')),
 };
 
 export const accountApi = {
@@ -160,6 +166,7 @@ export const adminApi = {
   order: (id: string) => data(api.get<Order>(`/admin/orders/${id}`)),
   updateOrderStatus: (id: string, status: OrderStatus) =>
     data(api.patch<Order>(`/admin/orders/${id}/status`, { status })),
+  refundOrder: (id: string) => data(api.post<Order>(`/admin/orders/${id}/refund`)),
   users: (params: AdminListParams) =>
     data(api.get<Paginated<AdminUserRow>>('/admin/users', { params: toParams(params) })),
   updateUserRole: (id: string, role: Role) => data(api.patch<AdminUserRow>(`/admin/users/${id}/role`, { role })),

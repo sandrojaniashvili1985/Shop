@@ -4,7 +4,10 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import { getErrorStatus } from '@/api/client';
 import { router } from '@/app/router';
+import { locale } from '@/lib/i18n';
 import './index.css';
+
+document.documentElement.lang = locale;
 
 const queryClient = new QueryClient({
   defaultOptions: {

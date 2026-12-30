@@ -9,6 +9,7 @@ import { getErrorMessage } from '@/api/client';
 import { Button, ButtonLink, Input } from '@/components/ui';
 import { AuthLayout, FormAlert, applyServerErrors } from '@/features/auth/components';
 import { useDocumentTitle } from '@/hooks';
+import { t, tx } from '@/lib/i18n';
 
 /** Turns an absolute reset URL (pointing at the client origin) into an in-app relative path. */
 function toAppPath(url: string) {
@@ -21,7 +22,7 @@ function toAppPath(url: string) {
 }
 
 export default function ForgotPasswordPage() {
-  useDocumentTitle('Forgot password');
+  useDocumentTitle(t('Forgot password'));
   const mutation = useMutation({ mutationFn: (body: ForgotPasswordInput) => authApi.forgotPassword(body) });
   const {
     register,
@@ -39,42 +40,41 @@ export default function ForgotPasswordPage() {
 
   const backToLogin = (
     <Link to="/login" className="inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700 hover:underline">
-      <ArrowLeft className="size-4" /> Back to sign in
+      <ArrowLeft className="size-4" /> {t('Back to sign in')}
     </Link>
   );
 
   if (mutation.isSuccess) {
     const devPath = mutation.data.devResetUrl ? toAppPath(mutation.data.devResetUrl) : null;
     return (
-      <AuthLayout title="Check your inbox" icon={<MailCheck className="size-5.5" />} footer={backToLogin}>
+      <AuthLayout title={t('Check your inbox')} icon={<MailCheck className="size-5.5" />} footer={backToLogin}>
         <div className="space-y-5">
           <p className="text-slate-600">
-            {mutation.data.message || 'If an account exists for that email, we’ve sent a link to reset your password.'}
+            {t('If an account exists for that email, we’ve sent a link to reset your password.')}
           </p>
           <div className="flex items-center gap-3 rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
             <Mail className="size-5 shrink-0 text-brand-600" aria-hidden />
             <p>
-              Sent to <strong className="font-semibold text-slate-900">{getValues('email')}</strong>. The link expires in 1 hour — check
-              your spam folder if you don’t see it.
+              {tx('Sent to {strong}. The link expires in 1 hour — check your spam folder if you don’t see it.', { strong: <strong className="font-semibold text-slate-900">{getValues('email')}</strong> })}
             </p>
           </div>
           {devPath && (
             <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
               <p className="flex items-center gap-2 font-semibold">
-                <Wrench className="size-4" /> Development mode
+                <Wrench className="size-4" /> {t('Development mode')}
               </p>
-              <p className="mt-1 text-amber-800">Emails aren’t sent in development. Use this link to reset the password directly:</p>
+              <p className="mt-1 text-amber-800">{t('Emails aren’t sent in development. Use this link to reset the password directly:')}</p>
               <Link to={devPath} className="mt-3 inline-flex font-semibold text-amber-900 underline underline-offset-4 hover:text-amber-950">
-                Open reset password page
+                {t('Open reset password page')}
               </Link>
             </div>
           )}
           <div className="flex flex-wrap gap-3">
             <ButtonLink to="/login" variant="primary">
-              Return to sign in
+              {t('Return to sign in')}
             </ButtonLink>
             <Button variant="outline" onClick={() => mutation.reset()}>
-              Use a different email
+              {t('Use a different email')}
             </Button>
           </div>
         </div>
@@ -84,15 +84,15 @@ export default function ForgotPasswordPage() {
 
   return (
     <AuthLayout
-      title="Forgot your password?"
-      subtitle="No worries. Enter the email you signed up with and we’ll send you a reset link."
+      title={t('Forgot your password?')}
+      subtitle={t('No worries. Enter the email you signed up with and we’ll send you a reset link.')}
       icon={<KeyRound className="size-5.5" />}
       footer={backToLogin}
     >
       <form onSubmit={onSubmit} noValidate className="space-y-5">
         {mutation.isError && !errors.email && <FormAlert>{getErrorMessage(mutation.error)}</FormAlert>}
         <Input
-          label="Email address"
+          label={t('Email address')}
           type="email"
           autoComplete="email"
           placeholder="you@example.com"
@@ -101,7 +101,7 @@ export default function ForgotPasswordPage() {
           {...register('email')}
         />
         <Button type="submit" size="lg" fullWidth loading={mutation.isPending}>
-          Send reset link
+          {t('Send reset link')}
         </Button>
       </form>
     </AuthLayout>

@@ -5,6 +5,8 @@ import type { ProductDetail } from '@shop/shared';
 import type { ReviewSort } from '@/api/endpoints';
 import { Button, EmptyState, ErrorState, Pagination, Select, Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
+import { pluralize } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { useAuthStore } from '@/stores/authStore';
 import { REVIEW_SORT_OPTIONS, useReviewList } from './hooks';
 import { RatingBreakdown } from './RatingBreakdown';
@@ -42,14 +44,14 @@ export function ReviewsSection({ product }: { product: ProductDetail }) {
   const writeCta =
     status === 'authenticated' ? (
       <Button variant="outline" fullWidth leftIcon={<PenLine className="size-4" />} onClick={() => setFormOpen(true)} disabled={formOpen}>
-        Write a review
+        {t('Write a review')}
       </Button>
     ) : status === 'guest' ? (
       <div className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
         <Link to="/login" state={{ from: `${location.pathname}#reviews` }} className="font-semibold text-brand-600 hover:underline">
-          Sign in to write a review
+          {t('Sign in to write a review')}
         </Link>
-        <p className="mt-1 text-xs text-slate-500">Share your experience to help other shoppers decide.</p>
+        <p className="mt-1 text-xs text-slate-500">{t('Share your experience to help other shoppers decide.')}</p>
       </div>
     ) : null;
 
@@ -69,10 +71,10 @@ export function ReviewsSection({ product }: { product: ProductDetail }) {
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-lg font-semibold text-slate-900">
-            {data ? `${data.total.toLocaleString()} review${data.total === 1 ? '' : 's'}` : 'Reviews'}
+            {data ? pluralize(data.total, 'review') : t('Reviews')}
           </h3>
           <Select
-            aria-label="Sort reviews"
+            aria-label={t('Sort reviews')}
             value={reviews.sort}
             onChange={(e) => reviews.setSort(e.target.value as ReviewSort)}
             options={REVIEW_SORT_OPTIONS}
@@ -84,13 +86,13 @@ export function ReviewsSection({ product }: { product: ProductDetail }) {
         {reviews.isPending ? (
           <ReviewListSkeleton />
         ) : reviews.isError && !data ? (
-          <ErrorState title="Couldn’t load reviews" onRetry={() => void reviews.refetch()} />
+          <ErrorState title={t('Couldn’t load reviews')} onRetry={() => void reviews.refetch()} />
         ) : !data || data.items.length === 0 ? (
           <EmptyState
             className="py-10"
             icon={<MessageSquarePlus className="size-7" />}
-            title="No reviews yet"
-            description="Be the first to share what you think about this product."
+            title={t('No reviews yet')}
+            description={t('Be the first to share what you think about this product.')}
           />
         ) : (
           <>

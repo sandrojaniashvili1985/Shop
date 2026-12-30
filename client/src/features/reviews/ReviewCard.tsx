@@ -6,6 +6,7 @@ import { getErrorMessage, getErrorStatus } from '@/api/client';
 import { Rating } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { formatDate } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { selectIsAuthenticated, useAuthStore } from '@/stores/authStore';
 import { toast } from '@/stores/toastStore';
 import { useMarkHelpful } from './hooks';
@@ -20,9 +21,9 @@ export function ReviewCard({ review }: { review: Review }) {
 
   const onHelpful = () => {
     if (!isAuthenticated) {
-      toast.info('Sign in to vote', {
-        description: 'You need an account to mark reviews as helpful.',
-        action: { label: 'Sign in', onClick: () => navigate('/login', { state: { from: location.pathname } }) },
+      toast.info(t('Sign in to vote'), {
+        description: t('You need an account to mark reviews as helpful.'),
+        action: { label: t('Sign in'), onClick: () => navigate('/login', { state: { from: location.pathname } }) },
       });
       return;
     }
@@ -30,10 +31,10 @@ export function ReviewCard({ review }: { review: Review }) {
       onSuccess: (res) => {
         setHelpfulCount(res.helpfulCount);
         setVoted(true);
-        toast.success('Thanks for your feedback!');
+        toast.success(t('Thanks for your feedback!'));
       },
       onError: (error) => {
-        if (getErrorStatus(error) === 401) toast.info('Your session has expired — please sign in again.');
+        if (getErrorStatus(error) === 401) toast.info(t('Your session has expired — please sign in again.'));
         else toast.error(getErrorMessage(error));
       },
     });
@@ -60,7 +61,7 @@ export function ReviewCard({ review }: { review: Review }) {
           </span>
           {review.isVerifiedPurchase && (
             <span className="flex items-center gap-1 text-xs font-medium text-emerald-700">
-              <BadgeCheck className="size-4" /> Verified purchase
+              <BadgeCheck className="size-4" /> {t('Verified purchase')}
             </span>
           )}
         </div>
@@ -75,7 +76,7 @@ export function ReviewCard({ review }: { review: Review }) {
           )}
         >
           <ThumbsUp className={cn('size-3.5', voted && 'fill-current')} />
-          Helpful{helpfulCount > 0 && ` (${helpfulCount})`}
+          {t('Helpful')}{helpfulCount > 0 && ` (${helpfulCount})`}
         </button>
       </div>
     </article>

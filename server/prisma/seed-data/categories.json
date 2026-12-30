@@ -1,6 +1,7 @@
 [
   {
     "name": "Electronics",
+    "nameKa": "ელექტრონიკა",
     "slug": "electronics",
     "description": "Smart devices, laptops and audio gear engineered for the way you work and play.",
     "image": "/images/categories/electronics.svg",
@@ -13,6 +14,7 @@
     "children": [
       {
         "name": "Smartphones",
+        "nameKa": "სმარტფონები",
         "slug": "smartphones",
         "description": "Flagship cameras, all-day batteries and brilliant displays in your pocket.",
         "image": "/images/categories/smartphones.svg",
@@ -25,6 +27,7 @@
       },
       {
         "name": "Laptops",
+        "nameKa": "ლეპტოპები",
         "slug": "laptops",
         "description": "Ultralight notebooks and creator powerhouses for every workload.",
         "image": "/images/categories/laptops.svg",
@@ -37,6 +40,7 @@
       },
       {
         "name": "Tablets",
+        "nameKa": "პლანშეტები",
         "slug": "tablets",
         "description": "Sketch, stream and take notes on vivid, pen-ready displays.",
         "image": "/images/categories/tablets.svg",
@@ -49,6 +53,7 @@
       },
       {
         "name": "Audio",
+        "nameKa": "აუდიო",
         "slug": "audio",
         "description": "Noise-cancelling headphones, true wireless earbuds and room-filling speakers.",
         "image": "/images/categories/audio.svg",
@@ -61,6 +66,7 @@
       },
       {
         "name": "Wearables",
+        "nameKa": "სმარტ საათები",
         "slug": "wearables",
         "description": "Smartwatches and fitness trackers that keep pace with your day.",
         "image": "/images/categories/wearables.svg",
@@ -73,6 +79,7 @@
       },
       {
         "name": "Accessories",
+        "nameKa": "აქსესუარები",
         "slug": "electronics-accessories",
         "description": "Chargers, keyboards, mice and cameras that complete your setup.",
         "image": "/images/categories/electronics-accessories.svg",
@@ -87,6 +94,7 @@
   },
   {
     "name": "Fashion",
+    "nameKa": "მოდა",
     "slug": "fashion",
     "description": "Modern wardrobe essentials, considered tailoring and everyday footwear.",
     "image": "/images/categories/fashion.svg",
@@ -99,6 +107,7 @@
     "children": [
       {
         "name": "Men",
+        "nameKa": "კაცი",
         "slug": "men",
         "description": "Elevated basics, outerwear and denim built to last season after season.",
         "image": "/images/categories/men.svg",
@@ -111,6 +120,7 @@
       },
       {
         "name": "Women",
+        "nameKa": "ქალი",
         "slug": "women",
         "description": "Fluid dresses, sharp tailoring and soft knits for every occasion.",
         "image": "/images/categories/women.svg",
@@ -123,6 +133,7 @@
       },
       {
         "name": "Shoes",
+        "nameKa": "ფეხსაცმელი",
         "slug": "shoes",
         "description": "Runners, court classics and boots crafted for comfort from the first step.",
         "image": "/images/categories/shoes.svg",
@@ -135,6 +146,7 @@
       },
       {
         "name": "Accessories",
+        "nameKa": "აქსესუარები",
         "slug": "fashion-accessories",
         "description": "Bags, watches, sunglasses and caps that finish the look.",
         "image": "/images/categories/fashion-accessories.svg",
@@ -149,6 +161,7 @@
   },
   {
     "name": "Home & Living",
+    "nameKa": "სახლი და ინტერიერი",
     "slug": "home-living",
     "description": "Thoughtful furniture, kitchenware and decor to make every room feel like home.",
     "image": "/images/categories/home-living.svg",
@@ -161,6 +174,7 @@
     "children": [
       {
         "name": "Furniture",
+        "nameKa": "ავეჯი",
         "slug": "furniture",
         "description": "Comfortable seating and solid-wood tables designed for real life.",
         "image": "/images/categories/furniture.svg",
@@ -173,6 +187,7 @@
       },
       {
         "name": "Kitchen",
+        "nameKa": "სამზარეულო",
         "slug": "kitchen",
         "description": "Cookware, knives and tableware that make everyday cooking a pleasure.",
         "image": "/images/categories/kitchen.svg",
@@ -185,6 +200,7 @@
       },
       {
         "name": "Decoration",
+        "nameKa": "დეკორი",
         "slug": "decoration",
         "description": "Vases, candles and frames that add warmth and personality.",
         "image": "/images/categories/decoration.svg",
@@ -197,6 +213,7 @@
       },
       {
         "name": "Lighting",
+        "nameKa": "განათება",
         "slug": "lighting",
         "description": "Table, floor and pendant lights that set the mood after dark.",
         "image": "/images/categories/lighting.svg",
@@ -211,6 +228,7 @@
   },
   {
     "name": "Sports",
+    "nameKa": "სპორტი",
     "slug": "sports",
     "description": "Training gear, outdoor equipment and bikes to keep you moving.",
     "image": "/images/categories/sports.svg",
@@ -223,6 +241,7 @@
     "children": [
       {
         "name": "Fitness",
+        "nameKa": "ფიტნესი",
         "slug": "fitness",
         "description": "Weights, mats and essentials for strong home workouts.",
         "image": "/images/categories/fitness.svg",
@@ -235,6 +254,7 @@
       },
       {
         "name": "Outdoor",
+        "nameKa": "ლაშქრობა",
         "slug": "outdoor",
         "description": "Tents, packs and camp gear for weekends off the grid.",
         "image": "/images/categories/outdoor.svg",
@@ -247,6 +267,7 @@
       },
       {
         "name": "Cycling",
+        "nameKa": "ველოსპორტი",
         "slug": "cycling",
         "description": "Road and city bikes, helmets and ride-ready accessories.",
         "image": "/images/categories/cycling.svg",
@@ -261,6 +282,7 @@
   },
   {
     "name": "Beauty",
+    "nameKa": "სილამაზე",
     "slug": "beauty",
     "description": "Clean skincare, salon-grade haircare, fine fragrance and makeup.",
     "image": "/images/categories/beauty.svg",
@@ -273,6 +295,7 @@
     "children": [
       {
         "name": "Skincare",
+        "nameKa": "კანის მოვლა",
         "slug": "skincare",
         "description": "Serums, moisturisers and cleansers for healthy, glowing skin.",
         "image": "/images/categories/skincare.svg",
@@ -285,6 +308,7 @@
       },
       {
         "name": "Haircare",
+        "nameKa": "თმის მოვლა",
         "slug": "haircare",
         "description": "Shampoos, oils and masks that repair, smooth and shine.",
         "image": "/images/categories/haircare.svg",
@@ -297,6 +321,7 @@
       },
       {
         "name": "Fragrance",
+        "nameKa": "პარფიუმერია",
         "slug": "fragrance",
         "description": "Eaux de parfum with character — from fresh citrus to deep amber.",
         "image": "/images/categories/fragrance.svg",
@@ -309,6 +334,7 @@
       },
       {
         "name": "Makeup",
+        "nameKa": "მაკიაჟი",
         "slug": "makeup",
         "description": "Long-wear lipsticks, buildable palettes and skin-first complexion.",
         "image": "/images/categories/makeup.svg",

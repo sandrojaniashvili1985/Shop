@@ -4,6 +4,8 @@ import { Link } from 'react-router';
 import type { Category, ProductFacets } from '@shop/shared';
 import { Checkbox, Skeleton } from '@/components/ui';
 import { cn } from '@/lib/cn';
+import { formatNumber } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { useCategories } from './hooks';
 import { PriceFilter } from './PriceFilter';
 import type { ListingMode, ProductFiltersApi } from './useProductFilters';
@@ -35,7 +37,7 @@ export function FilterSection({ title, children, defaultOpen = true }: { title: 
 }
 
 const Count = ({ value }: { value?: number }) =>
-  value === undefined ? null : <span className="ml-auto text-xs tabular-nums text-slate-400">{value.toLocaleString()}</span>;
+  value === undefined ? null : <span className="ml-auto text-xs tabular-nums text-slate-400">{formatNumber(value)}</span>;
 
 /* ------------------------------ Category tree ------------------------------ */
 
@@ -66,7 +68,7 @@ function CategoryNode({ category, current, buildLink, depth }: { category: Categ
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            aria-label={`${open ? 'Collapse' : 'Expand'} ${category.name}`}
+            aria-label={open ? t('Collapse {name}', { name: category.name }) : t('Expand {name}', { name: category.name })}
             className="flex size-7 shrink-0 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >
             <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} />
@@ -95,7 +97,7 @@ export function CategoryTree({ current, buildLink }: { current?: string; buildLi
       </div>
     );
   }
-  if (isError || !data) return <p className="text-sm text-slate-500">Categories are unavailable right now.</p>;
+  if (isError || !data) return <p className="text-sm text-slate-500">{t('Categories are unavailable right now.')}</p>;
   return (
     <ul className="space-y-0.5">
       <li>
@@ -106,7 +108,7 @@ export function CategoryTree({ current, buildLink }: { current?: string; buildLi
             !current ? 'font-semibold text-slate-900' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900',
           )}
         >
-          All products
+          {t('All products')}
         </Link>
       </li>
       {data.map((c) => (
@@ -127,7 +129,7 @@ export function BrandFilter({ brands, selected, onToggle }: { brands: ProductFac
     return t ? brands.filter((b) => b.name.toLowerCase().includes(t)) : brands;
   }, [brands, term]);
 
-  if (!brands.length) return <p className="text-sm text-slate-500">No brands match these filters.</p>;
+  if (!brands.length) return <p className="text-sm text-slate-500">{t('No brands match these filters.')}</p>;
 
   return (
     <div>
@@ -138,8 +140,8 @@ export function BrandFilter({ brands, selected, onToggle }: { brands: ProductFac
             type="search"
             value={term}
             onChange={(e) => setTerm(e.target.value)}
-            placeholder="Search brands"
-            aria-label="Search brands"
+            placeholder={t('Search brands')}
+            aria-label={t('Search brands')}
             className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
           />
         </div>
@@ -157,7 +159,7 @@ export function BrandFilter({ brands, selected, onToggle }: { brands: ProductFac
             <Count value={b.count} />
           </li>
         ))}
-        {!visible.length && <li className="text-sm text-slate-500">No brands found for “{term}”.</li>}
+        {!visible.length && <li className="text-sm text-slate-500">{t('No brands found for “{term}”.', { term })}</li>}
       </ul>
     </div>
   );
@@ -167,7 +169,7 @@ export function BrandFilter({ brands, selected, onToggle }: { brands: ProductFac
 
 export function RatingFilter({ value, counts, onChange }: { value?: number; counts?: ProductFacets['ratingCounts']; onChange: (v?: number) => void }) {
   return (
-    <ul className="space-y-1" role="radiogroup" aria-label="Minimum rating">
+    <ul className="space-y-1" role="radiogroup" aria-label={t('Minimum rating')}>
       {([4, 3, 2, 1] as const).map((r) => {
         const active = value === r;
         const count = counts?.[r];
@@ -189,7 +191,7 @@ export function RatingFilter({ value, counts, onChange }: { value?: number; coun
                   <Star key={i} className={cn('size-3.5', i <= r ? 'text-amber-400' : 'text-slate-200')} fill="currentColor" strokeWidth={0} />
                 ))}
               </span>
-              <span>{r}★ &amp; up</span>
+              <span>{t('{r}★ & up', { r })}</span>
               <Count value={count} />
             </button>
           </li>
@@ -248,11 +250,11 @@ export function FilterPanel({ mode, api, facets }: FilterPanelProps) {
 
   return (
     <div>
-      <FilterSection title="Category">
+      <FilterSection title={t('Category')}>
         <CategoryTree current={categorySlug} buildLink={buildLink} />
       </FilterSection>
 
-      <FilterSection title="Price">
+      <FilterSection title={t('Price')}>
         <PriceFilter
           key={`${filters.minPrice ?? ''}-${filters.maxPrice ?? ''}`}
           min={filters.minPrice}
@@ -262,7 +264,7 @@ export function FilterPanel({ mode, api, facets }: FilterPanelProps) {
         />
       </FilterSection>
 
-      <FilterSection title="Brands">
+      <FilterSection title={t('Brands')}>
         {facets ? (
           <BrandFilter brands={facets.brands} selected={filters.brands} onToggle={toggleBrand} />
         ) : (
@@ -274,15 +276,15 @@ export function FilterPanel({ mode, api, facets }: FilterPanelProps) {
         )}
       </FilterSection>
 
-      <FilterSection title="Customer rating">
+      <FilterSection title={t('Customer rating')}>
         <RatingFilter value={filters.rating} counts={facets?.ratingCounts} onChange={(v) => setFilter('rating', v)} />
       </FilterSection>
 
-      <FilterSection title="Availability">
+      <FilterSection title={t('Availability')}>
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             <Checkbox
-              label="In stock only"
+              label={t('In stock only')}
               checked={filters.inStock}
               onChange={(e) => setFilter('inStock', e.target.checked)}
               className="flex-1"
@@ -290,7 +292,7 @@ export function FilterPanel({ mode, api, facets }: FilterPanelProps) {
             <Count value={facets?.inStockCount} />
           </div>
           {mode !== 'deals' && (
-            <ToggleRow label="On sale" checked={filters.onSale} onChange={(v) => setFilter('onSale', v)} count={facets?.onSaleCount} />
+            <ToggleRow label={t('On sale')} checked={filters.onSale} onChange={(v) => setFilter('onSale', v)} count={facets?.onSaleCount} />
           )}
         </div>
       </FilterSection>

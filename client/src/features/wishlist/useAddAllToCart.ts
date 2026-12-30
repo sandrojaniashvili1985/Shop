@@ -3,6 +3,8 @@ import type { CartLine, ProductSummary } from '@shop/shared';
 import { cartApi } from '@/api/endpoints';
 import { getErrorMessage } from '@/api/client';
 import { qk } from '@/api/queryKeys';
+import { pluralize } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { selectIsAuthenticated, useAuthStore } from '@/stores/authStore';
 import { useGuestCartStore } from '@/stores/cartStore';
 import { toast } from '@/stores/toastStore';
@@ -38,12 +40,12 @@ export function useAddAllToCart() {
     },
     onSuccess: ({ added, failed }) => {
       if (added === 0) {
-        toast.error('Items could not be added to your cart');
+        toast.error(t('Items could not be added to your cart'));
         return;
       }
-      toast.success(`${added} ${added === 1 ? 'item' : 'items'} added to cart`, {
-        description: failed ? `${failed} could not be added (stock may have changed).` : undefined,
-        action: { label: 'View cart', onClick: openCart },
+      toast.success(t('{count} added to cart', { count: pluralize(added, 'item') }), {
+        description: failed ? t('{failed} could not be added (stock may have changed).', { failed }) : undefined,
+        action: { label: t('View cart'), onClick: openCart },
       });
     },
     onError: (error) => toast.error(getErrorMessage(error)),

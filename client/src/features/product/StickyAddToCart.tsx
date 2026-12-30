@@ -4,6 +4,7 @@ import type { ProductDetail } from '@shop/shared';
 import { Button, Price } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { variantLabel } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import type { ProductPurchase } from './useProductPurchase';
 
 /** Bottom bar on small screens that appears once the main add-to-cart controls scroll out of view. */
@@ -45,7 +46,7 @@ export function StickyAddToCart({ product, purchase, targetRef }: { product: Pro
           </div>
         </div>
         <Button onClick={onAdd} loading={purchase.isAdding} disabled={outOfStock || purchase.busy} leftIcon={<ShoppingBag className="size-4" />}>
-          {outOfStock ? 'Sold out' : selection.isComplete ? 'Add' : 'Select options'}
+          {outOfStock ? t('Sold out') : selection.isComplete ? t('Add') : t('Select options')}
         </Button>
       </div>
     </div>

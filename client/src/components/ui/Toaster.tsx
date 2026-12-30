@@ -1,6 +1,7 @@
 import { AlertCircle, CheckCircle2, Info, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/cn';
+import { t } from '@/lib/i18n';
 import { useToastStore, type Toast } from '@/stores/toastStore';
 
 const icons = {
@@ -43,7 +44,7 @@ function ToastItem({ toast }: { toast: Toast }) {
           </button>
         )}
       </div>
-      <button onClick={() => dismiss(toast.id)} className="-m-1 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Dismiss notification">
+      <button onClick={() => dismiss(toast.id)} className="-m-1 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label={t('Dismiss notification')}>
         <X className="size-4" />
       </button>
     </div>

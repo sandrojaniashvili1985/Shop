@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowRight, DollarSign, PackageCheck, Receipt, ShoppingBag, Users } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Banknote, PackageCheck, Receipt, ShoppingBag, Users } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router';
 import type { AdminStats, Order } from '@shop/shared';
 import { ErrorState, Skeleton } from '@/components/ui';
@@ -10,7 +10,8 @@ import { OrderStatusBadge } from '@/features/admin/components/StatusBadge';
 import { StatusDonut } from '@/features/admin/components/StatusDonut';
 import { useAdminStats, type StatsRange } from '@/features/admin/hooks';
 import { useDocumentTitle } from '@/hooks';
-import { formatCompact, formatDate, formatPrice } from '@/lib/format';
+import { formatCompact, formatDate, formatNumber, formatPrice } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { useAuthStore } from '@/stores/authStore';
 
 const RANGES: StatsRange[] = [7, 30, 90];
@@ -18,7 +19,7 @@ const RANGES: StatsRange[] = [7, 30, 90];
 const recentColumns: Column<Order>[] = [
   {
     key: 'order',
-    header: 'Order',
+    header: t('Order'),
     cell: (o) => (
       <Link to={`/admin/orders/${o.id}`} className="font-semibold text-slate-900 hover:text-brand-600">
         {o.orderNumber}
@@ -27,7 +28,7 @@ const recentColumns: Column<Order>[] = [
   },
   {
     key: 'customer',
-    header: 'Customer',
+    header: t('Customer'),
     cell: (o) => (
       <div className="min-w-0">
         <p className="truncate font-medium text-slate-900">
@@ -37,11 +38,11 @@ const recentColumns: Column<Order>[] = [
       </div>
     ),
   },
-  { key: 'date', header: 'Date', cell: (o) => <span className="whitespace-nowrap text-slate-500">{formatDate(o.createdAt)}</span> },
-  { key: 'status', header: 'Status', cell: (o) => <OrderStatusBadge status={o.status} /> },
+  { key: 'date', header: t('Date'), cell: (o) => <span className="whitespace-nowrap text-slate-500">{formatDate(o.createdAt)}</span> },
+  { key: 'status', header: t('Status'), cell: (o) => <OrderStatusBadge status={o.status} /> },
   {
     key: 'total',
-    header: 'Total',
+    header: t('Total'),
     align: 'right',
     cell: (o) => <span className="font-semibold tabular-nums text-slate-900">{formatPrice(o.total)}</span>,
   },
@@ -65,7 +66,7 @@ function ListSkeleton({ rows = 5 }: { rows?: number }) {
 
 function TopProducts({ stats }: { stats: AdminStats | undefined }) {
   if (!stats) return <ListSkeleton />;
-  if (!stats.topProducts.length) return <p className="py-6 text-center text-sm text-slate-500">No sales yet.</p>;
+  if (!stats.topProducts.length) return <p className="py-6 text-center text-sm text-slate-500">{t('No sales yet.')}</p>;
   const maxSold = Math.max(1, ...stats.topProducts.map((p) => p.soldCount));
   return (
     <ol className="space-y-4">
@@ -83,7 +84,7 @@ function TopProducts({ stats }: { stats: AdminStats | undefined }) {
           </div>
           <div className="text-right">
             <p className="text-sm font-semibold tabular-nums text-slate-900">{formatPrice(p.revenue)}</p>
-            <p className="text-xs tabular-nums text-slate-500">{p.soldCount.toLocaleString()} sold</p>
+            <p className="text-xs tabular-nums text-slate-500">{t('{soldCount} sold', { soldCount: formatNumber(p.soldCount) })}</p>
           </div>
         </li>
       ))}
@@ -99,7 +100,7 @@ function LowStock({ stats }: { stats: AdminStats | undefined }) {
         <span className="mb-2 flex size-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
           <PackageCheck className="size-5" aria-hidden />
         </span>
-        <p className="text-sm font-medium text-slate-900">All products are well stocked</p>
+        <p className="text-sm font-medium text-slate-900">{t('All products are well stocked')}</p>
       </div>
     );
   return (
@@ -116,7 +117,7 @@ function LowStock({ stats }: { stats: AdminStats | undefined }) {
                   : 'rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-200'
               }
             >
-              {p.stock <= 0 ? 'Out of stock' : `${p.stock} left`}
+              {p.stock <= 0 ? t('Out of stock') : t('{stock} left', { stock: p.stock })}
             </span>
           </Link>
         </li>
@@ -126,7 +127,7 @@ function LowStock({ stats }: { stats: AdminStats | undefined }) {
 }
 
 export default function DashboardPage() {
-  useDocumentTitle('Admin dashboard');
+  useDocumentTitle(t('Admin dashboard'));
   const user = useAuthStore((s) => s.user);
   const [searchParams, setSearchParams] = useSearchParams();
   const rangeParam = Number(searchParams.get('range'));
@@ -144,26 +145,26 @@ export default function DashboardPage() {
       { replace: true },
     );
 
-  const periodHint = `vs previous ${range} days`;
+  const periodHint = t('vs previous {range} days', { range });
   const stale = isFetching && isPlaceholderData;
 
   return (
     <>
       <PageHeader
-        title="Dashboard"
-        description={user ? `Welcome back, ${user.firstName}. Here’s what’s happening in your store.` : 'Store performance at a glance.'}
+        title={t('Dashboard')}
+        description={user ? t('Welcome back, {firstName}. Here’s what’s happening in your store.', { firstName: user.firstName }) : t('Store performance at a glance.')}
         actions={
           <SegmentedControl
-            label="Date range"
+            label={t('Date range')}
             value={String(range) as `${StatsRange}`}
             onChange={(v) => setRange(Number(v) as StatsRange)}
-            options={RANGES.map((r) => ({ value: String(r) as `${StatsRange}`, label: `${r} days` }))}
+            options={RANGES.map((r) => ({ value: String(r) as `${StatsRange}`, label: t('{r} days', { r }) }))}
           />
         }
       />
 
       {isError && !stats ? (
-        <ErrorState title="Couldn’t load dashboard" onRetry={() => refetch()} />
+        <ErrorState title={t('Couldn’t load dashboard')} onRetry={() => refetch()} />
       ) : (
         <div className={stale ? 'space-y-6 opacity-70 transition-opacity' : 'space-y-6 transition-opacity'}>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -172,32 +173,32 @@ export default function DashboardPage() {
             ) : (
               <>
                 <StatCard
-                  label="Revenue"
+                  label={t('Revenue')}
                   value={formatPrice(stats.revenue)}
                   change={stats.revenueChange}
                   hint={periodHint}
-                  icon={<DollarSign className="size-4.5" />}
+                  icon={<Banknote className="size-4.5" />}
                 />
                 <StatCard
-                  label="Orders"
-                  value={stats.orders.toLocaleString()}
+                  label={t('Orders')}
+                  value={formatNumber(stats.orders)}
                   change={stats.ordersChange}
                   hint={periodHint}
                   icon={<ShoppingBag className="size-4.5" />}
                   accent="sky"
                 />
                 <StatCard
-                  label="New customers"
-                  value={stats.customers.toLocaleString()}
+                  label={t('New customers')}
+                  value={formatNumber(stats.customers)}
                   change={stats.customersChange}
                   hint={periodHint}
                   icon={<Users className="size-4.5" />}
                   accent="emerald"
                 />
                 <StatCard
-                  label="Avg. order value"
+                  label={t('Avg. order value')}
                   value={formatPrice(stats.averageOrderValue)}
-                  hint="Excludes cancelled orders"
+                  hint={t('Excludes cancelled orders')}
                   icon={<Receipt className="size-4.5" />}
                   accent="amber"
                 />
@@ -208,18 +209,16 @@ export default function DashboardPage() {
           <div className="grid gap-6 lg:grid-cols-3">
             <AdminCard
               className="lg:col-span-2"
-              title="Sales overview"
-              description={
-                stats
-                  ? `${formatPrice(stats.revenue)} revenue · ${formatCompact(stats.orders)} orders in the last ${range} days`
-                  : `Last ${range} days`
-              }
+              title={t('Sales overview')}
+              description={stats
+                  ? t('{revenue} revenue · {orders} orders in the last {range} days', { revenue: formatPrice(stats.revenue), orders: formatCompact(stats.orders), range })
+                  : t('Last {range} days', { range })}
               action={<ChartLegend />}
             >
               {stats ? <SalesChart data={stats.salesByDay} /> : <Skeleton className="h-[300px] w-full rounded-xl" />}
             </AdminCard>
 
-            <AdminCard title="Orders by status" description={`Placed in the last ${range} days`}>
+            <AdminCard title={t('Orders by status')} description={t('Placed in the last {range} days', { range })}>
               {stats ? (
                 <StatusDonut counts={stats.ordersByStatus} />
               ) : (
@@ -238,10 +237,10 @@ export default function DashboardPage() {
           <div className="grid gap-6 lg:grid-cols-3">
             <AdminCard
               className="lg:col-span-2"
-              title="Recent orders"
+              title={t('Recent orders')}
               action={
                 <Link to="/admin/orders" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">
-                  View all <ArrowRight className="size-4" />
+                  {t('View all')} <ArrowRight className="size-4" />
                 </Link>
               }
               bodyClassName="p-0 sm:p-0"
@@ -253,27 +252,27 @@ export default function DashboardPage() {
                 loading={!stats}
                 skeletonRows={5}
                 minWidth={600}
-                caption="Recent orders"
+                caption={t('Recent orders')}
                 className="rounded-none border-0 shadow-none"
-                empty={<TableEmpty icon={<ShoppingBag className="size-5" />} title="No orders yet" description="New orders will show up here." />}
+                empty={<TableEmpty icon={<ShoppingBag className="size-5" />} title={t('No orders yet')} description={t('New orders will show up here.')} />}
               />
             </AdminCard>
 
             <div className="space-y-6">
-              <AdminCard title="Top products" description="Highest revenue from orders">
+              <AdminCard title={t('Top products')} description={t('Highest revenue from orders')}>
                 <TopProducts stats={stats} />
               </AdminCard>
               <AdminCard
                 title={
                   <span className="flex items-center gap-2">
-                    Low stock
-                    {stats && stats.lowStock.length > 0 && <AlertTriangle className="size-4 text-amber-500" aria-label="Attention needed" />}
+                    {t('Low stock')}
+                    {stats && stats.lowStock.length > 0 && <AlertTriangle className="size-4 text-amber-500" aria-label={t('Attention needed')} />}
                   </span>
                 }
-                description="Restock these products soon"
+                description={t('Restock these products soon')}
                 action={
                   <Link to="/admin/products?status=lowstock" className="text-sm font-semibold text-brand-600 hover:text-brand-700">
-                    View all
+                    {t('View all')}
                   </Link>
                 }
               >

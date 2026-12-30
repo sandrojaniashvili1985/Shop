@@ -2,12 +2,14 @@ import { Gift, RotateCcw, ShieldCheck, Truck } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { FREE_SHIPPING_THRESHOLD, RETURN_POLICY_DAYS } from '@shop/shared';
 import { STORE_NAME } from '@/lib/constants';
+import { formatPrice } from '@/lib/format';
+import { t } from '@/lib/i18n';
 
 const benefits = [
-  { icon: Truck, text: `Free shipping on orders over $${FREE_SHIPPING_THRESHOLD}` },
-  { icon: RotateCcw, text: `${RETURN_POLICY_DAYS}-day hassle-free returns` },
-  { icon: Gift, text: 'Members-only drops & early access to sales' },
-  { icon: ShieldCheck, text: 'Secure checkout & saved addresses' },
+  { icon: Truck, text: t('Free shipping on orders over {freeShippingThreshold}', { freeShippingThreshold: formatPrice(FREE_SHIPPING_THRESHOLD) }) },
+  { icon: RotateCcw, text: t('{returnPolicyDays}-day hassle-free returns', { returnPolicyDays: RETURN_POLICY_DAYS }) },
+  { icon: Gift, text: t('Members-only drops & early access to sales') },
+  { icon: ShieldCheck, text: t('Secure checkout & saved addresses') },
 ];
 
 interface AuthLayoutProps {
@@ -26,8 +28,8 @@ export function AuthLayout({
   icon,
   children,
   footer,
-  artTitle = 'Everything you love, in one place.',
-  artText = `Join thousands of shoppers who trust ${STORE_NAME} for curated essentials, fast delivery and service that actually cares.`,
+  artTitle = t('Everything you love, in one place.'),
+  artText = t('Join thousands of shoppers who trust {storeName} for curated essentials, fast delivery and service that actually cares.', { storeName: STORE_NAME }),
 }: AuthLayoutProps) {
   return (
     <div className="container-page py-8 sm:py-12 lg:py-14">

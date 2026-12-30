@@ -1,6 +1,13 @@
 import { ORDER_STATUSES, LOW_STOCK_THRESHOLD, type AdminStats, type OrderStatus } from '@shop/shared';
+import type { Prisma } from '@prisma/client';
 import { orderInclude, toMoney, toOrder } from '../../lib/mappers';
 import { prisma } from '../../lib/prisma';
+
+/** Cancelled, refunded and still unpaid online orders are not sales. */
+export const soldOrderWhere = {
+  status: { not: 'CANCELLED' },
+  OR: [{ paymentStatus: 'PAID' }, { paymentMethod: 'COD', paymentStatus: 'PENDING' }],
+} satisfies Prisma.OrderWhereInput;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -14,7 +21,7 @@ export function percentChange(current: number, previous: number) {
 async function periodTotals(from: Date, to: Date) {
   const [agg, customers] = await Promise.all([
     prisma.order.aggregate({
-      where: { createdAt: { gte: from, lt: to }, status: { not: 'CANCELLED' } },
+      where: { createdAt: { gte: from, lt: to }, ...soldOrderWhere },
       _sum: { total: true },
       _count: { _all: true },
     }),
@@ -40,14 +47,16 @@ export async function getStats(rangeDays: number): Promise<AdminStats> {
     }),
     prisma.order.findMany({ include: orderInclude, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: 5 }),
     prisma.order.findMany({
-      where: { createdAt: { gte: start, lt: end }, status: { not: 'CANCELLED' } },
+      where: { createdAt: { gte: start, lt: end }, ...soldOrderWhere },
       select: { createdAt: true, total: true },
     }),
     prisma.$queryRaw<{ productId: string; revenue: number; units: number }[]>`
       SELECT oi."productId", SUM(oi."unitPrice" * oi."quantity")::float8 AS revenue, SUM(oi."quantity")::int AS units
       FROM "OrderItem" oi
       JOIN "Order" o ON o."id" = oi."orderId"
-      WHERE o."status" <> 'CANCELLED' AND oi."productId" IS NOT NULL
+      WHERE o."status" <> 'CANCELLED'
+        AND (o."paymentStatus" = 'PAID' OR (o."paymentMethod" = 'COD' AND o."paymentStatus" = 'PENDING'))
+        AND oi."productId" IS NOT NULL
       GROUP BY oi."productId"
       ORDER BY revenue DESC, oi."productId" ASC
       LIMIT 5`,

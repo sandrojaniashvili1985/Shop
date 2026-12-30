@@ -1,11 +1,13 @@
 import { AlertCircle, Heart, ShoppingBag, Zap } from 'lucide-react';
 import type { Ref } from 'react';
 import { Link } from 'react-router';
-import type { ProductDetail } from '@shop/shared';
+import { roundMoney, type ProductDetail } from '@shop/shared';
 import { Badge, Button, Price, QuantitySelector, Rating } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import { formatPrice, pluralize } from '@/lib/format';
+import { formatNumber, formatPrice, pluralize } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { DeliveryInfo } from './DeliveryInfo';
+import { InstallmentButton } from './InstallmentButton';
 import type { ProductPurchase } from './useProductPurchase';
 import { VariantPicker } from './VariantPicker';
 
@@ -18,7 +20,7 @@ export function StockStatus({ status, stock }: { status: 'in' | 'low' | 'out'; s
         {status !== 'out' && <span className={cn('absolute inline-flex size-full animate-ping rounded-full opacity-50', dot)} />}
         <span className={cn('relative inline-flex size-2.5 rounded-full', dot)} />
       </span>
-      {status === 'in' ? 'In stock' : status === 'low' ? `Only ${stock} left — order soon` : 'Out of stock'}
+      {status === 'in' ? t('In stock') : status === 'low' ? t('Only {stock} left — order soon', { stock }) : t('Out of stock')}
     </p>
   );
 }
@@ -65,10 +67,10 @@ export function PurchasePanel({ product, purchase, onReviewsClick, actionsRef }:
             }}
             className="text-sm text-slate-500 underline-offset-4 hover:text-slate-900 hover:underline"
           >
-            No reviews yet — be the first
+            {t('No reviews yet — be the first')}
           </a>
         )}
-        {product.soldCount > 0 && <span className="text-sm text-slate-500">· {product.soldCount.toLocaleString()} sold</span>}
+        {product.soldCount > 0 && <span className="text-sm text-slate-500">{t('· {soldCount} sold', { soldCount: formatNumber(product.soldCount) })}</span>}
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -76,7 +78,7 @@ export function PurchasePanel({ product, purchase, onReviewsClick, actionsRef }:
         {onSale && <Badge tone="sale">−{product.discountPercent}%</Badge>}
       </div>
       {onSale && (
-        <p className="mt-1 text-sm font-semibold text-emerald-600">You save {formatPrice(product.compareAtPrice! - product.price)}</p>
+        <p className="mt-1 text-sm font-semibold text-emerald-600">{t('You save {price}', { price: formatPrice(product.compareAtPrice! - product.price) })}</p>
       )}
 
       <div className="mt-4">
@@ -99,14 +101,14 @@ export function PurchasePanel({ product, purchase, onReviewsClick, actionsRef }:
               loading={purchase.isAdding}
               disabled={outOfStock || (purchase.busy && !purchase.isAdding)}
             >
-              {outOfStock ? 'Out of stock' : 'Add to cart'}
+              {outOfStock ? t('Out of stock') : t('Add to cart')}
             </Button>
             <Button
               variant="outline"
               size="icon"
               onClick={purchase.toggleWishlist}
               aria-pressed={purchase.isSaved}
-              aria-label={purchase.isSaved ? 'Remove from wishlist' : 'Add to wishlist'}
+              aria-label={purchase.isSaved ? t('Remove from wishlist') : t('Add to wishlist')}
               className={cn(purchase.isSaved && 'border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100')}
             >
               <Heart className={cn('size-5', purchase.isSaved && 'fill-current')} />
@@ -122,8 +124,9 @@ export function PurchasePanel({ product, purchase, onReviewsClick, actionsRef }:
             loading={purchase.isBuying}
             disabled={outOfStock || (purchase.busy && !purchase.isBuying)}
           >
-            Buy now
+            {t('Buy now')}
           </Button>
+          <InstallmentButton amount={roundMoney(product.price * quantity)} disabled={outOfStock || purchase.busy} onChosen={() => void purchase.buyNow()} />
           {selectionError && (
             <p role="alert" className="flex items-center gap-1.5 text-sm font-medium text-rose-600">
               <AlertCircle className="size-4" /> {selectionError}
